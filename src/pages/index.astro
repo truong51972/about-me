@@ -31,19 +31,14 @@ const supportingCases = cases.filter((c) => !flagshipSlugs.includes(c.slug));
   {/* 1. Hero Section: Positioning & Mini System Architecture Flow */}
   <section class="pb-16 pt-24 md:pb-24 md:pt-32" id="top">
     <div class="site-shell">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Identity, Positioning & Quick Actions */}
         <div class="lg:col-span-7">
-          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300">
-            <span class="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse"></span>
-            Available for new opportunities
-          </div>
-
-          <h1 class="text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+          <h1 class="display-title">
             {site.name}
           </h1>
 
-          <p class="mt-3 text-xl font-bold text-sky-700 dark:text-sky-400 sm:text-2xl">
+          <p class="mt-3 text-xl font-semibold text-brand-deep sm:text-2xl">
             {site.role}
           </p>
 
@@ -64,6 +59,8 @@ const supportingCases = cases.filter((c) => !flagshipSlugs.includes(c.slug));
               View Resumes
             </a>
           </div>
+
+          <p class="mt-4 text-sm text-text-muted">Available for new opportunities</p>
 
           {/* Metadata & Profiles */}
           <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
@@ -98,21 +95,13 @@ const supportingCases = cases.filter((c) => !flagshipSlugs.includes(c.slug));
 
         {/* Right Column: Portrait Photo */}
         <div class="lg:col-span-5">
-          <div class="mx-auto max-w-sm lg:max-w-none">
-            <div class="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--card-bg)] shadow-md transition hover:border-sky-500/30">
-              <div class="aspect-[4/5] w-full overflow-hidden bg-slate-100 dark:bg-slate-900">
-                <img
-                  src={withBase("images/portrait-photo.png")}
-                  alt={`Portrait of ${site.name}`}
-                  class="h-full w-full object-cover object-[50%_35%]"
-                  loading="eager"
-                />
-              </div>
-              <div class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-center">
-                <p class="text-sm font-bold text-[var(--text-primary)]">{site.name}</p>
-                <p class="text-xs text-[var(--text-muted)]">{site.role}</p>
-              </div>
-            </div>
+          <div class="media-panel mx-auto aspect-[4/3] max-w-sm lg:me-0 lg:aspect-[4/5]">
+            <img
+              src={withBase("images/portrait-photo.png")}
+              alt={`Portrait of ${site.name}`}
+              class="object-[50%_35%]"
+              loading="eager"
+            />
           </div>
         </div>
       </div>
@@ -124,10 +113,7 @@ const supportingCases = cases.filter((c) => !flagshipSlugs.includes(c.slug));
     <div class="site-shell">
       <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span class="inline-flex items-center rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">
-            Engineering Evidence
-          </span>
-          <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">
+          <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">
             Featured Work
           </h2>
           <p class="mt-2 max-w-2xl text-base text-[var(--text-secondary)]">
@@ -198,7 +184,7 @@ const supportingCases = cases.filter((c) => !flagshipSlugs.includes(c.slug));
               <div class="mt-6 border-t border-[var(--border-subtle)] pt-4">
                 <div class="mb-4 flex flex-wrap gap-1.5">
                   {item.tags.slice(0, 6).map((tag) => (
-                    <span class="tag font-mono text-[11px]">{tag}</span>
+                    <span class="tag font-mono">{tag}</span>
                   ))}
                 </div>
                 <div class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-400 group-hover:translate-x-0.5 transition-transform">
@@ -236,34 +222,34 @@ const supportingCases = cases.filter((c) => !flagshipSlugs.includes(c.slug));
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
             End-to-End Solution Delivery
           </span>
-          <span class="font-mono text-[11px] text-[var(--text-muted)]">Problem → Architecture → Delivery → Assurance</span>
+          <span class="font-mono text-xs text-[var(--text-muted)]">Problem → Architecture → Delivery → Assurance</span>
         </div>
         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
           <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
             <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
             <div>
-              <div class="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Stage 1</div>
+              <div class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Stage 1</div>
               <div class="font-semibold text-[var(--text-primary)]">Problem & Constraints</div>
             </div>
           </div>
           <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
             <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
             <div>
-              <div class="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Stage 2</div>
+              <div class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Stage 2</div>
               <div class="font-semibold text-[var(--text-primary)]">Solution Architecture</div>
             </div>
           </div>
           <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
             <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
             <div>
-              <div class="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Stage 3</div>
+              <div class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Stage 3</div>
               <div class="font-semibold text-[var(--text-primary)]">Delivery & Integration</div>
             </div>
           </div>
           <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
             <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
             <div>
-              <div class="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Stage 4</div>
+              <div class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Stage 4</div>
               <div class="font-semibold text-[var(--text-primary)]">Evaluation & Reliability</div>
             </div>
           </div>
