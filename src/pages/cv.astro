@@ -1,5 +1,6 @@
 ---
 import { withBase } from "../lib/paths";
+import TimelineItem from "../components/TimelineItem.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site, timeline, achievements, education, skillGroups, cases, type ProjectCase } from "../data/profile";
 import resumes from "../../public/cv/resumes.json";
@@ -22,28 +23,31 @@ const cvProjects = cvProjectSlugs
 <BaseLayout title="Resumes" description="Preview and download Tran Quoc Truong's AI Engineer, Applied AI Engineer, and Automation Tester resumes.">
   <section class="border-b border-[var(--border-subtle)] pb-16 pt-28 md:pb-24 md:pt-36">
     <div class="site-shell">
-      <h1 class="display-title">Resumes for your role</h1>
-      <p class="measure mt-4 text-lg leading-relaxed text-[var(--text-muted)]">
-        {site.name} · Three focused views of the same experience. Choose a two-page resume to preview or download.
+      <h1 class="display-title">Resumes</h1>
+      <p class="measure mt-4 text-lg text-[var(--text-secondary)]">
+        Choose a two-page PDF based on the work you’re hiring for.
       </p>
-      <div class="mt-8 grid gap-5 lg:grid-cols-3">
-        {resumes.map((resume) => (
-          <article class="bento-card flex flex-col" aria-labelledby={`role-${resume.id}`}>
-            <div class="min-h-7 text-sm font-semibold text-sky-700 dark:text-sky-400">
-              {resume.recommended && "Recommended · General purpose"}
-            </div>
-            <h2 id={`role-${resume.id}`} class="mt-2 text-2xl font-bold text-[var(--text-base)]">{resume.name}</h2>
-            <p class="mt-3 mb-6 text-sm leading-relaxed text-[var(--text-muted)]">{resume.description}</p>
-            <div class="mt-auto flex flex-wrap gap-3">
-              <a class="btn-secondary" href={withBase(`cv/${resume.filename}.pdf`)} target="_blank" rel="noreferrer"
-                aria-label={`Preview PDF — ${resume.name} (opens in a new tab)`}>Preview PDF</a>
-              <a class="btn-primary" href={withBase(`cv/${resume.filename}.pdf`)} download
-                aria-label={`Download PDF — ${resume.name}`}>Download PDF</a>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p class="mt-6 text-sm text-[var(--text-muted)]">Each PDF highlights different evidence. The background below is shared profile information.</p>
+      <ul class="mt-8 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+        {resumes.toSorted((a, b) => Number(b.recommended) - Number(a.recommended)).map((resume) => {
+          const pdf = withBase(`cv/${resume.filename}.pdf`);
+          return (
+            <li class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5">
+              <div>
+                <h2 class="text-xl font-bold text-[var(--text-primary)]">{resume.name}</h2>
+                <p class="mt-1 text-sm text-[var(--text-secondary)]">
+                  {resume.recommended && "General purpose · "}{resume.description}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a class="btn-secondary min-h-11" href={pdf} target="_blank" rel="noreferrer"
+                  aria-label={`Preview PDF — ${resume.name} (opens in a new tab)`}>Preview PDF ↗</a>
+                <a class={resume.recommended ? "btn-primary min-h-11" : "btn-secondary min-h-11"} href={pdf} download
+                  aria-label={`Download PDF — ${resume.name}`}>Download PDF</a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   </section>
 
@@ -71,35 +75,10 @@ const cvProjects = cvProjectSlugs
       </aside>
 
       <article class="space-y-16">
-        <section class="surface-panel rounded-2xl p-6 md:p-8">
-          <h2 class="text-xl font-bold text-[var(--text-base)] mb-3">Shared profile</h2>
-          <h3 class="max-w-4xl text-2xl font-bold leading-tight text-[var(--text-base)] md:text-3xl">
-            Solution-oriented Applied AI Engineer translating business and operational problems into reliable systems.
-          </h3>
-          <p class="measure mt-4 text-base leading-relaxed text-[var(--text-muted)]">
-            {site.about}
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-2xl font-bold leading-tight text-[var(--text-base)] mb-6">Experience</h2>
-          <div class="space-y-5">
-            {timeline.map((item) => (
-              <article class="bento-card">
-                <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_12rem]">
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p class="mt-1 text-sm font-semibold text-sky-700 dark:text-sky-400">{item.org}</p>
-                  </div>
-                  <p class="font-mono text-xs text-[var(--text-muted)] md:text-right">{item.period}</p>
-                </div>
-                <ul class="mt-6 grid gap-3 text-xs leading-relaxed text-[var(--text-muted)] md:grid-cols-2 md:text-sm">
-                  {item.bullets.map((bullet) => (
-                    <li class="border-t border-[var(--border-subtle)] pt-3">{bullet}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+        <section aria-labelledby="cv-experience">
+          <h2 id="cv-experience" class="text-2xl font-bold text-[var(--text-primary)]">Experience</h2>
+          <div class="mt-2 divide-y divide-[var(--border-subtle)]">
+            {timeline.map((item) => <TimelineItem item={item} />)}
           </div>
         </section>
 

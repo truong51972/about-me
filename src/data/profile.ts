@@ -1,3 +1,30 @@
+import { parse } from "yaml";
+import catalogYaml from "../../Tran_Quoc_Truong_CV.yaml?raw";
+
+const catalog = parse(catalogYaml) as {
+  cv: { name: string; location: string; email: string };
+  facts: {
+    experience: Record<string, {
+      company: string;
+      position: string;
+      start_date: string;
+      end_date: string;
+      highlights: Record<string, string>;
+    }>;
+    achievements: Record<string, { name: string; date: string; summary: string }>;
+  };
+};
+
+const monthYear = new Intl.DateTimeFormat("en", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC"
+});
+
+function formatMonth(value: string) {
+  return value === "present" ? "Present" : monthYear.format(new Date(`${value}-01T00:00:00Z`));
+}
+
 export type ProjectGroup =
   | "featured-systems"
   | "applied-ai-systems"
@@ -25,12 +52,12 @@ export interface ProjectCase {
 }
 
 export const site = {
-  name: "Tran Quoc Truong",
+  name: catalog.cv.name,
   shortName: "TQT",
   role: "Applied AI Engineer",
   tagline: "Turning real operational problems into reliable AI systems.",
-  location: "Ho Chi Minh City, Vietnam",
-  email: "tranquoctruong20@gmail.com",
+  location: catalog.cv.location,
+  email: catalog.cv.email,
   github: "https://github.com/truong51972",
   linkedin: "https://www.linkedin.com/in/truong51972/",
   summary:
@@ -290,28 +317,12 @@ export const cases: ProjectCase[] = [
   }
 ];
 
-export const timeline = [
-  {
-    period: "Dec 2024 — Present",
-    title: "AI Engineer since Dec 2026 · Previously Automation Tester",
-    org: "FPT Software · IVS business unit · Ho Chi Minh City, Vietnam",
-    bullets: [
-      "IQP (Code Intelligence): Designed multi-repository code intelligence combining semantic, lexical, and code-graph retrieval to provide traceable implementation and test context through MCP-enabled AI workflows.",
-      "Flezi Polaris (AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for the team solution.",
-      "Banking QA: Started migration testing in Jan 2025, then built reusable API, SQL, and cross-platform regression checks."
-    ]
-  },
-  {
-    period: "Sep 2024 — Dec 2024",
-    title: "Full-Stack Developer Intern",
-    org: "FPT Software · FPT Software Academy (FSA) business unit · Ho Chi Minh City, Vietnam",
-    bullets: [
-      "Built the core backend for an online learning and assessment platform using Django with role-based access control and automated exam workflows.",
-      "Integrated a separate FastAPI computer-vision service for AI-assisted real-time exam proctoring and face detection.",
-      "Containerized and deployed the multi-service architecture using Docker Compose, Nginx reverse proxy, and Cloudflare Tunnel."
-    ]
-  }
-];
+export const timeline = Object.values(catalog.facts.experience).map((entry) => ({
+  employer: entry.company,
+  title: entry.position,
+  period: `${formatMonth(entry.start_date)} — ${formatMonth(entry.end_date)}`,
+  bullets: Object.values(entry.highlights)
+}));
 
 export interface AchievementImage {
   src: string;
@@ -338,14 +349,13 @@ export interface Achievement {
 export const achievements: Achievement[] = [
   {
     id: "ivs-solution-day-2026",
-    title: "Golden Solution Prize (1st Place) — IVS Solution Day 2.0 2026",
+    title: catalog.facts.achievements["solution-day"].name,
     badge: "Golden Solution Prize",
     category: "Competition",
-    period: "Sep 2026",
+    period: formatMonth(catalog.facts.achievements["solution-day"].date),
     org: "IVS Solution Day 2.0 · FPT Software",
     role: "AI Quality Engineer · Trace-based evaluation for Flezi Polaris",
-    description:
-      "The Flezi Polaris team received the Golden Solution Prize for its AI agent assurance solution.",
+    description: catalog.facts.achievements["solution-day"].summary,
     keyContributions: [
       "Framed AI-agent reliability as a measurable assurance problem with explicit requirements and quality gates",
       "Designed trace-based evidence capture and behavioral evaluation across multi-turn agent executions",
@@ -363,15 +373,14 @@ export const achievements: Achievement[] = [
   },
   {
     id: "ivs-hackathon-2026",
-    title: "2nd Runner-up (3rd Place) — IVS Hackathon 2026",
+    title: catalog.facts.achievements["hackathon"].name,
     badge: "2nd Runner-up",
     category: "Hackathon",
-    period: "Aug 2026",
+    period: formatMonth(catalog.facts.achievements["hackathon"].date),
     org: "IVS Hackathon 2026 (FPT Software)",
     team: "Nova4Test · IVS HCM",
     role: "AI Quality Engineer · Independent ATA design and implementation",
-    description:
-      "Team Nova4Test earned 2nd Runner-up (3rd Place) with ATA, the agent verification engine I built from scratch.",
+    description: catalog.facts.achievements.hackathon.summary,
     keyContributions: [
       "Architected LiteLLM & OpenTelemetry instrumentation capturing full multi-turn execution trajectories",
       "Designed idempotent trace reconstruction pipelines keyed by trace/span identity with PostgreSQL & MinIO",
@@ -394,10 +403,10 @@ export const achievements: Achievement[] = [
   },
   {
     id: "research-paper-2024",
-    title: "Second Prize — FPT University Scientific Research Festival 2024",
+    title: catalog.facts.achievements["research"].name,
     badge: "Second Prize (Giải Nhì)",
     category: "Research",
-    period: "Apr 2024",
+    period: formatMonth(catalog.facts.achievements["research"].date),
     org: "FPT University",
     role: "Sole author & end-to-end ML/controls implementer",
     description:

@@ -13,7 +13,9 @@ const year = new Date().getFullYear();
       <div class="flex flex-wrap gap-2.5">
         <a class="btn-secondary px-3.5 py-1.5 text-xs font-semibold" href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         <a class="btn-secondary px-3.5 py-1.5 text-xs font-semibold" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <!--email_off-->
         <a class="btn-secondary px-3.5 py-1.5 text-xs font-semibold" href={`mailto:${site.email}`}>Email</a>
+        <!--/email_off-->
       </div>
       <div class="text-xs text-[var(--text-muted)]">© {year} {site.name}. All rights reserved.</div>
     </div>

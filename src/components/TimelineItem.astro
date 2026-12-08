@@ -1,19 +1,17 @@
 ---
-interface Props { item: { period: string; title: string; org: string; bullets: string[] } }
+import type { timeline } from "../data/profile";
+
+interface Props { item: (typeof timeline)[number] }
 const { item } = Astro.props;
 ---
-<article class="timeline-item">
-  <span class="timeline-dot"></span>
-  <div class="timeline-card">
-    <div class="timeline-top">
-      <div>
-        <h3>{item.title}</h3>
-        <div class="org">{item.org}</div>
-      </div>
-      <div class="period">{item.period}</div>
-    </div>
-    <ul class="clean">
-      {item.bullets.map((bullet) => <li>{bullet}</li>)}
-    </ul>
+
+<article class="py-5">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <p class="text-sm font-semibold text-brand-deep">{item.employer}</p>
+    <p class="font-mono text-sm text-[var(--text-muted)]">{item.period}</p>
   </div>
+  <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)]">{item.title}</h3>
+  <ul class="measure mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+    {item.bullets.map((bullet) => <li>{bullet}</li>)}
+  </ul>
 </article>

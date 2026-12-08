@@ -1,4 +1,5 @@
 from copy import deepcopy
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
@@ -129,6 +130,22 @@ class PublicationTests(unittest.TestCase):
 
 
 class BuiltSiteTests(unittest.TestCase):
+    def test_public_profile_uses_catalog_facts_and_direct_footer_email(self):
+        source = read_yaml(ROOT / "Tran_Quoc_Truong_CV.yaml")
+        facts = source["facts"]
+        email = source["cv"]["email"]
+        for page in ("index.html", "cv/index.html"):
+            with self.subTest(page=page):
+                html = unescape((ROOT / "dist" / page).read_text())
+                for entry in facts["experience"].values():
+                    self.assertIn(entry["position"], html)
+                    for highlight in entry["highlights"].values():
+                        self.assertIn(highlight, html)
+                for award in facts["achievements"].values():
+                    self.assertIn(award["name"], html)
+                direct_email = html.split("<!--email_off-->", 1)[1].split("<!--/email_off-->", 1)[0]
+                self.assertIn(f'href="mailto:{email}"', direct_email)
+
     def test_pdfs_legacy_aliases_and_static_links(self):
         roles, documents = load_variants()
         output = ROOT / "dist" / "cv"

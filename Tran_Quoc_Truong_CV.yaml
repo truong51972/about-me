@@ -48,8 +48,8 @@ facts:
         bullet-1: 'IQP (Code Intelligence): Designed multi-repository code intelligence combining semantic,
           lexical, and code-graph retrieval to provide traceable implementation and test context through
           MCP-enabled AI workflows.'
-        bullet-2: 'Flezi Polaris (AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for the team’s award-winning solution.'
-        bullet-3: 'Banking QA: Started migration testing in Jan 2025, then built reusable API, SQL, and cross-platform regression checks.'
+        bullet-2: 'Flezi Polaris (AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for the team’s agent assurance solution.'
+        bullet-3: 'Banking QA: Began migration testing in Jan 2025 and built reusable API, SQL, and cross-platform regression checks.'
     fsa:
       company: FPT Software
       position: Full-Stack Developer Intern (FSA)
