@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Engineering leaders, hiring managers, AI tech leads, recruiters, and prospective collaborators seeking an Applied AI Engineer with demonstrated expertise in agentic systems, AI evaluation/observability, and robust backend engineering. Visitors typically spend 30–90 seconds scanning credentials, proof of delivery, and technical depth before deciding to explore detailed case studies or initiate contact.
+Engineering leaders, hiring managers, AI tech leads, recruiters, and prospective collaborators seeking an AI Engineer with demonstrated expertise in agentic systems, AI evaluation/observability, and robust backend engineering. Visitors typically spend 30–90 seconds scanning credentials, proof of delivery, and technical depth before deciding to explore detailed case studies or initiate contact.
 
 ## Product Purpose
 
@@ -16,7 +16,7 @@ A high-credibility engineering portfolio and personal technical brand for Tran Q
 
 ## Positioning
 
-A solution-oriented Applied AI Engineer who starts from business and operational problems, designs the system boundaries and AI approach, and carries solutions through implementation, integration, evaluation, and reliability. Technical depth in agentic systems, retrieval, model adaptation, backend platforms, and AI assurance serves as evidence of end-to-end solution ownership rather than the brand itself.
+A solution-oriented AI Engineer who starts from business and operational problems, designs the system boundaries and AI approach, and carries solutions through implementation, integration, evaluation, and reliability. Technical depth in agentic systems, retrieval, model adaptation, backend platforms, and AI assurance serves as evidence of end-to-end solution ownership rather than the brand itself.
 
 ## Operating Context
 
@@ -33,7 +33,7 @@ Desktop and mobile web browsing by technical recruiters and engineering director
 ## Brand Commitments
 
 - Name: Tran Quoc Truong (TQT).
-- Professional identity: Applied AI Engineer.
+- Professional identity: AI Engineer.
 - Positioning thesis: Real problem → solution architecture → hands-on delivery → measurable reliability.
 - Tone of Voice: Precise, disciplined, substantive, engineering-grounded, zero hype or vanity buzzwords.
 - Visual Language: Engineering editorial, with strong typography, restrained color, and real technical evidence.
@@ -42,11 +42,11 @@ Desktop and mobile web browsing by technical recruiters and engineering director
 
 - Solution Recognition: Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026 for Flezi Polaris / Agent Assurance.
 - Hackathon Recognition: 2nd Runner-up at IVS Hackathon 2026 (Nova4Test team) for AI Agent Verification engine (`public/images/ivs-hackthon-2nd.jpg` and `public/images/presenting.jpg`).
-- Research Award: Second Prize at Autonomous Driving Research Paper Competition Spring 2024 (`public/images/second-prize-award.webp` and `public/images/second-prize-award-wide.webp`).
-- Flagship Platform: Omni-Agent (modular monorepo, Django/DRF control plane, Celery workers, LangGraph multi-agent RAG, LiteLLM & OTel trace reconstruction).
+- Research Award: Second Prize at FPT University Scientific Research Festival 2024 (`public/images/second-prize-award.webp` and `public/images/second-prize-award-wide.webp`).
+- Flagship Platform: Omni-Agent (pre-production platform, PostgreSQL/pgvector, LangGraph and MCP, Git-owned BDD and pytest-bdd SDK).
 - Enterprise Platform: IQP (Intelligent Quality Platform at FPT Software, MCP tool servers, hybrid retrieval).
 - Capstone AI Evaluation: APIT (1,258-sample bilingual dataset, Qwen-2.5-3B LoRA/QLoRA fine-tuning, 0.655 macro-F1, OpenAI-compatible vLLM serving on RunPod).
-- Enterprise QA Automation: Core Banking & Payment Hub validation (reduced manual regression effort by ~70%).
+- Enterprise QA Automation: Core Banking & Payment Hub validation.
 
 ## Product Principles
 

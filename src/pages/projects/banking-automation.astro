@@ -1,66 +1,17 @@
 ---
-import { withBase } from "../../lib/paths";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { cases } from "../../data/profile";
-const item = cases.find((caseItem) => caseItem.slug === "banking-automation")!;
+const item = cases.find((entry) => entry.slug === "banking-automation")!;
 ---
-<BaseLayout title="Banking QA Automation" description="Banking QA automation case study." >
-  <section class="border-b border-[var(--border-subtle)] pb-16 pt-28 md:pb-24 md:pt-36">
-    <div class="site-shell">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="rounded-md border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">{item.label}</span>
-        {item.period && <span class="tag">{item.period}</span>}
-      </div>
-      <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-base)] mb-6 leading-tight max-w-4xl">{item.title}: {item.subtitle}</h1>
-      <p class="text-lg text-[var(--text-muted)] max-w-3xl leading-relaxed mb-8">{item.summary}</p>
-      <div class="flex flex-wrap gap-4">
-        <a class="btn-secondary" href={withBase("projects/")}>Back to projects</a>
-      </div>
-    </div>
+
+<CaseStudyLayout item={item} title="Banking QA and cross-platform automation">
+  <section>
+    <h2>Problem</h2>
+    <p>Banking migrations and integrations require checks at several layers. A successful API response still needs to be reconciled with transaction records and the resulting account state.</p>
   </section>
-
-  <section class="py-24">
-    <div class="case-study-shell">
-      <article class="case-article">
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Problem</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Banking QA creates strong constraints for automation.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Banking migration and integration testing covered transaction correctness, API behavior, and database consistency.</p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">What I built</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Migration testing and a Core Banking automation proof of concept</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">I led and demonstrated a Web, iOS, and Android automation proof of concept to support pre-sales.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">I started manual banking migration testing in January 2025. Later assignments included API test design and reusable SQL checks for post-transaction data consistency.</p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Key highlights</h2>
-          <ul class="space-y-4 text-[var(--text-muted)] mb-6">
-            {item.highlights.map((h) => <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500">{h}</li>)}
-          </ul>
-          <p class="block-note"><strong class="text-[var(--text-base)]">Outcome:</strong> {item.outcome}</p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Stack</h2>
-          <div class="flex flex-wrap gap-2 mt-4">
-            {item.tags.map((tag) => <span class="tag">{tag}</span>)}
-          </div>
-        </section>
-      </article>
-
-      <aside class="case-aside">
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Evidence</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.outcome}</p>
-        </div>
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Role</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.role}</p>
-        </div>
-      </aside>
-    </div>
+  <section>
+    <h2>What I delivered</h2>
+    <p>I designed manual migration cases and prepared test data starting in January 2025. On later assignments I built reusable API tests and SQL checks for post-transaction consistency.</p>
+    <p>I led and demonstrated a Katalon and Appium proof of concept for Core Banking workflows across web, iOS, and Android. The demonstration established cross-platform automation feasibility for pre-sales within the proof-of-concept scope.</p>
   </section>
-</BaseLayout>
+</CaseStudyLayout>

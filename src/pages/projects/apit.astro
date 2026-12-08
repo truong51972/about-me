@@ -1,87 +1,30 @@
 ---
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { withBase } from "../../lib/paths";
-import BaseLayout from "../../layouts/BaseLayout.astro";
 import { cases } from "../../data/profile";
-const item = cases.find((caseItem) => caseItem.slug === "apit")!;
+const item = cases.find((entry) => entry.slug === "apit")!;
 ---
-<BaseLayout title="APIT" description="APIT AI capstone project case study." >
-  <section class="border-b border-[var(--border-subtle)] pb-16 pt-28 md:pb-24 md:pt-36">
-    <div class="site-shell">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="rounded-md border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">{item.label}</span>
-        {item.period && <span class="tag">{item.period}</span>}
-      </div>
-      <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-base)] mb-6 leading-tight max-w-4xl">APIT: Agent Programmatic Integration Testing.</h1>
-      <p class="text-lg text-[var(--text-muted)] max-w-3xl leading-relaxed mb-6">{item.summary}</p>
-      <div class="flex flex-wrap gap-4">
-        {item.docsUrl && <a class="btn-primary" href={withBase(item.docsUrl)} target="_blank" rel="noreferrer">Open capstone PDF</a>}
-        <a class="btn-secondary" href={withBase("projects/")}>Back to projects</a>
-      </div>
-    </div>
+
+<CaseStudyLayout item={item} title="APIT: Agent Programmatic Integration Testing" maturity="Capstone prototype" documentLabel="Read the APIT capstone report (PDF)">
+  <section>
+    <h2>Problem</h2>
+    <p>Running API checks is straightforward once the cases exist. Turning specifications into cases with the right inputs and expected responses still takes manual work.</p>
   </section>
-
-  <section class="py-24">
-    <div class="case-study-shell">
-      <article class="case-article">
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Problem</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Manual API test design does not scale.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Execution tools like Postman and JMeter still depend on manually designed test cases. APIT demonstrates LLM-based test generation: it reads API documentation, defines test scope, generates structured test cases, executes them, and reports pass/fail outcomes.</p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Solution architecture</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">A controlled model lifecycle from domain data to deployable inference.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The three-person team created 1,258 bilingual samples split into 1,000 training, 129 validation, and 129 test samples. I designed the system architecture and worked on performance optimization. The team fine-tuned two small models and served the selected model through a vLLM endpoint on RunPod.</p>
-          <div class="diagram">
-            <div class="diagram-step"><b>Document preprocessing</b><span>Standardize API docs from OpenAPI, Swagger, PDF, or structured text.</span></div>
-            <div class="diagram-step"><b>Test scope</b><span>Select requirements, endpoints, and value/risk boundaries for generation.</span></div>
-            <div class="diagram-step"><b>Model adaptation</b><span>Synthetic data + LoRA/QLoRA adapt a small model to structured API-test generation.</span></div>
-            <div class="diagram-step"><b>Serving & execution</b><span>OpenAI-compatible vLLM inference feeds test execution, validation, and reporting.</span></div>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Evaluation</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Fine-tuned Qwen reached 0.655 macro-F1 on the test split.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The comparison uses the capstone’s 129 held-out test samples from the full 1,258-sample dataset. The team used the same LoRA fine-tuning setup for both models.</p>
-          <div class="evidence-card mb-6">
-            <h4 class="font-semibold text-[var(--text-base)] mb-4">Test-set macro-F1</h4>
-            <dl class="spec-list">
-              <div><dt>Llama-3.2-3B (fine-tuned baseline)</dt><dd>0.463</dd></div>
-              <div><dt>Qwen-2.5-3B (fine-tuned)</dt><dd>0.655</dd></div>
-              <div><dt>Relative improvement over baseline</dt><dd>41.5%</dd></div>
-            </dl>
-          </div>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The reference-based evaluation compares generated test-case fields with human-annotated references using fuzzy text matching, numeric tolerances, and categorical matching.</p>
-          {item.docsUrl && <p class="text-sm"><a href={withBase(item.docsUrl) + "#page=38"}>Capstone report, Section 6.2.3 and Table 13</a></p>}
-          <p class="mt-3 text-sm text-[var(--text-muted)]">The public checkout uses different dataset counts and lacks the exact notebook inputs. <a href="https://github.com/truong51972/API-Testing/issues/34">APIT reproducibility follow-up</a></p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Stack</h2>
-          <div class="flex flex-wrap gap-2 mt-4">
-            {item.tags.map((tag) => <span class="tag">{tag}</span>)}
-          </div>
-        </section>
-      </article>
-
-      <aside class="case-aside">
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Result</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.outcome}</p>
-        </div>
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Spec</h3>
-          <dl class="spec-list">
-            <div><dt>Role</dt><dd>{item.role}</dd></div>
-            <div><dt>Full dataset (capstone report)</dt><dd>1,258 samples</dd></div>
-            <div><dt>Models</dt><dd>Qwen-2.5-3B, Llama-3.2-3B</dd></div>
-            <div><dt>Method</dt><dd>LoRA/QLoRA · 4-bit training</dd></div>
-            <div><dt>Serving</dt><dd>vLLM · RunPod</dd></div>
-          </dl>
-        </div>
-      </aside>
-    </div>
+  <section>
+    <h2>What we built</h2>
+    <p>I designed the architecture and worked on performance optimization in a three-person capstone team. The application turns API documentation into a test scope, generates structured cases, executes them, and reports results.</p>
+    <p>We used LoRA to adapt small models to the output format, then served the selected model on RunPod through an OpenAI-compatible vLLM endpoint.</p>
   </section>
-</BaseLayout>
+  <section>
+    <h2>Held-out evaluation</h2>
+    <p>The bilingual dataset contained 1,258 samples, split into 1,000 training, 129 validation, and 129 held-out test samples.</p>
+    <p>The capstone reports token-level macro-F1 on the held-out split:</p>
+    <dl class="diagram my-4">
+      <div class="diagram-step"><dt>Fine-tuned Llama-3.2-3B</dt><dd class="text-2xl font-semibold">0.463</dd></div>
+      <div class="diagram-step"><dt>Fine-tuned Qwen2.5-3B</dt><dd class="text-2xl font-semibold">0.655</dd></div>
+    </dl>
+    <p>Relative improvement: 41.5%. This measures structured test generation, not production API-test coverage. The report also describes reference-based field matching.</p>
+    {item.docsUrl && <p><a href={withBase(item.docsUrl) + "#page=38"}>Capstone report, Section 6.2.3 and Table 13</a></p>}
+    <p>The public checkout differs from the reported dataset and lacks exact notebook inputs; see <a href="https://github.com/truong51972/API-Testing/issues/34">reproducibility follow-up</a>.</p>
+  </section>
+</CaseStudyLayout>

@@ -16,8 +16,8 @@ skills:
 experience:
 - id: ivs
   highlights:
-  - bullet-1
   - bullet-2
+  - bullet-1
   - bullet-3
 - id: fsa
   highlights:

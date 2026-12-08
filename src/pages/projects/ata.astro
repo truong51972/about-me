@@ -1,99 +1,42 @@
 ---
-import { withBase } from "../../lib/paths";
 import ProductScreenshot from "../../components/ProductScreenshot.astro";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { cases } from "../../data/profile";
-const item = cases.find((caseItem) => caseItem.slug === "ata")!;
+import { withBase } from "../../lib/paths";
+const item = cases.find((entry) => entry.slug === "ata")!;
 ---
-<BaseLayout title="Agent Assurance — AI Agent Evaluation Platform" description="Agent Assurance, a record-first validation and regression layer for agentic systems, by Tran Quoc Truong.">
-  <section class="border-b border-[var(--border-subtle)] pb-16 pt-28 md:pb-24 md:pt-36">
-    <div class="site-shell">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="rounded-md border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">{item.label}</span>
-        {item.period && <span class="tag">{item.period}</span>}
-      </div>
-      <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-base)] mb-6 leading-tight max-w-4xl">{item.title}: {item.subtitle}</h1>
-      <p class="text-lg text-[var(--text-muted)] max-w-3xl leading-relaxed mb-8">{item.summary}</p>
-      <div class="flex flex-wrap gap-4">
-        <a class="btn-primary" href={withBase("projects/omni-agent/")}>View Omni-Agent</a>
-        <a class="btn-secondary" href={withBase("projects/")}>Back to projects</a>
-      </div>
-    </div>
+
+<CaseStudyLayout item={item} title="ATA and Flezi Polaris">
+  <section>
+    <h2>Problem</h2>
+    <p>An agent can return a plausible answer after skipping a required tool or mishandling an intermediate failure. A useful regression check needs evidence from the steps that led to the answer.</p>
+  </section>
+  <section>
+    <h2>What I built</h2>
+    <p>I designed and built the standalone ATA engine from scratch. It captures model and tool activity through LiteLLM and OpenTelemetry, normalizes it into execution records, and evaluates those records against behavioral requirements. FastAPI manages runs, Celery and Redis handle background work, and PostgreSQL stores versioned scenarios and results.</p>
+  </section>
+  <section>
+    <h2>Key decisions</h2>
+    <p>I separated capture from evaluation so the same records can be scored again. A failed behavior check keeps its decisive record and rationale, and retries target the affected behavior group. Insufficient evidence yields an inconclusive verdict.</p>
+  </section>
+  <section id="run-evidence">
+    <h2>Run evidence in Omni-Agent</h2>
+    <dl class="diagram">
+      <div class="diagram-step"><dt>Git-owned BDD tests</dt><dd>The pytest-bdd SDK submits execution observations.</dd></div>
+      <div class="diagram-step"><dt>Evaluate behavior</dt><dd>Agent Assurance correlates available evidence and stores the report.</dd></div>
+      <div class="diagram-step"><dt>Inspect the run</dt><dd>The console shows results and frozen scenario source.</dd></div>
+    </dl>
+    {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
+  </section>
+  <section>
+    <h2>Team recognition</h2>
+    <p>Team Nova4Test earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026 with ATA. I later designed trace reconstruction and evidence-backed quality gates for Flezi Polaris, the team solution that won the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.</p>
+    <p>The evidence-first design also informed <a href={withBase("projects/omni-agent/")}>Agent Assurance in Omni-Agent</a>, where the test suite owns scenarios in Git.</p>
   </section>
 
-  <section class="py-24">
-    <div class="case-study-shell">
-      <article class="case-article">
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Problem</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Traditional pass/fail testing does not explain agent behavior.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Agentic systems are probabilistic, multi-turn, and tool-using. A correct final answer does not prove that the agent used the right context, selected the right tools, handled intermediate failures safely, or behaved consistently across repeated runs.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Agent Assurance applies software-testing discipline to those systems by treating runtime execution as evidence, preserving it as durable records, and evaluating behavior against explicit requirements and scenarios.</p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Capture model</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Capture execution evidence before evaluation</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Execution evidence can be captured through LiteLLM or native OpenTelemetry paths. Multi-turn messages, tool calls, tool results, model responses, usage, and runtime metadata are reconstructed into normalized records before evaluation.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Keeping capture separate from evaluation preserves raw evidence, makes regressions reproducible, and allows evaluation logic to evolve without changing the system under test.</p>
-        </section>
-
-        <section id="run-evidence">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Run evidence in Omni-Agent</h2>
-          <ol class="diagram architecture-flow" role="list">
-            <li class="diagram-step"><b>Run Git-owned BDD tests</b><span>The pytest-bdd SDK runs with the test suite and submits execution observations.</span></li>
-            <li class="diagram-step"><b>Reconstruct and evaluate</b><span>Agent Assurance correlates available trace evidence, evaluates behavior, and stores an immutable report.</span></li>
-            <li class="diagram-step"><b>Inspect the run</b><span>The console links scenario results to captured evidence and the frozen test source.</span></li>
-          </ol>
-          {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Evaluation model</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Evaluate each execution record</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Each record is evaluated across semantic behavior groups using a single evaluator workflow. The result retains evidence and rationale for each decision, and retries remain scoped to the affected group rather than re-running the entire evaluation.</p>
-          <ul class="space-y-4 text-[var(--text-muted)] mb-6">
-            <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500">Missing or insufficient evidence produces an <strong class="text-[var(--text-base)]">inconclusive</strong> result instead of a guessed score.</li>
-            <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500">Configured behavior evaluation uses <strong class="text-[var(--text-base)]">worst-record aggregation</strong>, so decisive failures are not hidden by strong averages elsewhere.</li>
-            <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500">The decisive record is retained and surfaced so a verdict is auditable rather than opaque.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Standalone ATA architecture</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Thin control plane, asynchronous evaluation, durable evidence.</h3>
-          <ul class="space-y-4 text-[var(--text-muted)] mb-6">
-            <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">FastAPI API</strong> — project-scoped assurance configuration, run lifecycle, and reporting.</li>
-            <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">Celery + Redis</strong> — asynchronous trace finalization and evaluation work.</li>
-            <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">PostgreSQL</strong> — durable requirements, scenarios, execution records, evaluation results, and version snapshots.</li>
-            <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">LiteLLM + OpenTelemetry</strong> — complementary runtime capture paths for model traffic and native agent traces.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Stack</h2>
-          <div class="flex flex-wrap gap-2 mt-4">
-            {item.tags.map((tag) => <span class="tag">{tag}</span>)}
-          </div>
-        </section>
-      </article>
-
-      <aside class="case-aside">
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Role</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.role}</p>
-        </div>
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Evidence</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.outcome}</p>
-        </div>
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Current model</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-4"><strong class="text-[var(--text-base)]">Unit:</strong> normalized agent execution Records and Trial evidence</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-4"><strong class="text-[var(--text-base)]">Aggregation:</strong> worst-record behavior gate</p>
-          <p class="text-[var(--text-muted)] leading-relaxed"><strong class="text-[var(--text-base)]">Reproducibility:</strong> versioned requirements and scenarios</p>
-        </div>
-      </aside>
-    </div>
-  </section>
-</BaseLayout>
+  <figure slot="evidence">
+    <img class="media-panel w-full" src={withBase("images/ivs-solution-day-2026-gold.jpg")} width="1280" height="853" loading="lazy" decoding="async" alt="Flezi Polaris team accepting the Golden Solution Prize" />
+    <figcaption class="mt-2 text-sm text-[var(--text-secondary)]">IVS Solution Day 2.0, September 2026</figcaption>
+  </figure>
+  <a slot="evidence" href={withBase("images/ivs-hackthon-2nd.jpg")}>View Nova4Test’s hackathon award photo</a>
+</CaseStudyLayout>

@@ -351,93 +351,50 @@
     width: 100%;
     max-width: var(--shell-width);
     grid-template-columns: minmax(0, 1fr);
-    gap: 3rem;
+    gap: 2.5rem;
     padding-inline: var(--gutter);
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    padding-block: 2.5rem 4rem;
   }
 
   @media (min-width: 1024px) {
     .case-study-shell {
-      grid-template-columns: minmax(0, 1fr) 22rem;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 25%);
       gap: 4rem;
-      padding-top: 6rem;
-      padding-bottom: 6rem;
+      padding-block: 3.5rem 5rem;
     }
   }
 
   .case-article {
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
-  }
-
-  .case-article h2 {
-    margin-bottom: 1rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--brand-deep);
-  }
-
-  .case-article h3 {
-    margin-bottom: 1.25rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--text-primary);
-  }
-
-  @media (min-width: 768px) {
-    .case-article h3 {
-      font-size: 1.875rem;
-    }
-  }
-
-  .case-article p {
-    margin-bottom: 1.25rem;
     max-width: 68ch;
-    line-height: 1.75;
-    color: var(--text-secondary);
-  }
-
-  .case-article ul {
-    margin-bottom: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    display: grid;
+    align-content: start;
+    gap: 2rem;
     line-height: 1.7;
     color: var(--text-secondary);
   }
 
-  .case-article pre {
-    margin-bottom: 1.5rem;
-    max-width: 100%;
-    overflow-x: auto;
-    border-radius: var(--radius-panel);
-    border: 1px solid var(--border-subtle);
-    background-color: var(--bg-subtle);
-    padding: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    line-height: 1.75;
+  .case-article section + section {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1.5rem;
+  }
+
+  .case-article h2 {
+    margin-bottom: .65rem;
+    font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+    font-weight: 650;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  .case-article p + p {
+    margin-top: .85rem;
+  }
+
+  .case-article a {
     color: var(--brand-deep);
-  }
-
-  .case-aside {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  @media (min-width: 1024px) {
-    .case-aside {
-      position: sticky;
-      top: 6rem;
-      align-self: flex-start;
-    }
+    text-decoration: underline;
+    text-underline-offset: .2em;
   }
 
   .evidence-card {
@@ -463,8 +420,6 @@
   }
 
   .diagram {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -473,37 +428,6 @@
   @media (min-width: 768px) {
     .diagram {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .architecture-flow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
-
-  .architecture-flow > :not(:last-child) {
-    position: relative;
-  }
-
-  .architecture-flow > :not(:last-child)::after {
-    position: absolute;
-    bottom: -1rem;
-    left: 50%;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-right: 1px solid var(--text-muted);
-    border-bottom: 1px solid var(--text-muted);
-    transform: translateX(-50%) rotate(45deg);
-    content: "";
-  }
-
-  .architecture-branches > :first-child {
-    grid-column: 1 / -1;
-  }
-
-  .compact-diagram {
-    @media (min-width: 768px) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -516,44 +440,14 @@
     color: var(--text-secondary);
   }
 
-  .diagram-step b {
-    display: block;
+  .diagram-step dt {
     margin-bottom: 0.5rem;
     font-weight: 700;
     color: var(--text-primary);
   }
 
-  .diagram-step span {
-    display: block;
+  .diagram-step dd {
     line-height: 1.6;
-  }
-
-  .spec-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    font-size: 0.875rem;
-  }
-
-  .spec-list div {
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 0.75rem;
-  }
-
-  .spec-list div:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .spec-list dt {
-    margin-bottom: 0.25rem;
-    color: var(--text-muted);
-    font-size: 0.8125rem;
-  }
-
-  .spec-list dd {
-    font-weight: 600;
-    color: var(--text-primary);
   }
 
   .block-note {
