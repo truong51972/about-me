@@ -15,6 +15,7 @@ const item = cases.find((entry) => entry.slug === "iqp")!;
   </section>
   <section id="architecture">
     <h2 id="technologies">Key decisions</h2>
+    <dl class="diagram my-4"><div class="diagram-step col-span-full"><dt>Workspace portal and MCP clients</dt><dd>Central gateway enforces workspace boundaries and routes requests.</dd></div><div class="diagram-step"><dt>Retrieval</dt><dd>Lexical, semantic and graph-based lookup.</dd></div><div class="diagram-step"><dt>Ingestion</dt><dd>Background repository scanning, parsing and graph construction.</dd></div></dl>
     <p>I combined lexical matching for exact identifiers, semantic search for concept queries, and graph traversal for relationships between artifacts. Background workers handle repository scanning and indexing separately from interactive lookups.</p>
   </section>
   <section id="outcome">

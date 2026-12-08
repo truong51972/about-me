@@ -1,0 +1,27 @@
+---
+import type { ProjectCase } from "../data/profile";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  screenshot: NonNullable<ProjectCase["screenshot"]>;
+}
+
+const { screenshot } = Astro.props;
+const src = withBase(screenshot.src);
+---
+
+<figure class="my-6">
+  <img
+    class="proof-image"
+    src={src}
+    alt={screenshot.alt}
+    width={screenshot.width}
+    height={screenshot.height}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+    {screenshot.caption}
+    <a class="mt-1 inline-block min-h-6 underline underline-offset-2" href={src}>Open full-size screenshot</a>
+  </figcaption>
+</figure>

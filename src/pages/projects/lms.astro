@@ -14,6 +14,14 @@ const item = cases.find((entry) => entry.slug === "lms")!;
     <p>During my FPT Software Academy internship, I built the first version in Django with course administration, enrollment, quizzes, and role-based access. I added spreadsheet import and kept face detection in a separate FastAPI service so the core assessment workflows could run independently of model inference.</p>
   </section>
   <section>
+    <h2>Architecture</h2>
+    <dl class="diagram">
+      <div class="diagram-step col-span-full"><dt>Browser and Nginx</dt><dd>Reverse proxy and static/media delivery.</dd></div>
+      <div class="diagram-step"><dt>Django LMS</dt><dd>Courses, users, quizzes and assessment state.</dd></div>
+      <div class="diagram-step"><dt>FastAPI model service</dt><dd>Separate face-presence inference.</dd></div>
+    </dl>
+  </section>
+  <section>
     <h2>Outcome</h2>
     <p>The larger team implementation adopted the prototype’s core design. I continued as a primary developer on that team. The linked repository contains my initial implementation.</p>
   </section>

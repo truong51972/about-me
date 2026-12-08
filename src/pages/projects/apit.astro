@@ -1,5 +1,6 @@
 ---
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import { withBase } from "../../lib/paths";
 import { cases } from "../../data/profile";
 const item = cases.find((entry) => entry.slug === "apit")!;
 ---
@@ -17,6 +18,13 @@ const item = cases.find((entry) => entry.slug === "apit")!;
   <section>
     <h2>Held-out evaluation</h2>
     <p>The bilingual dataset contained 1,258 samples, split into 1,000 training, 129 validation, and 129 held-out test samples.</p>
-    <p>{item.outcome} The score measures structured test generation under capstone conditions. End-to-end test effectiveness on production APIs was outside the experiment.</p>
+    <p>The capstone reports token-level macro-F1 on the held-out split:</p>
+    <dl class="diagram my-4">
+      <div class="diagram-step"><dt>Fine-tuned Llama-3.2-3B</dt><dd class="text-2xl font-semibold">0.463</dd></div>
+      <div class="diagram-step"><dt>Fine-tuned Qwen2.5-3B</dt><dd class="text-2xl font-semibold">0.655</dd></div>
+    </dl>
+    <p>Relative improvement: 41.5%. This measures structured test generation, not production API-test coverage. The report also describes reference-based field matching.</p>
+    {item.docsUrl && <p><a href={withBase(item.docsUrl) + "#page=38"}>Capstone report, Section 6.2.3 and Table 13</a></p>}
+    <p>The public checkout differs from the reported dataset and lacks exact notebook inputs; see <a href="https://github.com/truong51972/API-Testing/issues/34">reproducibility follow-up</a>.</p>
   </section>
 </CaseStudyLayout>

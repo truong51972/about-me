@@ -1,4 +1,5 @@
 ---
+import ProductScreenshot from "../../components/ProductScreenshot.astro";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { cases } from "../../data/profile";
 import { withBase } from "../../lib/paths";
@@ -17,6 +18,15 @@ const item = cases.find((entry) => entry.slug === "ata")!;
   <section>
     <h2>Key decisions</h2>
     <p>I separated capture from evaluation so the same records can be scored again. A failed behavior check keeps its decisive record and rationale, and retries target the affected behavior group. Insufficient evidence yields an inconclusive verdict.</p>
+  </section>
+  <section id="run-evidence">
+    <h2>Run evidence in Omni-Agent</h2>
+    <dl class="diagram">
+      <div class="diagram-step"><dt>Git-owned BDD tests</dt><dd>The pytest-bdd SDK submits execution observations.</dd></div>
+      <div class="diagram-step"><dt>Evaluate behavior</dt><dd>Agent Assurance correlates available evidence and stores the report.</dd></div>
+      <div class="diagram-step"><dt>Inspect the run</dt><dd>The console shows results and frozen scenario source.</dd></div>
+    </dl>
+    {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
   </section>
   <section>
     <h2>Team recognition</h2>

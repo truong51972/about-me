@@ -1,4 +1,5 @@
 ---
+import ProductScreenshot from "../../components/ProductScreenshot.astro";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { cases } from "../../data/profile";
 import { withBase } from "../../lib/paths";
@@ -37,6 +38,7 @@ const item = cases.find((entry) => entry.slug === "omni-agent")!;
   </section>
   <section>
     <h2>Validation and deployment</h2>
+    {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
     <p>The local Compose setup separates the platform, knowledge, and assurance services. LiteLLM, Ollama, and Docling are optional services. Nginx handles ingress and Cloudflare Tunnel is opt-in.</p>
     <p>Validation is scoped to controlled tests in pre-production. Runs can record an immutable candidate build identity. Full release approval remains outside the platform’s current scope.</p>
   </section>
