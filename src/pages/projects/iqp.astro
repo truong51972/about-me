@@ -5,19 +5,19 @@ const item = cases.find((entry) => entry.slug === "iqp")!;
 ---
 
 <CaseStudyLayout item={item} title="IQP: Intelligent Quality Platform">
-  <section>
+  <section id="overview">
     <h2>Problem</h2>
     <p>Product specifications, code, and tests live in separate places. Engineers and AI tools need a way to follow a requirement to the relevant implementation and verification evidence across repositories.</p>
   </section>
-  <section>
-    <h2>What I built</h2>
+  <section id="capabilities">
+    <h2 id="contributions">What I built</h2>
     <p>At FPT Software, I designed backend service boundaries for ingestion, repository indexing, and workspace-scoped retrieval. I built code intelligence workflows that link product concepts with source and test files and expose that context to MCP-compatible tools.</p>
   </section>
-  <section>
-    <h2>Key decisions</h2>
+  <section id="architecture">
+    <h2 id="technologies">Key decisions</h2>
     <p>I combined lexical matching for exact identifiers, semantic search for concept queries, and graph traversal for relationships between artifacts. Background workers handle repository scanning and indexing separately from interactive lookups.</p>
   </section>
-  <section>
+  <section id="outcome">
     <h2>Outcome and scope</h2>
     <p>These workflows supplied traceable engineering context through a working internal platform. The source code, product screens, and client artifacts are confidential.</p>
   </section>
