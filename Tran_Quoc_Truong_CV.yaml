@@ -40,7 +40,7 @@ facts:
   experience:
     ivs:
       company: FPT Software
-      position: Applied AI Engineer & Automation Tester (IVS)
+      position: AI Engineer since Dec 2026 · Previously Automation Tester (IVS)
       start_date: 2024-12
       end_date: present
       location: Ho Chi Minh City, Vietnam
@@ -48,10 +48,8 @@ facts:
         bullet-1: 'IQP (Code Intelligence): Designed multi-repository code intelligence combining semantic,
           lexical, and code-graph retrieval to provide traceable implementation and test context through
           MCP-enabled AI workflows.'
-        bullet-2: 'Agent Assurance: Built trace-based evaluation against versioned requirements to support
-          evidence-backed regression analysis and explicit quality gates.'
-        bullet-3: 'Banking Automation: Built reusable API, database, and cross-platform regression automation
-          for banking and payment workflows with SQL-based transaction validation.'
+        bullet-2: 'Flezi Polaris (AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for the team’s award-winning solution.'
+        bullet-3: 'Banking QA: Started migration testing in Jan 2025, then built reusable API, SQL, and cross-platform regression checks.'
     fsa:
       company: FPT Software
       position: Full-Stack Developer Intern (FSA)
@@ -69,15 +67,13 @@ facts:
     solution-day:
       name: Golden Solution Prize (1st Place) — IVS Solution Day 2.0 2026
       date: 2026-09
-      summary: Recognized for Flezi Polaris, an Agent Assurance solution combining execution traceability,
-        behavioral evaluation, and auditable quality gates.
+      summary: Contributed trace-based evaluation and quality gates to the Flezi Polaris team solution.
     hackathon:
       name: 2nd Runner-up (3rd Place) — IVS Hackathon 2026
       date: 2026-08
-      summary: Independently architected the Agent Assurance engine later integrated into Omni-Agent,
-        enabling trace-based evaluation and quality verification.
+      summary: Independently designed and built ATA from scratch. Team Nova4Test received the award.
     research:
-      name: Second Prize — Autonomous Driving Research Paper Competition
+      name: Second Prize — FPT University Scientific Research Festival 2024
       date: 2024-04
       summary: Sole-authored the project, from dataset labeling and YOLOv8 training to lane segmentation
         and PID steering control.
@@ -89,27 +85,23 @@ facts:
       highlights:
         bullet-1: 'Solution Architecture: Designed project-scoped FastAPI services with independent data
           ownership, authorization boundaries, and durable asynchronous workflows.'
-        bullet-2: 'Knowledge Engineering: Built versioned Docling/OCR processing and PostgreSQL–Qdrant
+        bullet-2: 'Knowledge Engineering: Built versioned Docling/OCR processing and PostgreSQL/pgvector
           hybrid retrieval, preserving usable documents through recoverable indexing failures.'
         bullet-3: 'Agentic RAG & Trust: Orchestrated LangGraph research agents through MCP, with run-scoped
           citations, immutable answer evidence, and input/context/output guardrails.'
-        bullet-4: 'Agent Assurance: Built versioned Scenarios and qualified Run snapshots, linking OpenTelemetry
-          evidence with deterministic quality gates for reproducible agent evaluation.'
-        bullet-5: 'Product Engineering: Reduced first-test STFV from 33 to 6 actions (4 for demo) through
-          guided onboarding in a controlled Playwright fixture, preserving preflight checks and informed
-          consent.'
+        bullet-4: 'Agent Assurance: Runs Git-owned BDD tests via a pytest-bdd SDK, with server-side evidence capture, semantic evaluation, and immutable reports.'
+        bullet-5: 'Deployment: Split the control plane, knowledge, and assurance into separate Compose stacks with private persistence and optional inference services.'
     apit:
       name: APIT — Agent Programmatic Integration Testing
-      summary: AI-assisted API testing framework generating structured test scenarios from API documentation
-        via fine-tuned LLMs.
+      summary: Designed the system architecture for a three-person capstone on generating API test scenarios
+        from documentation.
       highlights:
-        bullet-1: Developed a bilingual synthetic dataset generation pipeline producing 1,258 domain-specific
-          API testing samples.
-        bullet-2: Fine-tuned Qwen2.5-3B with LoRA/QLoRA using a 1,258-sample dataset; reached test macro-F1
-          of 0.655 (+41.5% relative to fine-tuned Llama-3.2-3B).
-        bullet-3: Deployed the fine-tuned model on RunPod through an OpenAI-compatible vLLM service with
+        bullet-1: The team used 1,258 bilingual samples, including 129 held-out test samples.
+        bullet-2: On 129 test samples, LoRA-tuned Qwen2.5-3B reached token-level macro-F1 of 0.655
+          versus 0.463 for fine-tuned Llama-3.2-3B (+41.5% relative).
+        bullet-3: The team served the fine-tuned model on RunPod through an OpenAI-compatible vLLM service with
           quantized inference and runtime LoRA adapters.
-        bullet-4: Implemented a hybrid evaluation pipeline combining LLM-as-a-Judge, fuzzy matching, and
+        bullet-4: The team evaluated outputs combining LLM-as-a-Judge, fuzzy matching, and
           deterministic JSON-schema validation.
     e-commerce:
       name: E-Commerce AI Assistant — Conversational RAG & Search
@@ -150,16 +142,12 @@ facts:
         delivery: Integrated workspace-scoped backend services, asynchronous indexing, and MCP-compatible
           AI clients; proprietary project details remain confidential.
     banking:
-      name: Core Banking & Payment Hub QA Automation
-      summary: FPT Software IVS delivery validating transaction integrity across API, database, web, and
-        mobile workflows; client details remain confidential.
+      name: Banking QA & Cross-Platform Automation
+      summary: FPT Software IVS banking validation across API, database, web, and mobile workflows from Jan 2025.
       highlights:
-        channels: Built and demonstrated a cross-platform automation proof of concept spanning Web, iOS,
-          and Android.
-        validation: Validated end-to-end transaction flows using Postman API tests, reusable SQL checks,
-          regression testing, and JMeter stress testing.
-        regression: Developed reusable automation and transaction-validation workflows to support repeatable
-          regression checks.
+        channels: Led and demonstrated a Web, iOS, and Android automation proof of concept for pre-sales.
+        validation: Designed and ran banking API tests and used reusable SQL checks to verify post-transaction data.
+        regression: Designed manual migration test cases and prepared test data from Jan 2025.
     assurance:
       name: Agent Assurance — AI Agent Testing & Evaluation
       summary: Independently designed evaluation infrastructure connecting runtime traces, behavioral
@@ -169,8 +157,7 @@ facts:
           records for reproducible agent tests.
         verdicts: Preserved decisive failures through worst-record aggregation and returned inconclusive
           outcomes when evidence was insufficient.
-        boundaries: Integrated versioned Scenarios and qualified Run snapshots into pre-production Omni-Agent;
-          complete release-decision governance remains future work.
+        boundaries: Carried the evidence-first approach into pre-production Omni-Agent, which now runs Git-owned BDD tests through a pytest-bdd SDK.
   education:
     masters:
       institution: FPT School of Business & Technology

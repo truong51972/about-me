@@ -27,7 +27,7 @@ export interface ProjectCase {
 export const site = {
   name: "Tran Quoc Truong",
   shortName: "TQT",
-  role: "Applied AI Engineer · AI Agents & RAG · Backend Systems",
+  role: "Applied AI Engineer",
   tagline: "Turning real operational problems into reliable AI systems.",
   location: "Ho Chi Minh City, Vietnam",
   email: "tranquoctruong20@gmail.com",
@@ -53,14 +53,14 @@ export const cases: ProjectCase[] = [
     period: "2026–Present",
     role: "Solo solution architecture and implementation",
     outcome:
-      "Designed a modular AI platform with independent domain ownership and recoverable processing. A controlled first-test Playwright fixture reduced required actions from 33 to 6 for an own API (4 for demo), without removing preflight or informed consent; this is not production activation or time-savings evidence. The earlier standalone Agent Assurance solution earned 2nd Runner-up (3rd place) at IVS Hackathon 2026.",
+      "Built recoverable document processing, citation-grounded answers, and repeatable BDD evaluation with immutable reports.",
     tags: [
       "LangGraph",
       "FastAPI",
       "Model Context Protocol (MCP)",
       "OpenTelemetry (OTel)",
       "LLM-as-a-Judge",
-      "Qdrant",
+      "pgvector",
       "PostgreSQL",
       "Hybrid Retrieval",
       "Docling",
@@ -72,26 +72,25 @@ export const cases: ProjectCase[] = [
     ],
     highlights: [
       "Solution Architecture: Designed project-scoped FastAPI services with independent persistence, authorization boundaries, and durable asynchronous processing across knowledge and assurance workloads.",
-      "Knowledge Engineering: Built versioned Docling/OCR processing with PostgreSQL full-text and Qdrant hybrid retrieval; recoverable index operations preserve usable document versions.",
+      "Knowledge Engineering: Built versioned Docling/OCR processing with PostgreSQL full-text search and pgvector retrieval; recoverable index operations preserve usable document versions.",
       "Agentic RAG & Trust: Orchestrated LangGraph research agents through MCP tools, run-scoped citations, immutable answer evidence, and input/context/output guardrails.",
-      "Agent Assurance: Designed versioned executable Scenarios, qualified Run snapshots, OpenTelemetry evidence capture, and deterministic quality gates for repeatable AI-agent evaluation.",
-      "Product Engineering: Simplified the First Run First workflow into Connect → Define Test → Run & Result, with controlled Playwright fixture action counts of 33 before vs. 6 for own API or 4 for demo after."
+      "Agent Assurance: Built Git-owned BDD execution via a pytest-bdd SDK, with hosted evidence, semantic evaluation, and immutable reports."
     ]
   },
   {
     slug: "ata",
     label: "Award-Winning AI Assurance",
-    title: "Agent Assurance (ATA) — AI Agent Evaluation Platform",
+    title: "ATA — Agent Test Agent",
     subtitle: "Quality & evaluation infrastructure for autonomous AI agents",
     summary:
-      "An independently designed, evidence-first agent testing solution connecting runtime traces, behavioral evaluation, and explicit quality gates; its core concepts now inform Omni-Agent's Agent Assurance capability.",
+      "An AI agent verification engine I designed and built from scratch to evaluate behavior using runtime evidence.",
     group: "applied-ai-systems",
     visualTier: "featured",
     homepageFeatured: true,
     period: "2026",
-    role: "Solo solution architecture and implementation",
+    role: "AI Quality Engineer · Independent ATA design and implementation",
     outcome:
-      "Earned 2nd Runner-up (3rd place) at IVS Hackathon 2026 for the original assurance solution; its evolution, Flezi Polaris, later received the Golden Solution Prize at IVS Solution Day 2.0 before core capabilities were integrated into Omni-Agent.",
+      "Team Nova4Test earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026 with ATA. I designed trace-based evaluation for Flezi Polaris, the team solution that later won the Golden Solution Prize.",
     tags: [
       "Agent Evaluation",
       "OpenTelemetry",
@@ -123,7 +122,7 @@ export const cases: ProjectCase[] = [
     homepageFeatured: true,
     period: "2026",
     role:
-      "Backend solution design, retrieval, code intelligence, and product integration",
+      "AI Engineer · Backend design, retrieval, and code intelligence",
     outcome:
       "Contributed backend retrieval and MCP-enabled context workflows to a working enterprise platform connecting product knowledge, source code, and quality artifacts.",
     tags: [
@@ -156,34 +155,33 @@ export const cases: ProjectCase[] = [
     homepageFeatured: true,
     period: "2025",
     docsUrl: "docs/apit-capstone.pdf",
-    role: "System architecture and model engineering",
-    outcome: "Built the full model lifecycle from bilingual synthetic data and Qwen-2.5-3B LoRA/QLoRA fine-tuning to OpenAI-compatible vLLM serving, reaching 0.655 macro-F1 (+41.5% over the Llama-3.2-3B baseline).",
+    role: "System Architecture Designer on a three-person capstone team",
+    outcome: "On 129 held-out samples, the capstone reported token-level macro-F1 of 0.655 for LoRA-tuned Qwen2.5-3B versus 0.463 for fine-tuned Llama-3.2-3B (+41.5% relative).",
     tags: ["LLM Fine-Tuning", "LoRA/QLoRA", "Qwen", "vLLM", "RunPod", "API Testing", "Evaluation"],
     highlights: [
-      "Built a bilingual synthetic dataset generation pipeline containing 1,258 API-testing samples.",
-      "Fine-tuned Qwen-2.5-3B with LoRA/QLoRA, achieving 0.655 macro-F1 (+41.5% relative improvement over the Llama-3.2-3B baseline).",
-      "Deployed the fine-tuned model on RunPod through an OpenAI-compatible vLLM service with quantized inference and runtime LoRA adapters.",
-      "Developed an evaluation workflow combining LLM-as-a-Judge, fuzzy matching, and deterministic validation."
+      "The team used 1,258 bilingual samples: 1,000 training, 129 validation, and 129 test.",
+      "The team served the fine-tuned model on RunPod through an OpenAI-compatible vLLM service with quantized inference and runtime LoRA adapters.",
+      "The team used an evaluation workflow combining LLM-as-a-Judge, fuzzy matching, and deterministic validation."
     ]
   },
   {
     slug: "banking-automation",
     label: "Industry delivery",
-    title: "Core Banking & Payment Hub QA Automation",
-    subtitle: "Historical Core Banking and Payment Hub validation work",
+    title: "Banking QA & Cross-Platform Automation",
+    subtitle: "Migration testing, API validation, and cross-platform automation",
     summary:
-      "Client delivery work covering Core Banking and Payment Hub integrations across API, database, web, mobile, regression, and automation testing.",
+      "Banking migration testing and API, database, web, and mobile validation for FPT Software clients.",
     group: "quality-delivery",
     visualTier: "supporting",
     homepageFeatured: false,
-    period: "2024-2026",
-    role: "Applied AI and Quality Engineering contributor",
+    period: "Jan 2025 – May 2026",
+    role: "Manual testing and test automation",
     outcome:
-      "Delivered confidential banking validation work across transaction integrity, regression, API, database, web, and mobile systems.",
-    tags: ["Core Banking", "Payment Hub", "Katalon", "Postman", "SQL", "JMeter"],
+      "Demonstrated cross-platform automation feasibility for Core Banking pre-sales.",
+    tags: ["Core Banking", "Katalon Studio", "Appium", "SQL"],
     highlights: [
-      "Built and demonstrated an omnichannel automation proof of concept across Web, iOS, and Android.",
-      "Validated end-to-end financial transaction flows through API testing, SQL-based database verification, regression testing, and stress testing.",
+      "Led and demonstrated an omnichannel automation proof of concept across Web, iOS, and Android.",
+      "Designed manual migration test cases and prepared test data from January 2025.",
       "Authored reusable SQL validation queries for transaction and database checks.",
       "Built reusable automation and transaction-validation workflows to support repeatable regression checks."
     ]
@@ -263,7 +261,7 @@ export const cases: ProjectCase[] = [
     outcome: "Completed the simulation benchmark in 125.8 seconds with full marks.",
     tags: ["YOLOv8", "PyTorch", "OpenCV", "Computer Vision", "Segmentation", "PID Control", "Unity"],
     highlights: [
-      "Second prize award in a research-paper competition.",
+      "Second Prize at the FPT University Scientific Research Festival 2024.",
       "Built YOLOv8 traffic-sign classification and lane segmentation workflows.",
       "Implemented bird-view lane processing and PID-based steering control in a Unity simulation loop."
     ]
@@ -295,12 +293,12 @@ export const cases: ProjectCase[] = [
 export const timeline = [
   {
     period: "Dec 2024 — Present",
-    title: "Applied AI Engineer & Automation Tester",
+    title: "AI Engineer since Dec 2026 · Previously Automation Tester",
     org: "FPT Software · IVS business unit · Ho Chi Minh City, Vietnam",
     bullets: [
       "IQP (Code Intelligence): Designed multi-repository code intelligence combining semantic, lexical, and code-graph retrieval to provide traceable implementation and test context through MCP-enabled AI workflows.",
-      "Agent Assurance: Built trace-based evaluation against versioned requirements to support evidence-backed regression analysis and explicit quality gates.",
-      "Banking Automation: Built reusable API, database, and cross-platform regression automation for banking and payment workflows with SQL-based transaction validation."
+      "Flezi Polaris (AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for the team solution.",
+      "Banking QA: Started migration testing in Jan 2025, then built reusable API, SQL, and cross-platform regression checks."
     ]
   },
   {
@@ -345,13 +343,13 @@ export const achievements: Achievement[] = [
     category: "Competition",
     period: "Sep 2026",
     org: "IVS Solution Day 2.0 · FPT Software",
-    role: "Solution architecture and technical delivery for Flezi Polaris",
+    role: "AI Quality Engineer · Trace-based evaluation for Flezi Polaris",
     description:
-      "Awarded the Golden Solution Prize for Flezi Polaris, an Agent Assurance solution translating AI-agent reliability needs into trace-based evidence capture, behavioral evaluation, and governed quality verification.",
+      "The Flezi Polaris team received the Golden Solution Prize for its AI agent assurance solution.",
     keyContributions: [
       "Framed AI-agent reliability as a measurable assurance problem with explicit requirements and quality gates",
       "Designed trace-based evidence capture and behavioral evaluation across multi-turn agent executions",
-      "Connected assurance results to reproducible regression and governed release decisions"
+      "Designed reproducible regression analysis and evidence-backed quality gates"
     ],
     images: [
       {
@@ -371,9 +369,9 @@ export const achievements: Achievement[] = [
     period: "Aug 2026",
     org: "IVS Hackathon 2026 (FPT Software)",
     team: "Nova4Test · IVS HCM",
-    role: "Solo architecture & implementation of Agent Assurance engine",
+    role: "AI Quality Engineer · Independent ATA design and implementation",
     description:
-      "Awarded 2nd Runner-up (3rd place) for independently architecting an end-to-end AI Agent Verification engine (Agent Assurance) featuring runtime evidence capture, trace-based behavioral evaluation, and governed quality gates; subsequently integrated into Omni-Agent.",
+      "Team Nova4Test earned 2nd Runner-up (3rd Place) with ATA, the agent verification engine I built from scratch.",
     keyContributions: [
       "Architected LiteLLM & OpenTelemetry instrumentation capturing full multi-turn execution trajectories",
       "Designed idempotent trace reconstruction pipelines keyed by trace/span identity with PostgreSQL & MinIO",
@@ -396,11 +394,11 @@ export const achievements: Achievement[] = [
   },
   {
     id: "research-paper-2024",
-    title: "Second Prize — Autonomous Driving Research Paper Competition",
+    title: "Second Prize — FPT University Scientific Research Festival 2024",
     badge: "Second Prize (Giải Nhì)",
     category: "Research",
     period: "Apr 2024",
-    org: "Student Research Paper Competition · FPT University",
+    org: "FPT University",
     role: "Sole author & end-to-end ML/controls implementer",
     description:
       "Sole-authored and implemented the autonomous-driving research end to end, from data labeling and model training through YOLOv8 perception, lane segmentation, PID steering control, and Unity-based evaluation.",
@@ -412,8 +410,8 @@ export const achievements: Achievement[] = [
     images: [
       {
         src: "images/second-prize-award-wide.webp",
-        alt: "Second Prize award certificate at Research Paper Competition Spring 2024",
-        caption: "Award Ceremony: Second Prize in Student Scientific Research Competition (IT Division)"
+        alt: "Second Prize presentation at the FPT University Scientific Research Festival 2024",
+        caption: "Second Prize for autonomous driving research at the FPT University Scientific Research Festival 2024"
       }
     ],
     projectSlug: "self-driving-car",

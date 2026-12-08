@@ -25,12 +25,6 @@ const item = cases.find((caseItem) => caseItem.slug === "self-driving-car")!;
     <div class="case-study-shell">
       <article class="case-article">
         <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Why this case is included</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">It shows the early applied-AI foundation before the LLM/backend work.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">This case should not replace Omni-Agent or APIT as the main story. It is included as earlier evidence of end-to-end ownership: I handled the data labeling, model training, perception pipeline, control logic, simulation evaluation, and technical writing independently.</p>
-        </section>
-
-        <section>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">System</h2>
           <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Unity simulation, YOLOv8 perception, and PID control.</h3>
           <div class="diagram">
@@ -43,17 +37,11 @@ const item = cases.find((caseItem) => caseItem.slug === "self-driving-car")!;
 
         <section>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Data and result</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">The result is useful, but framed honestly.</h3>
+          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Unity benchmark and limitations</h3>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">The traffic sign task used 18k+ images across seven classes. The lane segmentation task used roughly 8k provided images and 1.5k self-labeled images from the simulation environment, with augmentation.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The system completed the simulation benchmark in 125.8 seconds with full marks. The paper also clearly documents limitations: color-filter robustness, simulation-only evaluation, and primitive controller assumptions.</p>
+          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The system completed the simulation benchmark in 125.8 seconds with a score of 5/5. Evaluation was limited to Unity simulation, with sensitivity to color filtering and a simplified steering controller.</p>
         </section>
 
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Award proof</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Second Prize evidence.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The award image is included as proof, but this case remains in the "Earlier AI Research" tier so the portfolio does not drift away from Applied AI systems, agent evaluation, and backend control-plane work.</p>
-          <img class="proof-image max-w-xl mx-auto" src={withBase("images/second-prize-award-wide.webp")} alt="Second Prize award certificate" loading="lazy" />
-        </section>
       </article>
 
       <aside class="case-aside">

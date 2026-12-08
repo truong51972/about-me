@@ -42,31 +42,32 @@ I combine solution architecture and hands-on engineering to address enterprise k
 
 At FPT Software since September 2024 (including an internship in the FPT Software Academy business unit), my work spans enterprise code intelligence through hybrid retrieval and MCP integration, Agent Assurance through LiteLLM/OpenTelemetry evidence capture, and banking test automation. Reusable API, database, and cross-platform validation supports repeatable regression checks.
 
-Independently, I develop Omni-Agent, a modular Applied AI platform combining versioned document knowledge pipelines, agent runtimes, and evaluation. I also built APIT's fine-tuning and serving workflow using Unsloth/PEFT, RunPod/vLLM, and hybrid evaluation. Agent Assurance received 2nd Runner-up (3rd place) at IVS Hackathon 2026, and Flezi Polaris later received the Golden Solution Prize (1st place) at IVS Solution Day 2.0 2026.
+I independently develop Omni-Agent, a pre-production platform for document retrieval, citation-grounded agent workflows, and Git-owned BDD evaluation. I designed the system architecture for the three-person APIT capstone. I built ATA from scratch for agent verification and later contributed trace-based evaluation to the award-winning Flezi Polaris team solution.
 
-I focus on demonstrated systems, auditable evaluation, and dependable delivery rather than claiming production-scale metrics that have not been measured.
 ---
 
 # Experience
 
 ## FPT Software
 
-Use **FPT Software** as the employer for both roles (continuous tenure since Sep 2024). Group the two positions under the same company where LinkedIn supports it; **IVS** and **FSA** are business units, not separate employers.
+Use **FPT Software** as the employer for all roles (continuous tenure since Sep 2024). Group the positions under the same company where LinkedIn supports it; **IVS** and **FSA** are business units, not separate employers.
 
 ### Title
 
-**Applied AI Engineer & Automation Tester**
+**AI Engineer** (IVS), Dec 2026 to present
+
+**Automation Tester** (IVS), Dec 2024 to Dec 2026
 
 ### Dates
 
-**Dec 2024 — Present**, within FPT Software's **IVS business unit**. Company tenure, including the preceding FSA internship, began in **Sep 2024**. Do not describe the whole period as full-time experience.
+Company tenure began with the FSA internship in **Sep 2024**. AI Engineer and AI Quality Engineer also describe the project roles on IQP and on ATA and Flezi Polaris, respectively.
 
 ### Description
 
 - **IQP — Code Intelligence & Retrieval:** Designed multi-repository semantic, lexical, and code-graph retrieval to provide traceable implementation and testing context through MCP-enabled AI workflows.
-- **Agent Assurance / Flezi Polaris — AI Evaluation Infrastructure:** Architected trace-based evaluation reconstructing agent execution evidence against versioned requirements for auditable regression and quality-gate decisions. Flezi Polaris later received the Golden Solution Prize (1st place) at IVS Solution Day 2.0 2026.
+- **Agent Assurance / Flezi Polaris — AI Evaluation Infrastructure:** Built ATA from scratch. Designed trace reconstruction and evidence-backed quality gates for Flezi Polaris, the team solution that won the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
 - **Automation & Delivery Engineering:** Developed and maintained automated validation workflows across API, database, web, and mobile layers; integrated automated execution into GitLab and Azure DevOps CI pipelines for repeatable regression and delivery workflows.
-- **Banking Systems Verification:** Built reusable cross-platform automation and SQL-based validation across banking and payment systems, including an omnichannel proof of concept across Web, iOS, and Android.
+- **Banking Systems Verification:** Started manual banking migration testing in Jan 2025. Later designed API tests and reusable SQL checks and led a Web, iOS, and Android automation proof of concept for pre-sales.
 
 ### Skills to associate with this experience
 
@@ -157,15 +158,14 @@ Project entries should reinforce the current Applied AI identity. Prefer fewer, 
 Independently architected and built a pre-production Applied AI platform combining enterprise document intelligence, grounded agent workflows, and reproducible AI-agent verification.
 
 - Designed project-scoped FastAPI services with independent domain persistence, authorization, and recoverable asynchronous processing.
-- Built versioned Docling/OCR workflows, PostgreSQL + Qdrant hybrid retrieval, and MCP knowledge access, preserving usable document versions when derived indexing fails.
+- Built versioned Docling/OCR workflows, PostgreSQL/pgvector hybrid retrieval, and MCP knowledge access, preserving usable document versions when derived indexing fails.
 - Orchestrated LangGraph research agents with run-scoped citations, immutable answer evidence, and input/context/output guardrails.
-- Integrated Agent Assurance with versioned executable Scenarios, preflight-qualified Runs, OpenTelemetry evidence, and deterministic evaluation gates.
-- Improved Steps to First Value (STFV) for the exploratory first test: 33 required actions in the full-authoring baseline versus 6 for own API or 4 for demo, in a controlled Playwright fixture. This does not measure production activation, user time, or conversion.
-- Current maturity: active development / pre-production. Complete Release Assurance decisions and evidence packs are not yet baseline capabilities.
+- Built a pytest-bdd SDK for Git-owned BDD tests alongside server-side evidence capture, semantic evaluation, and immutable run reports.
+- Separated platform, knowledge, and assurance into Compose stacks with private persistence and optional LiteLLM, Ollama, and Docling services.
 
 ### Skills
 
-LangGraph, FastAPI, Hybrid Retrieval, PostgreSQL, Qdrant, MCP, Guardrails, OpenTelemetry, LiteLLM, Celery, React, Playwright, Docker.
+LangGraph, FastAPI, Hybrid Retrieval, PostgreSQL, pgvector, MCP, Guardrails, OpenTelemetry, LiteLLM, Celery, React, Playwright, Docker.
 
 ### Replace old content
 
@@ -186,13 +186,13 @@ Remove or replace descriptions centered on:
 
 ### Description
 
-A record-first assurance layer for agentic systems that captures runtime evidence, reconstructs multi-turn execution trajectories, evaluates behavioral dimensions, and produces reproducible regression and quality-gate results.
+I built ATA (Agent Test Agent) from scratch as an assurance layer for agentic systems that captures runtime evidence, reconstructs multi-turn execution trajectories, evaluates behavioral dimensions, and produces reproducible regression and quality-gate results.
 
 - Captures agent interactions through LiteLLM and OpenTelemetry paths and normalizes multi-turn execution evidence into durable evaluation records.
 - Evaluates records across semantic behavior groups while retaining evidence and rationale for reproducible review.
 - Uses worst-record aggregation so decisive failures cannot be hidden by averages; missing evidence remains explicitly inconclusive rather than guessed.
 - Uses versioned requirements and scenarios so assurance runs can preserve historical reproducibility.
-- Received 2nd Runner-up (3rd place) at IVS Hackathon 2026 and later evolved into Flezi Polaris, winner of the Golden Solution Prize (1st place) at IVS Solution Day 2.0 2026.
+- Team Nova4Test earned 2nd Runner-up (3rd Place) with ATA. I later designed trace-based evaluation for Flezi Polaris, the team solution that won the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
 
 ### Skills
 
@@ -210,11 +210,11 @@ LLM Evaluation, LLM-as-a-Judge, OpenTelemetry, LiteLLM, FastAPI, Celery, Postgre
 
 An AI-assisted API testing system that generates structured test scenarios from API documentation using a fine-tuned LLM, pgvector-backed retrieval, and deterministic/model-based evaluation.
 
-- Built a bilingual synthetic dataset generation pipeline containing 1,258 API-testing samples.
-- Fine-tuned Qwen2.5-3B with Unsloth and PEFT LoRA/QLoRA, achieving 0.655 macro-F1, a 41.5% relative improvement over the Llama-3.2-3B baseline.
-- Deployed the adapted model on RunPod through an OpenAI-compatible vLLM service with BitsAndBytes quantization and runtime LoRA adapters.
-- Implemented pgvector-backed cosine-similarity retrieval.
-- Built a hybrid evaluation workflow combining LLM-as-a-Judge, fuzzy matching, and deterministic JSON-schema validation.
+I designed the system architecture and worked on performance optimization on a three-person team.
+
+- The team used 1,258 bilingual samples split into 1,000 training, 129 validation, and 129 test samples.
+- On the held-out split, the team reported token-level macro-F1 of 0.655 for LoRA-tuned Qwen2.5-3B versus 0.463 for fine-tuned Llama-3.2-3B, a relative gain of 41.5%.
+- The team served the adapted model on RunPod through an OpenAI-compatible vLLM service.
 
 ### Skills
 
@@ -288,7 +288,7 @@ Order the most relevant AI awards first.
 
 **Description:**
 
-Awarded the Golden Solution Prize (1st place) at IVS Solution Day 2.0 2026 for Flezi Polaris, an Agent Assurance solution focused on AI-agent evaluation, runtime evidence capture, behavioral verification, and governed quality assurance.
+The Flezi Polaris team won the Golden Solution Prize (1st Place). I designed trace reconstruction and evidence-backed evaluation for the solution.
 
 ---
 
@@ -300,17 +300,17 @@ Awarded the Golden Solution Prize (1st place) at IVS Solution Day 2.0 2026 for F
 
 **Description:**
 
-Awarded 2nd Runner-up (3rd place) for independently architecting an AI Agent Verification engine featuring runtime evidence capture, trace-based behavioral evaluation, and governed regression/quality gates. The core capabilities were subsequently integrated into Omni-Agent.
+Team Nova4Test earned 2nd Runner-up (3rd Place) with ATA, the agent verification engine I built from scratch.
 
 ---
 
-## 3. Second Prize — Autonomous Driving Research Paper Competition
+## 3. Second Prize — FPT University Scientific Research Festival 2024
 
 **Date:** Apr 2024
 
 **Description:**
 
-Independently completed the autonomous-driving research end to end, from data labeling and model training through YOLOv8 perception, lane segmentation, PID steering control, and Unity-based evaluation; completed the benchmark in 125.8 seconds with a 100% score.
+Independently completed the autonomous-driving research end to end, from data labeling and model training through YOLOv8 perception, lane segmentation, PID steering control, and Unity-based evaluation; completed the benchmark in 125.8 seconds with a score of 5/5 in Unity simulation.
 
 ---
 
@@ -581,9 +581,9 @@ Coursework and projects across machine learning, computer vision, AI systems, an
 
 When applying this document to LinkedIn:
 
-- [ ] Change primary headline to `Product Engineer · Applied AI · Backend Systems`.
+- [ ] Use the Applied AI Engineer headline above.
 - [ ] Replace generic `Software Engineer` positioning in About.
-- [ ] Keep the FPT employment title aligned with the current CV (`Applied AI Engineer & Automation Tester`) unless independently verified otherwise.
+- [ ] Use the verified FPT Software titles and dates above.
 - [ ] Keep automation/testing as quality-engineering and delivery evidence rather than primary identity.
 - [ ] Reconcile Skills immediately after Experience; treat recruiter discoverability as a first-class objective.
 - [ ] Target roughly 30–40 high-signal skills rather than blindly filling the maximum allowed count.

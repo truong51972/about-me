@@ -24,9 +24,6 @@ const item = cases.find((caseItem) => caseItem.slug === "ata")!;
     <div class="case-study-shell">
       <article class="case-article">
         <section>
-          <div class="mb-8 rounded-xl border border-sky-500/20 bg-sky-500/10 p-5 text-sm leading-6 text-sky-900 dark:text-sky-200">
-            <strong class="text-sky-950 dark:text-white font-semibold">Award-winning Agent Assurance:</strong> The work was first recognized with 2nd Runner-up (3rd Place) at IVS Hackathon 2026, then presented as <strong>Flezi Polaris</strong> and received the <strong>Golden Solution Prize (1st place)</strong> at IVS Solution Day 2.0 on September 18, 2026. Its core capture, evaluation, and regression concepts are now integrated into Omni-Agent.
-          </div>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Problem</h2>
           <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Traditional pass/fail testing does not explain agent behavior.</h3>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">Agentic systems are probabilistic, multi-turn, and tool-using. A correct final answer does not prove that the agent used the right context, selected the right tools, handled intermediate failures safely, or behaved consistently across repeated runs.</p>
@@ -35,7 +32,7 @@ const item = cases.find((caseItem) => caseItem.slug === "ata")!;
 
         <section>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Capture model</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Record first, then evaluate.</h3>
+          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Capture execution evidence before evaluation</h3>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">Execution evidence can be captured through LiteLLM or native OpenTelemetry paths. Multi-turn messages, tool calls, tool results, model responses, usage, and runtime metadata are reconstructed into normalized records before evaluation.</p>
           <pre class="bg-[var(--bg-subtle)] p-6 rounded-xl border border-[var(--border-subtle)] text-sm font-mono text-sky-800 dark:text-sky-300 overflow-x-auto mb-6">Agent execution
   → LiteLLM / OpenTelemetry capture
@@ -47,7 +44,7 @@ const item = cases.find((caseItem) => caseItem.slug === "ata")!;
 
         <section>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Evaluation model</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Behavior is evaluated per record, not hidden inside an average.</h3>
+          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Evaluate each execution record</h3>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">Each record is evaluated across semantic behavior groups using a single evaluator workflow. The result retains evidence and rationale for each decision, and retries remain scoped to the affected group rather than re-running the entire evaluation.</p>
           <ul class="space-y-4 text-[var(--text-muted)] mb-6">
             <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500">Missing or insufficient evidence produces an <strong class="text-[var(--text-base)]">inconclusive</strong> result instead of a guessed score.</li>
@@ -57,13 +54,7 @@ const item = cases.find((caseItem) => caseItem.slug === "ata")!;
         </section>
 
         <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Reproducibility</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Requirements and scenarios are versioned with the run.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The current Omni-Agent capability publishes immutable Scenario versions containing SUT, Flow, and evaluation policies. Preflight-qualified Runs freeze the exact published contract and capture policy, while Trial evidence and evaluation outcomes remain independently inspectable. Later authoring changes cannot silently rewrite the execution basis.</p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Architecture</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Standalone ATA architecture</h2>
           <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Thin control plane, asynchronous evaluation, durable evidence.</h3>
           <ul class="space-y-4 text-[var(--text-muted)] mb-6">
             <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">FastAPI API</strong> — project-scoped assurance configuration, run lifecycle, and reporting.</li>
@@ -71,12 +62,6 @@ const item = cases.find((caseItem) => caseItem.slug === "ata")!;
             <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">PostgreSQL</strong> — durable requirements, scenarios, execution records, evaluation results, and version snapshots.</li>
             <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">LiteLLM + OpenTelemetry</strong> — complementary runtime capture paths for model traffic and native agent traces.</li>
           </ul>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Maturity</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Recognized in two internal competitions; evolving within Omni-Agent.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The original standalone implementation established the record-first evaluation approach and earned recognition at IVS Hackathon 2026 and IVS Solution Day 2.0. Omni-Agent now implements versioned Scenario contracts, worker-qualified Runs, HTTP/OTLP capture options, and Trial-level quality gates. Immutable Candidate identity is an initial Release Assurance foundation; full baseline comparisons, release decisions, and evidence packs are not yet implemented.</p>
         </section>
 
         <section>
