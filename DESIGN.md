@@ -15,7 +15,7 @@ Use the visual language of an engineering portfolio. Give the candidate's role, 
 ## Layout and interaction
 
 - `.site-shell` and `.case-study-shell` share an 80 rem width cap and 20–32 px fluid gutters. Start with one column. Use the case study evidence rail or split homepage grid from 1024 px when the content fits.
-- Use `.measure` for prose and `.surface-panel` and `.media-panel` for bounded evidence. Keep surfaces flat and let contrast, spacing, and media set the depth.
+- Use `.measure` for prose and `.media-panel` for bounded evidence. Keep surfaces flat and let contrast, spacing, and media set the depth.
 - Use `.btn-primary` for the main action and `.btn-secondary` for neighboring actions. Controls in the header are at least 44 px tall, with CV and email available at narrow widths.
 - Light is the default. The header theme button announces its pressed state and stores the visitor's selection when browser storage is available. The same theme class drives tokens and Tailwind variants.
 - Keep focus visible, offset anchor targets below the fixed header, and honor reduced motion for scroll, transitions, and shared media effects.
@@ -26,4 +26,4 @@ The original desktop hero pushed Featured Work below the first screen. The 390 p
 
 Impeccable's foundation scans found light-theme contrast failures on primary buttons and CV links. Both use the shared accent tokens.
 
-The homepage leads with Omni-Agent's design decisions, followed by APIT, ATA / Flezi Polaris, and IQP in a list separated by rules. Recognition pairs the existing Flezi Polaris team photo with a short list of awards. The homepage portrait is a square WebP crop of `public/images/portrait-photo.png`. Award photos link to the original files.
+The homepage leads with Omni-Agent's design decisions, followed by APIT, ATA / Flezi Polaris, and IQP in a list separated by rules. Recognition pairs the existing Flezi Polaris team photo with a short list of awards. The homepage portrait is the square WebP at `public/images/portrait-home.webp`. Award photos link to optimized evidence images generated from the original photographs; the originals remain under `src/assets/awards/`.

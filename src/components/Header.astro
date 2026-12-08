@@ -51,6 +51,7 @@ const cv = withBase("cv");
     button.addEventListener("click", () => {
       const isDark = root.classList.toggle("dark");
       button.setAttribute("aria-pressed", String(isDark));
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#06080a" : "#f8fafc");
       try {
         localStorage.setItem("theme", isDark ? "dark" : "light");
       } catch {

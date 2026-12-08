@@ -140,13 +140,18 @@ class BuiltSiteTests(unittest.TestCase):
                 for entry in facts["experience"].values():
                     self.assertIn(entry["position"], html)
                     highlights = list(entry["highlights"].values())
-                    for highlight in (highlights[:1] if page == "index.html" else highlights):
+                    for highlight in highlights:
                         self.assertIn(highlight, html)
+                for entry in facts["education"].values():
+                    self.assertIn(entry["area"], html)
+                for skill in facts["technical_skills"].values():
+                    self.assertIn(skill["label"], html)
                 for award in facts["achievements"].values():
                     self.assertIn(award["name"], html)
                 footer = html.split("<footer", 1)[1]
                 direct_email = footer.split("<!--email_off-->", 1)[1].split("<!--/email_off-->", 1)[0]
                 self.assertIn(f'href="mailto:{email}"', direct_email)
+                self.assertIn(email, direct_email.split(">", 1)[1])
 
     def test_pdfs_legacy_aliases_and_static_links(self):
         roles, documents = load_variants()
@@ -177,6 +182,30 @@ class BuiltSiteTests(unittest.TestCase):
         home_links = Links((ROOT / "dist" / "index.html").read_text()).links
         self.assertFalse(any(link.get("href", "").endswith(".pdf") for link in home_links))
         self.assertGreaterEqual(sum(link.get("href") == "/cv/" for link in home_links), 2)
+
+    def test_portfolio_routes_and_metadata(self):
+        dist = ROOT / "dist"
+        cv = unescape((dist / "cv/index.html").read_text())
+        listing = (dist / "projects/index.html").read_text()
+        for slug in ("ata", "vehicle-detection"):
+            self.assertIn(f'/projects/{slug}/', cv)
+            self.assertIn(f'/projects/{slug}/', listing)
+            self.assertTrue((dist / "projects" / slug / "index.html").is_file())
+        self.assertIn("Professional working proficiency", cv)
+        home = (dist / "index.html").read_text()
+        self.assertIn('summary_large_image', home)
+        self.assertIn('application/ld+json', home)
+        self.assertIn('images/social-card.png', home)
+        self.assertLess((dist / "images/social-card.png").stat().st_size, 200_000)
+        self.assertIn('Sitemap:', (dist / "robots.txt").read_text())
+        sitemap = (dist / "sitemap.xml").read_text()
+        self.assertIn('/projects/vehicle-detection/', sitemap)
+        self.assertNotIn('/404', sitemap)
+        self.assertIn("Tech stack", (dist / "projects/omni-agent/index.html").read_text())
+        self.assertNotIn("knowledge-builder.webp", home)
+        self.assertTrue(list((dist / "_astro").glob("ivs-solution-day-2026-gold*.webp")))
+        self.assertTrue(list((dist / "_astro").glob("ivs-hackathon-2nd*.webp")))
+        self.assertTrue(list((dist / "_astro").glob("presenting*.webp")))
 
     def test_missing_artifact_fails(self):
         roles, documents = load_variants()

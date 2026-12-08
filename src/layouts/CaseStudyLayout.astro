@@ -35,14 +35,20 @@ const hasEvidence = item.docsUrl || item.repoUrl || Astro.slots.has("evidence");
     <article class="case-article">
       <slot />
     </article>
-    {hasEvidence && (
-      <aside class="case-evidence" aria-labelledby="evidence-heading">
-        <h2 id="evidence-heading">Evidence</h2>
-        {item.docsUrl && <a href={withBase(item.docsUrl)}>{documentLabel}</a>}
-        {item.repoUrl && <a href={item.repoUrl}>Browse the source on GitHub</a>}
-        <slot name="evidence" />
-      </aside>
-    )}
+    <aside class="case-evidence" aria-label="Project details">
+      <section>
+        <h2>Tech stack</h2>
+        <ul class="mt-3 flex flex-wrap gap-2">{item.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>
+      </section>
+      {hasEvidence && (
+        <section class="grid gap-3 border-t border-border-subtle pt-4">
+          <h2>Evidence</h2>
+          {item.docsUrl && <a href={withBase(item.docsUrl)}>{documentLabel}</a>}
+          {item.repoUrl && <a href={item.repoUrl} target="_blank" rel="noreferrer">Browse the source on GitHub</a>}
+          <slot name="evidence" />
+        </section>
+      )}
+    </aside>
   </div>
 </BaseLayout>
 

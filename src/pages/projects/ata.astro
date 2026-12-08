@@ -3,7 +3,10 @@ import ProductScreenshot from "../../components/ProductScreenshot.astro";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { cases } from "../../data/profile";
 import { withBase } from "../../lib/paths";
+import { awardImage } from "../../lib/award-images";
 const item = cases.find((entry) => entry.slug === "ata")!;
+const gold = await awardImage("images/ivs-solution-day-2026-gold.webp");
+const hackathon = await awardImage("images/ivs-hackathon-2nd.webp");
 ---
 
 <CaseStudyLayout item={item} title="ATA and Flezi Polaris">
@@ -35,8 +38,8 @@ const item = cases.find((entry) => entry.slug === "ata")!;
   </section>
 
   <figure slot="evidence">
-    <img class="media-panel w-full" src={withBase("images/ivs-solution-day-2026-gold.jpg")} width="1280" height="853" loading="lazy" decoding="async" alt="Flezi Polaris team accepting the Golden Solution Prize" />
+    <img class="media-panel w-full" src={gold.src} width={gold.width} height={gold.height} loading="lazy" decoding="async" alt="Flezi Polaris team accepting the Golden Solution Prize" />
     <figcaption class="mt-2 text-sm text-[var(--text-secondary)]">IVS Solution Day 2.0, September 2026</figcaption>
   </figure>
-  <a slot="evidence" href={withBase("images/ivs-hackthon-2nd.jpg")}>View Nova4Test’s hackathon award photo</a>
+  <a slot="evidence" href={hackathon.src}>View Nova4Test’s hackathon award photo</a>
 </CaseStudyLayout>
