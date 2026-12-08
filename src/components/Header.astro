@@ -1,20 +1,26 @@
 ---
 import { withBase } from "../lib/paths";
 import { site } from "../data/profile";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "");
+const projects = withBase("projects");
+const cv = withBase("cv");
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-bg-surface">
   <div class="site-shell flex h-[var(--header-height)] items-center justify-between gap-2">
-    <a class="inline-flex min-h-11 items-center font-semibold hover:text-brand-deep" href={withBase("#top")} aria-label={`${site.name}, home`}>
+    <a class="inline-flex min-h-11 min-w-11 items-center font-semibold hover:text-brand-deep" href={withBase("#top")} aria-label={`${site.name}, home`}>
       <span class="sm:hidden">{site.shortName}</span>
       <span class="hidden sm:inline">{site.name}</span>
     </a>
 
     <div class="flex items-center gap-2 sm:gap-5">
       <nav class="flex items-center gap-2 text-sm font-medium text-text-secondary sm:gap-5" aria-label="Main navigation">
-        <a class="inline-flex min-h-11 items-center px-2 hover:text-brand-deep" href={withBase("#featured-work")}>Work</a>
+        <a class="inline-flex min-h-11 items-center px-2 hover:text-brand-deep [&[aria-current]]:text-brand-deep [&[aria-current]]:underline" href={`${projects}/`}
+          aria-current={pathname === projects ? "page" : pathname.startsWith(`${projects}/`) ? "location" : undefined}>Projects</a>
         <a class="hidden min-h-11 items-center hover:text-brand-deep md:inline-flex" href={withBase("#experience")}>Experience</a>
-        <a class="inline-flex min-h-11 items-center px-2 hover:text-brand-deep" href={withBase("cv/")}>CV</a>
+        <a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 hover:text-brand-deep [&[aria-current]]:text-brand-deep [&[aria-current]]:underline" href={`${cv}/`}
+          aria-current={pathname === cv ? "page" : undefined}>CV</a>
       </nav>
       <a class="inline-flex min-h-11 items-center px-2 text-sm font-medium text-text-secondary hover:text-brand-deep" href="#contact">Contact</a>
       <button

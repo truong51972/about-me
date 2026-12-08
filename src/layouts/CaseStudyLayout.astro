@@ -27,6 +27,7 @@ const hasEvidence = item.docsUrl || item.repoUrl || Astro.slots.has("evidence");
         {maturity && <div><dt class="font-semibold">Stage</dt><dd class="mt-1 text-[var(--text-secondary)]">{maturity}</dd></div>}
         {item.period && <div><dt class="font-semibold">Period</dt><dd class="mt-1 text-[var(--text-secondary)]">{item.period}</dd></div>}
       </dl>
+      <slot name="overview-link" />
     </div>
   </header>
 

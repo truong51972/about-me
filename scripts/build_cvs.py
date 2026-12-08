@@ -1,8 +1,10 @@
 """Compose the shared factual catalog and three role selections, then render them."""
 
 from copy import deepcopy
+from html import escape
 from pathlib import Path
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -118,6 +120,37 @@ def validate_artifacts(folder, role, document):
             raise ValueError(f"{stem}: missing page preview {page}")
 
 
+def format_html_resume(path, title):
+    html = path.read_text()
+    _, article, content = html.partition('<article class="markdown-body">')
+    content, closing, _ = content.partition("</article>")
+    first_heading, heading_end, sections = content.partition("</h1>")
+    if not all((article, closing, heading_end)) or "<h1>" not in first_heading:
+        raise ValueError(f"{path.name}: unexpected RenderCV HTML structure")
+    sections = re.sub(r"(<\/?h)([12])>", lambda match: f"{match[1]}{int(match[2]) + 1}>", sections)
+    path.write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)}</title>
+  <style>
+    :root {{ color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }}
+    main {{ max-width: 72ch; margin: auto; padding: clamp(1rem, 4vw, 3rem); overflow-wrap: anywhere; }}
+    h1, h2, h3 {{ line-height: 1.25; }}
+    h2, h3 {{ margin: 1.5em 0 0.4em; }}
+    :is(h2, h3) + :is(p, ul) {{ margin-top: 0; }}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{escape(title)}</h1>{sections.rstrip()}
+  </main>
+</body>
+</html>
+""")
+
+
 def publish_artifacts(staging, output):
     output.mkdir(parents=True, exist_ok=True)
     files = [path for path in staging.iterdir() if path.is_file()]
@@ -142,6 +175,7 @@ def main():
             input_path = staging / f'{role["filename"]}.yaml'
             input_path.write_text(yaml.safe_dump(document, sort_keys=False, allow_unicode=True))
             subprocess.run(["rendercv", "render", str(input_path)], check=True, cwd=staging)
+            format_html_resume(staging / f'{role["filename"]}.html', document["settings"]["pdf_title"])
             validate_artifacts(staging, role, document)
         for path in list(staging.glob(f'{roles[DEFAULT]["filename"]}*')):
             shutil.copyfile(path, staging / path.name.replace(roles[DEFAULT]["filename"], LEGACY, 1))

@@ -144,7 +144,8 @@ class BuiltSiteTests(unittest.TestCase):
                         self.assertIn(highlight, html)
                 for award in facts["achievements"].values():
                     self.assertIn(award["name"], html)
-                direct_email = html.split("<!--email_off-->", 1)[1].split("<!--/email_off-->", 1)[0]
+                footer = html.split("<footer", 1)[1]
+                direct_email = footer.split("<!--email_off-->", 1)[1].split("<!--/email_off-->", 1)[0]
                 self.assertIn(f'href="mailto:{email}"', direct_email)
 
     def test_pdfs_legacy_aliases_and_static_links(self):
@@ -153,6 +154,13 @@ class BuiltSiteTests(unittest.TestCase):
         links = Links((output / "index.html").read_text()).links
         for key, role in roles.items():
             validate_artifacts(output, role, documents[key])
+            html = (output / f'{role["filename"]}.html').read_text()
+            title = documents[key]["settings"]["pdf_title"]
+            self.assertIn(f"<title>{title}</title>", html)
+            self.assertEqual(html.count("<h1>"), 1)
+            self.assertIn(f"<h1>{title}</h1>", html)
+            self.assertIn("<h2>Experience</h2>", html)
+            self.assertIn("<h3><strong>FPT Software</strong>", html)
             path = f'/cv/{role["filename"]}.pdf'
             actions = [link for link in links if link.get("href") == path]
             self.assertEqual(len(actions), 2)

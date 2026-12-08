@@ -387,6 +387,10 @@
     color: var(--text-primary);
   }
 
+  .case-article p {
+    max-width: 58ch;
+  }
+
   .case-article p + p {
     margin-top: .85rem;
   }
@@ -404,7 +408,7 @@
     padding: 1.5rem;
   }
 
-  .evidence-card h3 {
+  .evidence-card h2 {
     margin-bottom: 0.75rem;
     font-size: 0.8125rem;
     font-weight: 700;
