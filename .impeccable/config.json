@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-08T09:13:23.755Z",
+        "reason": "Agent decision: Geist was already specified by the portfolio design system; the new declarations self-host its Latin, Latin Extended, and Vietnamese subsets."
+      }
+    ]
+  }
+}

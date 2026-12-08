@@ -6,3 +6,6 @@ public/cv/
 __pycache__/
 .astro/preview.json
 .astro/preview.log
+
+# Restore the project skill from skills-lock.json with the Skills CLI.
+.agents/skills/impeccable/
