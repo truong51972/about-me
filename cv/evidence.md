@@ -10,3 +10,9 @@ The shared catalog retains factual identity, contact, employment, education, and
 - **IQP:** retained high-level enterprise retrieval, code intelligence, MCP, and backend delivery evidence without private source links or client details.
 
 Unused e-commerce and language facts remain in the catalog for future selection. No role adds professional computer-vision work at FPT or changes actual position titles. The Automation Tester role retains Playwright, Cypress, and Katalon in demonstrated skills; individual project bullets name only tools supported by that project's existing evidence.
+
+## FSoft baseline for issue #16
+
+[PR #20](https://github.com/truong51972/about-me/pull/20) records the owner-approved dates at month precision. The FSA internship ran Sep–Dec 2024, IVS employment started in Dec 2024, banking migration testing began in Jan 2025, and the AI Engineer title began in Dec 2026. Confirm the exact transition day and whether the AI Quality Engineer project role had a separate formal appointment before adding either to the employment chronology.
+
+The banking estimates of ~70% and 120 person-months require owner confirmation of the figures, measurement scope, and publication permission. The website and resumes omit both estimates and make no claim that the pre-sales proof of concept secured a contract.
