@@ -13,13 +13,6 @@ const item = cases.find((caseItem) => caseItem.slug === "apit")!;
       </div>
       <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-base)] mb-6 leading-tight max-w-4xl">APIT: Agent Programmatic Integration Testing.</h1>
       <p class="text-lg text-[var(--text-muted)] max-w-3xl leading-relaxed mb-6">{item.summary}</p>
-      <div class="p-5 bg-sky-500/10 border border-sky-500/20 rounded-xl mb-8 max-w-3xl flex flex-col gap-1">
-        <strong class="text-sky-800 dark:text-sky-300 flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2v1"/><path d="M12 7a5 5 0 0 0-5 5c0 2 1.5 3 2.5 4h5c1-1 2.5-2 2.5-4a5 5 0 0 0-5-5Z"/></svg>
-          What's in the name?
-        </strong>
-        <span class="text-[var(--text-muted)] text-sm leading-relaxed mt-1">The project name is a strategic play on words: while the immediate scope executes <strong class="text-[var(--text-base)]">API Testing</strong>, the system architecture establishes a foundation for <strong class="text-[var(--text-base)]">Agent Programmatic Integration Testing</strong>.</span>
-      </div>
       <div class="flex flex-wrap gap-4">
         {item.docsUrl && <a class="btn-primary" href={withBase(item.docsUrl)} target="_blank" rel="noreferrer">Open capstone PDF</a>}
         <a class="btn-secondary" href={withBase("projects/")}>Back to projects</a>
@@ -39,7 +32,7 @@ const item = cases.find((caseItem) => caseItem.slug === "apit")!;
         <section>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Solution architecture</h2>
           <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">A controlled model lifecycle from domain data to deployable inference.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The solution treats test generation as a full model-and-system problem rather than a prompt-only feature. API documents were distilled into prompts, used to generate 1,258 bilingual English/Vietnamese samples, and converted into structured test-case outputs with reasoning. Qwen-2.5-3B and Llama-3.2-3B were fine-tuned with LoRA/QLoRA under controlled settings, then the selected model was served through an OpenAI-compatible vLLM endpoint on RunPod for application integration.</p>
+          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The three-person team created 1,258 bilingual samples split into 1,000 training, 129 validation, and 129 test samples. I designed the system architecture and worked on performance optimization. The team fine-tuned two small models and served the selected model through a vLLM endpoint on RunPod.</p>
           <div class="diagram">
             <div class="diagram-step"><b>Document preprocessing</b><span>Standardize API docs from OpenAPI, Swagger, PDF, or structured text.</span></div>
             <div class="diagram-step"><b>Test scope</b><span>Select requirements, endpoints, and value/risk boundaries for generation.</span></div>
@@ -51,15 +44,7 @@ const item = cases.find((caseItem) => caseItem.slug === "apit")!;
         <section>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Evaluation</h2>
           <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Structured output quality measured with reference-based metrics.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Generated test cases were evaluated with precision, recall, and F1 using fuzzy string similarity, numeric tolerance, and categorical matching. Qwen-2.5-3B LoRA/QLoRA achieved 0.655 macro-F1, a 41.5% relative improvement over the Llama-3.2-3B baseline.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">Reasoning quality was assessed through logical validity, coherence, and groundedness, aligning with the agent evaluation direction.</p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Agent Testing Connection</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">APIT as evidence for the Agent Testing / Evaluation direction.</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">APIT and <a href={withBase("projects/ata/")}>Agent Assurance</a> address different reliability questions. APIT evaluates a fine-tuned model's structured API-test generation; Agent Assurance examines observable agent execution and quality gates. Both rely on explicit evaluation criteria, but their metrics and execution contracts are not interchangeable.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">APIT's documented result is model-level performance on structured test-case generation, not a claim of improved production API-test coverage or measured agent reliability. Its practical contribution is a reproducible data → fine-tuning → serving → evaluation workflow.</p>
+          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The team compared generated output with human-annotated references on the held-out split. The report measures token-level macro-F1, averaging F1 across classes. It reports 0.655 for LoRA-tuned Qwen2.5-3B versus 0.463 for fine-tuned Llama-3.2-3B, a 41.5% relative gain on structured test-case generation.</p>
         </section>
 
         <section>
@@ -73,7 +58,7 @@ const item = cases.find((caseItem) => caseItem.slug === "apit")!;
       <aside class="case-aside">
         <div class="evidence-card">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Result</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6"><strong class="text-[var(--text-base)]">0.655 macro-F1</strong> on structured API test generation, plus a deployable OpenAI-compatible vLLM inference service on RunPod.</p>
+          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.outcome}</p>
         </div>
         <div class="evidence-card">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Spec</h3>
