@@ -24,4 +24,6 @@ Use the visual language of an engineering portfolio. Give the candidate's role, 
 
 The original desktop hero pushed Featured Work below the first screen. The 390 px header offered email and theme controls but no CV link. The revised shell gives the introduction more room, brings Featured Work into the first desktop viewport, and keeps CV access in the mobile header.
 
-Impeccable's rendered scans found light-theme contrast failures on primary buttons and CV links. Both now use the shared accent tokens. The scans also identified dense project and honors grids and long lines in some archive entries. Those sections are candidates for the page redesigns. The current foundation uses flat surfaces and shared reading widths.
+Impeccable's foundation scans found light-theme contrast failures on primary buttons and CV links. Both use the shared accent tokens.
+
+The homepage leads with Omni-Agent's design decisions, followed by APIT, ATA / Flezi Polaris, and IQP in a list separated by rules. Recognition pairs the existing Flezi Polaris team photo with a short list of awards. The homepage portrait is a square WebP crop of `public/images/portrait-photo.png`. Award photos link to the original files.
