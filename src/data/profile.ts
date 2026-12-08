@@ -18,6 +18,13 @@ export interface ProjectCase {
   period?: string;
   repoUrl?: string;
   docsUrl?: string;
+  screenshot?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption: string;
+  };
   tags: string[];
   highlights: string[];
   role?: string;
@@ -42,6 +49,13 @@ export const site = {
 export const cases: ProjectCase[] = [
   {
     slug: "omni-agent",
+    screenshot: {
+      src: "images/knowledge-builder.webp",
+      alt: "Knowledge Builder marks document content and its source file Ready while the document map is Failed and can be retried.",
+      width: 1440,
+      height: 850,
+      caption: "Pre-production Knowledge Builder using the document-readiness test fixture. The current version stays usable when document-map generation fails."
+    },
     label: "Flagship AI Platform",
     title: "Omni-Agent — AI Platform",
     subtitle: "Enterprise knowledge engineering, grounded agents, and auditable AI evaluation",
@@ -79,6 +93,13 @@ export const cases: ProjectCase[] = [
   },
   {
     slug: "ata",
+    screenshot: {
+      src: "images/agent-assurance-run.webp",
+      alt: "Agent Assurance Run Inspector shows a passing pytest BDD run with four independent samples and redacted fields in the frozen scenario source.",
+      width: 1440,
+      height: 963,
+      caption: "Pre-production Agent Assurance Run Inspector. A local SDK integration test submitted a BDD run with four passing samples. The Frozen source tab shows the scenario and its configuration at the time of the run."
+    },
     label: "Award-Winning AI Assurance",
     title: "ATA — Agent Test Agent",
     subtitle: "Quality & evaluation infrastructure for autonomous AI agents",

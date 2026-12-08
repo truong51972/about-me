@@ -1,5 +1,6 @@
 ---
 import { withBase } from "../../lib/paths";
+import ProductScreenshot from "../../components/ProductScreenshot.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { cases } from "../../data/profile";
 const item = cases.find((caseItem) => caseItem.slug === "omni-agent")!;
@@ -21,9 +22,6 @@ const item = cases.find((caseItem) => caseItem.slug === "omni-agent")!;
 
       <aside class="lg:col-span-5">
         <div class="surface-panel overflow-hidden rounded-2xl">
-          <div class="project-art rounded-none border-0">
-            <img src={withBase("images/project-omni-panel.png")} alt="Abstract document intelligence and knowledge graph panel for Omni-Agent" loading="eager" />
-          </div>
           <div class="grid gap-0 divide-y divide-[var(--border-subtle)]">
             <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-4 p-5">
               <span class="font-mono text-xs uppercase tracking-[0.18em] text-sky-700 dark:text-sky-400">Role</span>
@@ -50,18 +48,25 @@ const item = cases.find((caseItem) => caseItem.slug === "omni-agent")!;
           <h2 class="text-2xl font-bold text-[var(--text-base)] mb-4">Project and deployment boundaries</h2>
           <p class="text-[var(--text-muted)] leading-relaxed mb-4">The Platform Control Plane manages project identity, membership, credentials, and gateway authorization. Knowledge Builder and Agent Assurance own their application state, with separate Compose stacks and logical databases on shared private PostgreSQL infrastructure. Object storage stays on the private infrastructure network.</p>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">LiteLLM, Ollama, and Docling can be started as separate optional stacks. Nginx handles ingress, and Cloudflare Tunnel is opt-in. These boundaries describe the repository’s local Compose setup.</p>
+          <ul class="diagram architecture-branches" role="list">
+            <li class="diagram-step"><b>React console → Platform Control Plane</b><span>FastAPI authenticates users and routes requests within a project.</span></li>
+            <li class="diagram-step"><b>Knowledge Builder</b><span>The document API and workers parse and version content. The retrieval service and Knowledge Chat use indexed evidence to support citations.</span></li>
+            <li class="diagram-step"><b>Agent Assurance</b><span>The pytest-bdd SDK submits test observations. The assurance API and workers evaluate the evidence and store immutable reports.</span></li>
+          </ul>
         </section>
 
         <section>
           <h2 class="text-2xl font-bold text-[var(--text-base)] mb-4">Knowledge Builder</h2>
           <p class="text-[var(--text-muted)] leading-relaxed mb-4">Versioned document processing keeps usable content available when derived indexing fails. The project-scoped MCP tool server combines PostgreSQL lexical search and pgvector similarity search through reciprocal rank fusion. Knowledge Chat also persists its state in PostgreSQL. Earlier versions used Qdrant for vectors and MongoDB for chat state.</p>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">LangGraph routes research requests through retrieval and evidence selection. Completed answers retain source snapshots for later verification. Input, context, and output checks help reduce exposure to prompt injection and leakage.</p>
+          {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
         </section>
 
         <section>
           <h2 class="text-2xl font-bold text-[var(--text-base)] mb-4">Agent Assurance</h2>
           <p class="text-[var(--text-muted)] leading-relaxed mb-4">Teams version BDD feature files, step definitions, and evaluation policies in Git. A thin pytest-bdd SDK runs with the test suite and sends execution observations to Omni-Agent. The service reconstructs agent activity, evaluates behavior, and stores immutable run reports. HTTP-only checks can run without a collector. LiteLLM and OpenTelemetry capture are available for correlated traces.</p>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">A run can record an immutable candidate build identity. Full release-decision governance remains outside the current scope. The earlier <a href={withBase("projects/ata/")}>standalone ATA project</a> established the evidence-first approach.</p>
+          <p class="text-sm"><a href={withBase("projects/ata/#run-evidence")}>Inspect the Agent Assurance SDK test run</a></p>
         </section>
 
         <section>

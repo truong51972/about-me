@@ -34,8 +34,6 @@ const groups: Array<{ id: ProjectGroup; title: string; summary: string }> = [
 
 const projectImages: Record<string, string> = {
   iqp: "images/project-iqp-panel.jpg",
-  "omni-agent": "images/project-omni-panel.png",
-  ata: "images/project-ata-panel.png",
   apit: "images/project-apit-panel.png",
   lms: "images/project-lms-panel.jpg",
   "self-driving-car": "images/project-vision-panel.png",
@@ -78,11 +76,13 @@ const tierClass = {
               {groupCases.map((item) => (
                 <a class={`group block ${tierClass[item.visualTier]}`} href={projectHref(item.slug)}>
                   <article class="project-card">
-                    {projectImages[item.slug] && (
+                    {(item.screenshot || projectImages[item.slug]) && (
                       <div class="project-art mb-5">
                         <img
-                          src={withBase(projectImages[item.slug])}
-                          alt={`${item.title} abstract technical panel`}
+                          src={withBase(item.screenshot?.src ?? projectImages[item.slug])}
+                          alt={item.screenshot?.alt ?? `${item.title} abstract technical panel`}
+                          width={item.screenshot?.width}
+                          height={item.screenshot?.height}
                           loading="lazy"
                           decoding="async"
                         />

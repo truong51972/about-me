@@ -8,8 +8,6 @@ const resumesPath = withBase("cv/");
 const projectHref = (slug: string) => withBase(`projects/${slug}/`);
 
 const projectImages: Record<string, string> = {
-  "omni-agent": "images/project-omni-panel.png",
-  ata: "images/project-ata-panel.png",
   iqp: "images/project-iqp-panel.jpg",
   apit: "images/project-apit-panel.png",
   "banking-automation": "images/project-iqp-panel.jpg",
@@ -138,11 +136,13 @@ const supportingCases = cases.filter((c) => !flagshipSlugs.includes(c.slug));
           <a href={projectHref(item.slug)} class="group block h-full">
             <article class="bento-card flex h-full flex-col justify-between transition group-hover:border-sky-500/40">
               <div>
-                {projectImages[item.slug] && (
+                {(item.screenshot || projectImages[item.slug]) && (
                   <div class="mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
                     <img
-                      src={withBase(projectImages[item.slug])}
-                      alt={`${item.title} preview`}
+                      src={withBase(item.screenshot?.src ?? projectImages[item.slug])}
+                      alt={item.screenshot?.alt ?? `${item.title} preview`}
+                      width={item.screenshot?.width}
+                      height={item.screenshot?.height}
                       loading="lazy"
                       class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                     />

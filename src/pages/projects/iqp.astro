@@ -92,27 +92,11 @@ const item = cases.find((caseItem) => caseItem.slug === "iqp")!;
         <section id="architecture">
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Architecture principles</h2>
           <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Design Patterns &amp; System Decisions</h3>
-          <pre class="bg-[var(--bg-subtle)] p-6 rounded-xl border border-[var(--border-subtle)] text-sm font-mono text-sky-800 dark:text-sky-300 overflow-x-auto mb-6">Workspace Portal & AI Clients (MCP)
-               │
-               ▼
-┌─────────────────────────────────────────┐
-│     FastAPI Control Plane Gateway       │
-│  - Workspace boundaries & tenancy       │
-│  - Query routing & MCP tool server      │
-└──────────────────┬──────────────────────┘
-                   │
-         ┌─────────┴─────────┐
-         ▼                   ▼
-┌──────────────────┐  ┌──────────────────┐
-│ Hybrid Retrieval │  │  Celery Worker   │
-│ - Dense Qdrant   │  │  - Git Ingestion │
-│ - BM25 Lexical   │  │  - Code Parser   │
-│ - Code Graphs    │  │  - Graph Builder │
-└────────┬─────────┘  └────────┬─────────┘
-         │                     │
-         └─────────┬───────────┘
-                   ▼
-       PostgreSQL + Redis Cache</pre>
+          <ul class="diagram architecture-branches" role="list">
+            <li class="diagram-step"><b>Workspace portal and MCP clients → central gateway</b><span>The backend enforces workspace permissions and routes requests.</span></li>
+            <li class="diagram-step"><b>Retrieval</b><span>Hybrid document search and code graphs provide context to users and AI clients.</span></li>
+            <li class="diagram-step"><b>Ingestion</b><span>Background workers ingest Git repositories, parse code, and build graph data.</span></li>
+          </ul>
           <ul class="space-y-4 text-[var(--text-muted)] mb-6">
             <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">Central backend as orchestration and access boundary</strong> — Managed workspace boundaries, permissions, and service communication behind a central gateway proxy.</li>
             <li class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-sky-500"><strong class="text-[var(--text-base)]">Separation of ingestion workloads from read/query workloads</strong> — Kept compute-heavy indexing and specification extraction isolated from retrieval latency.</li>

@@ -476,6 +476,31 @@
     }
   }
 
+  .architecture-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .architecture-flow > :not(:last-child) {
+    position: relative;
+  }
+
+  .architecture-flow > :not(:last-child)::after {
+    position: absolute;
+    bottom: -1rem;
+    left: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1px solid var(--text-muted);
+    border-bottom: 1px solid var(--text-muted);
+    transform: translateX(-50%) rotate(45deg);
+    content: "";
+  }
+
+  .architecture-branches > :first-child {
+    grid-column: 1 / -1;
+  }
+
   .compact-diagram {
     @media (min-width: 768px) {
       grid-template-columns: repeat(4, minmax(0, 1fr));

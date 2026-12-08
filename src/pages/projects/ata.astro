@@ -1,5 +1,6 @@
 ---
 import { withBase } from "../../lib/paths";
+import ProductScreenshot from "../../components/ProductScreenshot.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { cases } from "../../data/profile";
 const item = cases.find((caseItem) => caseItem.slug === "ata")!;
@@ -34,12 +35,17 @@ const item = cases.find((caseItem) => caseItem.slug === "ata")!;
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Capture model</h2>
           <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Capture execution evidence before evaluation</h3>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">Execution evidence can be captured through LiteLLM or native OpenTelemetry paths. Multi-turn messages, tool calls, tool results, model responses, usage, and runtime metadata are reconstructed into normalized records before evaluation.</p>
-          <pre class="bg-[var(--bg-subtle)] p-6 rounded-xl border border-[var(--border-subtle)] text-sm font-mono text-sky-800 dark:text-sky-300 overflow-x-auto mb-6">Agent execution
-  → LiteLLM / OpenTelemetry capture
-  → normalized trace records
-  → behavioral evaluation
-  → Trial evidence + configured quality-gate outcomes</pre>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">Keeping capture separate from evaluation preserves raw evidence, makes regressions reproducible, and allows evaluation logic to evolve without changing the system under test.</p>
+        </section>
+
+        <section id="run-evidence">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Run evidence in Omni-Agent</h2>
+          <ol class="diagram architecture-flow" role="list">
+            <li class="diagram-step"><b>Run Git-owned BDD tests</b><span>The pytest-bdd SDK runs with the test suite and submits execution observations.</span></li>
+            <li class="diagram-step"><b>Reconstruct and evaluate</b><span>Agent Assurance correlates available trace evidence, evaluates behavior, and stores an immutable report.</span></li>
+            <li class="diagram-step"><b>Inspect the run</b><span>The console links scenario results to captured evidence and the frozen test source.</span></li>
+          </ol>
+          {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
         </section>
 
         <section>

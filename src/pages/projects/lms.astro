@@ -79,15 +79,11 @@ const item = cases.find((caseItem) => caseItem.slug === "lms")!;
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Architecture</h2>
           <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Decoupled Multi-Service Topology</h3>
           <p class="text-[var(--text-muted)] leading-relaxed mb-6">To separate stateful product workflows from compute-intensive AI inference, the system is structured as a containerized environment managed via Docker Compose. Static files and uploaded media are mounted directly to the reverse proxy layer for efficient serving.</p>
-          <pre class="bg-[var(--bg-subtle)] p-6 rounded-xl border border-[var(--border-subtle)] text-sm font-mono text-sky-800 dark:text-sky-300 overflow-x-auto mb-6">Browser (Client)
-      |
-Nginx reverse proxy
-      |
------------------------------------------------
-|                                             |
-Django LMS Application (State, Users, Quiz)   FastAPI Service (PyTorch model)
-|                                             |
-Database                                      Face-presence signals for assessment monitoring</pre>
+          <ol class="diagram architecture-flow" role="list">
+            <li class="diagram-step"><b>Browser → Nginx</b><span>Nginx serves static and uploaded files and proxies application requests to Django.</span></li>
+            <li class="diagram-step"><b>Django LMS</b><span>Owns courses, users, and assessments, and calls the separate model service.</span></li>
+            <li class="diagram-step"><b>FastAPI model service</b><span>Runs PyTorch inference and returns face-presence signals for assessment monitoring.</span></li>
+          </ol>
         </section>
 
         <!-- Engineering Decisions -->
