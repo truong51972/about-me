@@ -201,6 +201,11 @@ class BuiltSiteTests(unittest.TestCase):
         sitemap = (dist / "sitemap.xml").read_text()
         self.assertIn('/projects/vehicle-detection/', sitemap)
         self.assertNotIn('/404', sitemap)
+        self.assertIn("Tech stack", (dist / "projects/omni-agent/index.html").read_text())
+        self.assertNotIn("knowledge-builder.webp", home)
+        self.assertTrue(list((dist / "_astro").glob("ivs-solution-day-2026-gold*.webp")))
+        self.assertTrue(list((dist / "_astro").glob("ivs-hackathon-2nd*.webp")))
+        self.assertTrue(list((dist / "_astro").glob("presenting*.webp")))
 
     def test_missing_artifact_fails(self):
         roles, documents = load_variants()

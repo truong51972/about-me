@@ -1,8 +1,11 @@
 ---
-import { withBase } from "../lib/paths";
+import { awardImage } from "../lib/award-images";
 import { achievements } from "../data/profile";
 
-const [award, ...otherAwards] = achievements;
+const [award, ...otherAwards] = await Promise.all(achievements.map(async (item) => ({
+  ...item,
+  images: await Promise.all(item.images.map(async (image) => ({ ...image, ...await awardImage(image.src) })))
+})));
 const [photo] = award.images;
 ---
 
@@ -10,8 +13,8 @@ const [photo] = award.images;
   <h2 class="mb-6 text-3xl font-bold sm:text-4xl">Recognition</h2>
   <div class="grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
     <figure>
-      <a class="media-panel block" href={withBase(photo.src)}>
-        <img src={withBase(photo.src)} alt={photo.alt} width="1280" height="853" loading="lazy" decoding="async" />
+      <a class="media-panel block" href={photo.src}>
+        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
       </a>
       <figcaption class="mt-2 text-sm text-text-muted">Flezi Polaris team at IVS Solution Day 2.0</figcaption>
     </figure>
@@ -24,8 +27,12 @@ const [photo] = award.images;
         <li class="py-4">
           <h3 class="text-lg font-semibold">{item.title}</h3>
           <div class="mt-2 flex flex-wrap gap-4">
-            {item.images.map((image, index) => (
-              <a class="inline-flex min-h-11 items-center text-sm font-medium text-brand-deep underline underline-offset-4" href={withBase(image.src)} aria-label={`View photo: ${image.alt}`}>{index === 0 ? "View award photo" : "View presentation photo"}</a>
+            <a class="inline-flex min-h-11 items-center text-sm font-medium text-brand-deep underline underline-offset-4" href={item.images[0].src} aria-label={`View photo: ${item.images[0].alt}`}>View award photo</a>
+            {item.images.slice(1).map((image) => (
+              <figure class="w-full max-w-xs">
+                <a class="media-panel block" href={image.src}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" /></a>
+                <figcaption class="mt-2 text-xs text-text-muted">{image.caption}</figcaption>
+              </figure>
             ))}
           </div>
         </li>

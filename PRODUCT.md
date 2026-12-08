@@ -41,7 +41,7 @@ Desktop and mobile web browsing by technical recruiters and engineering director
 ## Evidence on Hand
 
 - Solution Recognition: Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026 for Flezi Polaris / Agent Assurance.
-- Hackathon Recognition: 2nd Runner-up at IVS Hackathon 2026 (Nova4Test team) for AI Agent Verification engine (`public/images/ivs-hackthon-2nd.jpg` and `public/images/presenting.jpg`).
+- Hackathon Recognition: 2nd Runner-up at IVS Hackathon 2026 (Nova4Test team) for AI Agent Verification engine (`src/assets/awards/ivs-hackathon-2nd.jpg` and `src/assets/awards/presenting.jpg`).
 - Research Award: Second Prize at FPT University Scientific Research Festival 2024 (`public/images/second-prize-award-wide.webp`).
 - Flagship Platform: Omni-Agent (pre-production platform, PostgreSQL/pgvector, LangGraph and MCP, Git-owned BDD and pytest-bdd SDK).
 - Enterprise Platform: IQP (Intelligent Quality Platform at FPT Software, MCP tool servers, hybrid retrieval).
