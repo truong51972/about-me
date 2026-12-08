@@ -1,87 +1,43 @@
 ---
-import { withBase } from "../../lib/paths";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { cases } from "../../data/profile";
-const item = cases.find((caseItem) => caseItem.slug === "omni-agent")!;
+import { withBase } from "../../lib/paths";
+const item = cases.find((entry) => entry.slug === "omni-agent")!;
 ---
-<BaseLayout title="Omni-Agent" description="Pre-production AI platform for document retrieval, grounded answers, and Git-owned BDD evaluation." >
-  <section class="border-b border-[var(--border-subtle)] pb-14 pt-28 md:pb-20 md:pt-36">
-    <div class="site-shell grid gap-10 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-7">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="rounded-md border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">{item.label}</span>
-          {item.period && <span class="tag">{item.period}</span>}
-        </div>
-        <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-base)] mb-6 leading-tight max-w-4xl">{item.title}: {item.subtitle}</h1>
-        <p class="text-lg text-[var(--text-muted)] max-w-3xl leading-relaxed mb-8">{item.summary}</p>
-        <div class="flex flex-wrap gap-4">
-          <a class="btn-secondary" href={withBase("projects/")}>Back to projects</a>
-        </div>
-      </div>
 
-      <aside class="lg:col-span-5">
-        <div class="surface-panel overflow-hidden rounded-2xl">
-          <div class="project-art rounded-none border-0">
-            <img src={withBase("images/project-omni-panel.png")} alt="Abstract document intelligence and knowledge graph panel for Omni-Agent" loading="eager" />
-          </div>
-          <div class="grid gap-0 divide-y divide-[var(--border-subtle)]">
-            <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-4 p-5">
-              <span class="font-mono text-xs uppercase tracking-[0.18em] text-sky-700 dark:text-sky-400">Role</span>
-              <span class="text-sm leading-6 text-[var(--text-secondary)]">{item.role}</span>
-            </div>
-            <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-4 p-5">
-              <span class="font-mono text-xs uppercase tracking-[0.18em] text-sky-700 dark:text-sky-400">Shape</span>
-              <span class="text-sm leading-6 text-[var(--text-secondary)]">Python monorepo with separate Compose stacks for platform, knowledge, and assurance</span>
-            </div>
-            <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-4 p-5">
-              <span class="font-mono text-xs uppercase tracking-[0.18em] text-sky-700 dark:text-sky-400">Core</span>
-              <span class="text-sm leading-6 text-[var(--text-secondary)]">Knowledge Builder (LangGraph multi-agent chat, Streamable HTTP MCP, Docling RAG), Agent Assurance (Git-owned BDD, trace evidence, and evaluation reports), and platform control plane</span>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </div>
+<CaseStudyLayout item={item} title="Omni-Agent" maturity="Pre-production">
+  <section>
+    <h2>Problem</h2>
+    <p>Teams need answers they can trace to their source documents and a way to test how agents use those sources. I built Omni-Agent to support both workflows within a shared project boundary.</p>
   </section>
-
-  <section class="py-16 md:py-20">
-    <div class="case-study-shell">
-      <article class="case-article">
-        <section>
-          <h2 class="text-2xl font-bold text-[var(--text-base)] mb-4">Project and deployment boundaries</h2>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-4">The Platform Control Plane manages project identity, membership, credentials, and gateway authorization. Knowledge Builder and Agent Assurance own their application state, with separate Compose stacks and logical databases on shared private PostgreSQL infrastructure. Object storage stays on the private infrastructure network.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">LiteLLM, Ollama, and Docling can be started as separate optional stacks. Nginx handles ingress, and Cloudflare Tunnel is opt-in. These boundaries describe the repository’s local Compose setup.</p>
-        </section>
-
-        <section>
-          <h2 class="text-2xl font-bold text-[var(--text-base)] mb-4">Knowledge Builder</h2>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-4">Versioned document processing keeps usable content available when derived indexing fails. The project-scoped MCP tool server combines PostgreSQL lexical search and pgvector similarity search through reciprocal rank fusion. Knowledge Chat also persists its state in PostgreSQL. Earlier versions used Qdrant for vectors and MongoDB for chat state.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">LangGraph routes research requests through retrieval and evidence selection. Completed answers retain source snapshots for later verification. Input, context, and output checks help reduce exposure to prompt injection and leakage.</p>
-        </section>
-
-        <section>
-          <h2 class="text-2xl font-bold text-[var(--text-base)] mb-4">Agent Assurance</h2>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-4">Teams version BDD feature files, step definitions, and evaluation policies in Git. A thin pytest-bdd SDK runs with the test suite and sends execution observations to Omni-Agent. The service reconstructs agent activity, evaluates behavior, and stores immutable run reports. HTTP-only checks can run without a collector. LiteLLM and OpenTelemetry capture are available for correlated traces.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">A run can record an immutable candidate build identity. Full release-decision governance remains outside the current scope. The earlier <a href={withBase("projects/ata/")}>standalone ATA project</a> established the evidence-first approach.</p>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Stack</h2>
-          <div class="flex flex-wrap gap-2 mt-4">
-            {item.tags.map((tag) => <span class="tag">{tag}</span>)}
-          </div>
-        </section>
-      </article>
-
-      <aside class="case-aside">
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Role</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.role}</p>
+  <section>
+    <h2>What I built</h2>
+    <figure>
+      <dl class="diagram">
+        <div class="diagram-step col-span-full">
+          <dt>Platform Control Plane</dt>
+          <dd>Manages project identity, membership, credentials, and authorization for both services.</dd>
         </div>
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Evidence</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.outcome}</p>
+        <div class="diagram-step">
+          <dt>Knowledge Builder</dt>
+          <dd>Versions documents and exposes scoped search through MCP. LangGraph uses the results to produce cited answers.</dd>
         </div>
-      </aside>
-    </div>
+        <div class="diagram-step">
+          <dt>Agent Assurance</dt>
+          <dd>Runs scenarios from Git with the pytest-bdd SDK, evaluates captured behavior, and retains immutable reports.</dd>
+        </div>
+      </dl>
+      <figcaption class="mt-3 text-sm">Each service owns its application state in a separate logical database on private PostgreSQL infrastructure.</figcaption>
+    </figure>
   </section>
-</BaseLayout>
+  <section>
+    <h2>Key decisions</h2>
+    <p>I kept usable document versions available when a downstream index fails. Search combines PostgreSQL full-text matching and pgvector similarity through reciprocal rank fusion. Answers retain snapshots of the sources they cite.</p>
+    <p>Test suites own their feature files, step definitions, and policies in Git. HTTP-only checks can run without a trace collector. LiteLLM and OpenTelemetry add correlated evidence for deeper behavioral checks, building on the approach I developed for <a href={withBase("projects/ata/")}>standalone ATA</a>.</p>
+  </section>
+  <section>
+    <h2>Validation and deployment</h2>
+    <p>The local Compose setup separates the platform, knowledge, and assurance services. LiteLLM, Ollama, and Docling are optional services. Nginx handles ingress and Cloudflare Tunnel is opt-in.</p>
+    <p>Validation is scoped to controlled tests in pre-production. Runs can record an immutable candidate build identity. Full release approval remains outside the platform’s current scope.</p>
+  </section>
+</CaseStudyLayout>

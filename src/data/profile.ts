@@ -46,7 +46,7 @@ export const cases: ProjectCase[] = [
     title: "Omni-Agent — AI Platform",
     subtitle: "Enterprise knowledge engineering, grounded agents, and auditable AI evaluation",
     summary:
-      "An independently developed pre-production Applied AI platform combining versioned document knowledge, citation-grounded agent workflows, and reproducible AI-agent assurance.",
+      "I built this pre-production platform to answer questions from versioned documents with verifiable citations and to test agent behavior with repeatable scenarios.",
     group: "featured-systems",
     visualTier: "flagship",
     homepageFeatured: true,
@@ -149,7 +149,7 @@ export const cases: ProjectCase[] = [
     title: "APIT — Agent Programmatic Integration Testing",
     subtitle: "An AI-assisted API testing application",
     summary:
-      "An AI-assisted API testing system designed to turn API documentation into structured, evaluable test scenarios using an adapted domain model.",
+      "A capstone system that generates structured tests from API specifications using a fine-tuned language model.",
     group: "applied-ai-systems",
     visualTier: "supporting",
     homepageFeatured: true,
