@@ -1,63 +1,27 @@
-# Design System: Light Modern Tech & Dual Theme
+# Portfolio design system
 
 <!-- impeccable:design-schema 1 -->
 
-## Design Philosophy & Identity
+Use the visual language of an engineering portfolio. Give the candidate's role, operating problems, and strongest work a clear reading order. Preserve real screenshots, diagrams, and award photography at sizes where they can serve as evidence. Lead with the work and use bordered panels for distinct artifacts or grouped controls. Use rules, headings, and whitespace to separate consecutive stories.
 
-A crisp, high-credibility Swiss-tech editorial aesthetic engineered for an Applied AI Engineer. The visual language balances precision engineering and human authenticity: off-white architectural canvases, high-contrast Slate typography, vibrant Cobalt accents, and physical photographic evidence of hackathon podium finishes and research achievements.
+## Typography and color
 
-## Color Tokens & Dual Theme Architecture
+- Geist is self-hosted with Latin, Latin Extended, and Vietnamese subsets. Use the system mono stack for code and technical data.
+- Use `.display-title` for page titles. It scales from 36 to 72 px with tight tracking and balanced wrapping. Body copy stays near 68 characters per line where the layout allows it.
+- Use `--bg-base`, `--bg-surface`, and `--bg-subtle` for the canvas, panels, and inset content. Use `--text-primary`, `--text-secondary`, and `--text-muted` for reading hierarchy.
+- Use `--brand-deep` for links and focus, `--brand-primary` with `--on-accent` for filled controls, and `--border-subtle` for section rules. Light pairs slate ink with a cool paper canvas and deep blue. Dark pairs a near-black canvas with pale text and a lighter blue.
+- Use simple stroke icons with visible or accessible labels for actions. Keep status colors tied to a meaningful state.
 
-The system operates on an automated dual-theme engine (Light by default, Dark toggleable, persisted via `localStorage`):
+## Layout and interaction
 
-### Light Mode (Default)
-- **Base Canvas (`--bg-base`):** `#F8FAFC` (Slate-50) with ambient radial illumination.
-- **Surface / Card (`--bg-surface` / `--card-bg`):** `#FFFFFF` (Pure White).
-- **Subtle / Inset (`--bg-subtle`):** `#F1F5F9` (Slate-100).
-- **Primary Text (`--text-base`):** `#0F172A` (Slate-900), ratio > 12:1 against canvas.
-- **Secondary Text (`--text-muted`):** `#475569` (Slate-600), ratio > 5.5:1.
-- **Brand Primary (`--brand-300`, `--brand-500`):** `#0284C7` (Sky-600) / `#0369A1` (Sky-700).
-- **Border Subtle (`--border-subtle`):** `rgba(15, 23, 42, 0.08)`.
-- **Card Hover Border (`--card-hover-border`):** `rgba(2, 132, 199, 0.40)`.
+- `.site-shell` and `.case-study-shell` share an 80 rem width cap and 20–32 px fluid gutters. Start with one column. Use the case study evidence rail or split homepage grid from 1024 px when the content fits.
+- Use `.measure` for prose and `.surface-panel` and `.media-panel` for bounded evidence. Keep surfaces flat and let contrast, spacing, and media set the depth.
+- Use `.btn-primary` for the main action and `.btn-secondary` for neighboring actions. Controls in the header are at least 44 px tall, with CV and email available at narrow widths.
+- Light is the default. The header theme button announces its pressed state and stores the visitor's selection when browser storage is available. The same theme class drives tokens and Tailwind variants.
+- Keep focus visible, offset anchor targets below the fixed header, and honor reduced motion for scroll, transitions, and shared media effects.
 
-### Dark Mode (Refined Alternative)
-- **Base Canvas (`--bg-base`):** `#06080A` (Deep Obsidian).
-- **Surface / Card (`--bg-surface` / `--card-bg`):** `rgba(255, 255, 255, 0.045)` / `#10151A`.
-- **Subtle / Inset (`--bg-subtle`):** `#161E27`.
-- **Primary Text (`--text-base`):** `#EDF4F8` (Off-white), ratio > 14:1.
-- **Secondary Text (`--text-muted`):** `#9BA8B3` (Slate-400), ratio > 4.8:1.
-- **Brand Primary (`--brand-300`, `--brand-500`):** `#8FD3FF` / `#2298D7`.
-- **Border Subtle (`--border-subtle`):** `rgba(255, 255, 255, 0.10)`.
-- **Card Hover Border (`--card-hover-border`):** `rgba(79, 183, 236, 0.40)`.
+## Foundation review
 
-## Typography & Hierarchy
+The original desktop hero pushed Featured Work below the first screen. The 390 px header offered email and theme controls but no CV link. The revised shell gives the introduction more room, brings Featured Work into the first desktop viewport, and keeps CV access in the mobile header.
 
-- **Font Family Sans:** `"Geist", "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif`.
-- **Font Family Mono:** `"Geist Mono", "SFMono-Regular", Consolas, ui-monospace, monospace`.
-- **Hero Title:** `text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-wrap: balance`.
-- **Section Headings:** `text-3xl md:text-5xl font-semibold text-wrap: balance`.
-- **Card Titles:** `text-2xl font-bold leading-tight`.
-- **Body & Captions:** `text-sm md:text-base leading-relaxed text-wrap: pretty`.
-- **Meta Chips / Tags:** `font-mono text-xs font-semibold`.
-
-## Elevation & Depth
-
-- Elevation is declared once through clean 1px structural borders and soft multi-layered ambient blur:
-  `box-shadow: 0 1px 3px rgba(var(--shadow-color) / 0.04), 0 4px 12px rgba(var(--shadow-color) / 0.03)`
-- Hover elevation smoothly translates up by 2px with enhanced border focus:
-  `transform: translateY(-2px); border-color: var(--card-hover-border); box-shadow: 0 8px 24px rgba(var(--shadow-color) / 0.08)`
-
-## Component Systems
-
-1. **Header & Navigation:**
-   - Sticky blur bar with `backdrop-blur-xl bg-[var(--nav-bg)]`.
-   - Dedicated navigation: `Overview · Projects · Honors · Experience · Skills · CV`.
-   - Accessible Theme Switcher (Sun/Moon icons) with instant response and zero page reload.
-2. **Honors & Recognition Bento:**
-   - Flagship Bento layout featuring high-resolution photography (`ivs-hackthon-2nd.jpg`, `presenting.jpg`, `second-prize-award-wide.webp`).
-   - Integrated zero-dependency Lightbox Modal with keyboard (Esc) and touch dismiss.
-   - Traceable linkages to technical case studies ([Omni-Agent](file:///home/truong51972/projects/about-me/src/pages/projects/omni-agent.astro) and [Self-Driving Car](file:///home/truong51972/projects/about-me/src/pages/projects/self-driving-car.astro)).
-3. **Project Cards:**
-   - Responsive multi-tier grid with visual previews, category pills, technical outcome badges, and tagged skill stacks.
-4. **Browser Polish:**
-   - Custom selection styling, focus rings, smooth scroll behavior, and reduced-motion fallbacks.
+Impeccable's rendered scans found light-theme contrast failures on primary buttons and CV links. Both now use the shared accent tokens. The scans also identified dense project and honors grids and long lines in some archive entries. Those sections are candidates for the page redesigns. The current foundation uses flat surfaces and shared reading widths.

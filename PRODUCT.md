@@ -24,19 +24,19 @@ Desktop and mobile web browsing by technical recruiters and engineering director
 
 ## Capabilities and Constraints
 
-- Framework: Astro 5, TypeScript, Tailwind CSS v4.
+- Framework: Astro, TypeScript, Tailwind CSS v4.
 - Hosting: GitHub Pages with base path support (`https://truong51972.github.io/about-me/`).
-- Theme: Light Modern Tech by default with smooth Dark Mode toggle support.
+- Theme: light by default with a persistent dark option.
 - Navigation: Single-page anchor navigation on homepage with dedicated case study routes (`/projects/*`) and CV page (`/cv`).
 - Assets: Real photography and evidence assets must be preserved and highlighted; no fabricated achievements or claims.
 
 ## Brand Commitments
 
 - Name: Tran Quoc Truong (TQT).
-- Headline: Product Engineer | Applied AI | Backend Systems.
+- Professional identity: Applied AI Engineer.
 - Positioning thesis: Real problem → solution architecture → hands-on delivery → measurable reliability.
 - Tone of Voice: Precise, disciplined, substantive, engineering-grounded, zero hype or vanity buzzwords.
-- Visual Language: Light, modern, crisp tech-editorial with high typographic contrast and subtle architectural elevation.
+- Visual Language: Engineering editorial, with strong typography, restrained color, and real technical evidence.
 
 ## Evidence on Hand
 

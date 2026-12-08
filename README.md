@@ -74,3 +74,7 @@ public/cv/               # Generated outputs (ignored)
 src/                     # Astro portfolio
 dist/                    # Static deployment (ignored)
 ```
+
+## Portfolio design workflow
+
+Restore the project-scoped Impeccable skill with `npx skills install --agent codex --yes`. Use `PRODUCT.md` and `DESIGN.md` as the design context. Run `.agents/skills/impeccable/scripts/impeccable context` before design work and use its `shot` and `detect` commands against a local preview.
