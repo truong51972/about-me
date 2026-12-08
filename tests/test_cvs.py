@@ -139,7 +139,8 @@ class BuiltSiteTests(unittest.TestCase):
                 html = unescape((ROOT / "dist" / page).read_text())
                 for entry in facts["experience"].values():
                     self.assertIn(entry["position"], html)
-                    for highlight in entry["highlights"].values():
+                    highlights = list(entry["highlights"].values())
+                    for highlight in (highlights[:1] if page == "index.html" else highlights):
                         self.assertIn(highlight, html)
                 for award in facts["achievements"].values():
                     self.assertIn(award["name"], html)

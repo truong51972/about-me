@@ -1,525 +1,142 @@
 ---
 import { withBase } from "../lib/paths";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TimelineItem from "../components/TimelineItem.astro";
 import HonorsSection from "../components/HonorsSection.astro";
-import { site, cases, education, skillGroups, timeline } from "../data/profile";
+import { site, education, skillGroups, timeline } from "../data/profile";
 
 const resumesPath = withBase("cv/");
-const projectHref = (slug: string) => withBase(`projects/${slug}/`);
-
-const projectImages: Record<string, string> = {
-  "omni-agent": "images/project-omni-panel.png",
-  ata: "images/project-ata-panel.png",
-  iqp: "images/project-iqp-panel.jpg",
-  apit: "images/project-apit-panel.png",
-  "banking-automation": "images/project-iqp-panel.jpg",
-  lms: "images/project-lms-panel.jpg",
-  "self-driving-car": "images/project-vision-panel.png"
-};
-
-// Four complementary flagship cases: platform, model engineering, enterprise delivery and assurance
-const flagshipSlugs = ["omni-agent", "apit", "iqp", "ata"];
-const featuredCases = flagshipSlugs
-  .map((slug) => cases.find((c) => c.slug === slug))
-  .filter((c): c is (typeof cases)[0] => Boolean(c));
-
-// Supporting projects for archive teaser
-const supportingCases = cases.filter((c) => !flagshipSlugs.includes(c.slug));
+const selectedWork = [
+  {
+    slug: "apit",
+    name: "APIT",
+    focus: "Model engineering",
+    description: "Adapted a language model to generate API tests from documentation. The three-person capstone reported 0.655 token-level macro-F1 on 129 held-out samples."
+  },
+  {
+    slug: "ata",
+    name: "ATA / Flezi Polaris",
+    focus: "Agent evaluation",
+    description: "Built the ATA verification engine independently and designed trace reconstruction and quality gates for the Flezi Polaris team solution."
+  },
+  {
+    slug: "iqp",
+    name: "IQP",
+    focus: "Enterprise retrieval",
+    description: "Designed code intelligence and hybrid retrieval so engineering teams and AI tools could trace product context to source code and test assets."
+  }
+];
 ---
 
 <BaseLayout>
-  {/* 1. Hero Section: Positioning & Mini System Architecture Flow */}
-  <section class="pb-16 pt-24 md:pb-24 md:pt-32" id="top">
-    <div class="site-shell">
-      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Identity, Positioning & Quick Actions */}
-        <div class="lg:col-span-7">
-          <h1 class="display-title">
-            {site.name}
-          </h1>
-
-          <p class="mt-3 text-xl font-semibold text-brand-deep sm:text-2xl">
-            {site.role}
-          </p>
-
-          <p class="mt-2 text-base font-semibold text-[var(--text-primary)] sm:text-lg">
-            {site.tagline}
-          </p>
-
-          <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            {site.summary}
-          </p>
-
-          {/* Action Buttons */}
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#featured-work" class="btn-primary">
-              View Featured Work
-            </a>
-            <a href={resumesPath} class="btn-secondary">
-              View Resumes
-            </a>
-          </div>
-
-          <p class="mt-4 text-sm text-text-muted">Available for new opportunities</p>
-
-          {/* Metadata & Profiles */}
-          <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
-            <span class="font-medium text-[var(--text-secondary)]">{site.location}</span>
-            <span class="text-slate-300 dark:text-slate-700">·</span>
-            <a
-              class="font-semibold text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300"
-              href={site.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub ↗
-            </a>
-            <span class="text-slate-300 dark:text-slate-700">·</span>
-            <a
-              class="font-semibold text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300"
-              href={site.linkedin}
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn ↗
-            </a>
-            <span class="text-slate-300 dark:text-slate-700">·</span>
-            <a
-              class="font-semibold text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300"
-              href={`mailto:${site.email}`}
-            >
-              {site.email}
-            </a>
-          </div>
-        </div>
-
-        {/* Right Column: Portrait Photo */}
-        <div class="lg:col-span-5">
-          <div class="media-panel mx-auto aspect-[4/3] max-w-sm lg:me-0 lg:aspect-[4/5]">
-            <img
-              src={withBase("images/portrait-photo.png")}
-              alt={`Portrait of ${site.name}`}
-              class="object-[50%_35%]"
-              loading="eager"
-            />
-          </div>
-        </div>
+  <section id="top" class="site-shell grid items-center gap-6 pt-[calc(var(--header-height)+2rem)] pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12 lg:pt-[calc(var(--header-height)+3.5rem)] lg:pb-14">
+    <div class="media-panel aspect-square w-24 sm:w-28 lg:w-full lg:max-w-[15rem]">
+      <img src={withBase("images/portrait-home.webp")} alt={`Portrait of ${site.name}`} width="480" height="480" />
+    </div>
+    <div>
+      <p class="mb-2 text-lg font-semibold text-brand-deep sm:text-xl">{site.role}</p>
+      <h1 class="display-title">{site.name}</h1>
+      <p class="mt-3 text-base font-semibold text-text-primary sm:text-lg">AI agents, enterprise retrieval, and evaluation</p>
+      <p class="measure mt-3 text-base leading-relaxed text-text-secondary sm:text-lg">
+        I help teams find and use enterprise knowledge and automate workflows. I design and build the systems, then test whether they retrieve the right evidence and behave reliably.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn-primary" href="#featured-work">View work</a>
+        <a class="btn-secondary" href={resumesPath}>View CV</a>
       </div>
     </div>
   </section>
 
-  {/* 2. Featured Work: four complementary project case studies */}
-  <section class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-20 md:py-24" id="featured-work">
+  <section id="featured-work" class="border-y border-border-subtle bg-bg-surface py-10 sm:py-14">
     <div class="site-shell">
-      <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <h2 class="mb-6 text-3xl font-bold sm:text-4xl">Selected work</h2>
+      <article class="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
         <div>
-          <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">
-            Featured Work
-          </h2>
-          <p class="mt-2 max-w-2xl text-base text-[var(--text-secondary)]">
-            Systems designed around concrete operational needs, showing the path from problem framing and architecture to delivery, evaluation, and measurable outcomes.
+          <p class="mb-2 text-sm font-medium text-text-muted">Independent project · Pre-production</p>
+          <h3 class="text-3xl font-bold sm:text-4xl">Omni-Agent</h3>
+          <p class="measure mt-3 leading-relaxed text-text-secondary">
+            I designed and built Omni-Agent to help teams answer questions from their documents and verify how agents behave.
           </p>
-        </div>
-        <div>
-          <a
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-200"
-            href={withBase("projects/")}
-          >
-            <span>View all case studies</span>
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
+          <a class="mt-3 inline-flex min-h-11 items-center font-semibold text-brand-deep underline-offset-4 hover:underline" href={withBase("projects/omni-agent/")}>
+            Read the Omni-Agent case study <span class="ml-2" aria-hidden="true">→</span>
           </a>
         </div>
-      </div>
+        <dl class="surface-panel divide-y divide-border-subtle px-5 sm:px-6">
+          <div class="py-4">
+            <dt class="font-semibold">Document processing</dt>
+            <dd class="mt-1 text-sm text-text-secondary">Recoverable indexing preserves usable document versions. PostgreSQL full-text search and pgvector support retrieval.</dd>
+          </div>
+          <div class="py-4">
+            <dt class="font-semibold">Answer traceability</dt>
+            <dd class="mt-1 text-sm text-text-secondary">Citations tied to each agent run let readers trace answers back to their supporting evidence.</dd>
+          </div>
+          <div class="py-4">
+            <dt class="font-semibold">Agent evaluation</dt>
+            <dd class="mt-1 text-sm text-text-secondary">Git-versioned scenarios run through pytest-bdd and produce immutable reports for repeatable checks.</dd>
+          </div>
+        </dl>
+      </article>
 
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-        {featuredCases.map((item) => (
-          <a href={projectHref(item.slug)} class="group block h-full">
-            <article class="bento-card flex h-full flex-col justify-between transition group-hover:border-sky-500/40">
-              <div>
-                {projectImages[item.slug] && (
-                  <div class="mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
-                    <img
-                      src={withBase(projectImages[item.slug])}
-                      alt={`${item.title} preview`}
-                      loading="lazy"
-                      class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                )}
-
-                <div class="mb-3 flex items-center justify-between gap-2">
-                  <span class="rounded-md border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">
-                    {item.label}
-                  </span>
-                  {item.period && (
-                    <span class="font-mono text-xs text-[var(--text-muted)]">{item.period}</span>
-                  )}
-                </div>
-
-                <h3 class="text-xl font-bold text-[var(--text-primary)] group-hover:text-sky-700 dark:group-hover:text-sky-400">
-                  {item.title}
-                </h3>
-
-                <p class="mt-1 text-xs font-semibold text-sky-700 dark:text-sky-400">
-                  {item.subtitle}
-                </p>
-
-                <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {item.summary}
-                </p>
-
-                {/* Key Technical Capabilities */}
-                <div class="mt-5 space-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-secondary)]">
-                  {item.highlights.slice(0, 3).map((highlight) => (
-                    <div class="flex items-start gap-2">
-                      <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-                      <span class="leading-relaxed">{highlight}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div class="mt-6 border-t border-[var(--border-subtle)] pt-4">
-                <div class="mb-4 flex flex-wrap gap-1.5">
-                  {item.tags.slice(0, 6).map((tag) => (
-                    <span class="tag font-mono">{tag}</span>
-                  ))}
-                </div>
-                <div class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-400 group-hover:translate-x-0.5 transition-transform">
-                  <span>View Case Study</span>
-                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
-                </div>
-              </div>
-            </article>
-          </a>
+      <div class="mt-8">
+        {selectedWork.map((project) => (
+          <article class="grid gap-1 border-t border-border-subtle py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline sm:gap-6">
+            <div>
+              <h3 class="text-xl font-semibold">
+                <a class="text-brand-deep underline-offset-4 hover:underline" href={withBase(`projects/${project.slug}/`)}>
+                  {project.name} <span aria-hidden="true">→</span>
+                </a>
+              </h3>
+              <p class="text-sm text-text-muted">{project.focus}</p>
+            </div>
+            <p class="measure text-text-secondary">{project.description}</p>
+          </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  {/* 3. Engineering Profile: What I Build (3 Columns) */}
-  <section class="border-t border-[var(--border-subtle)] py-20 md:py-24" id="what-i-build">
-    <div class="site-shell">
-      <div class="mb-12 max-w-3xl">
-        <span class="inline-flex items-center rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">
-          Core Focus
-        </span>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">
-          How I Design Solutions
-        </h2>
-        <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-          I start from operational constraints and desired outcomes, design the system boundaries and AI approach, then carry the solution through implementation, integration, and reliability verification.
-        </p>
-      </div>
-
-      {/* End-to-End System Architecture Pipeline */}
-      <div class="mb-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--card-bg)] p-5 shadow-sm">
-        <div class="mb-3 flex items-center justify-between">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
-            End-to-End Solution Delivery
-          </span>
-          <span class="font-mono text-xs text-[var(--text-muted)]">Problem → Architecture → Delivery → Assurance</span>
-        </div>
-        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
-          <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
-            <div>
-              <div class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Stage 1</div>
-              <div class="font-semibold text-[var(--text-primary)]">Problem & Constraints</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
-            <div>
-              <div class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Stage 2</div>
-              <div class="font-semibold text-[var(--text-primary)]">Solution Architecture</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
-            <div>
-              <div class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Stage 3</div>
-              <div class="font-semibold text-[var(--text-primary)]">Delivery & Integration</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
-            <div>
-              <div class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Stage 4</div>
-              <div class="font-semibold text-[var(--text-primary)]">Evaluation & Reliability</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {/* Column 1: AI Systems */}
-        <article class="bento-card">
-          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-700 dark:text-sky-300">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 16.5V21m3.75-18v1.5m0 16.5V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-[var(--text-primary)]">AI Systems</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Autonomous multi-agent orchestration, contextual retrieval, and answers with source citations.
-          </p>
-          <ul class="mt-5 space-y-2.5 text-xs text-[var(--text-muted)] border-t border-[var(--border-subtle)] pt-4">
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">LangGraph Runtimes:</strong> Structured agent routing, research specialists, and evidence curation</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Model Context Protocol (MCP):</strong> Streamable HTTP tool servers</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Knowledge Processing:</strong> Docling OCR, versioned evidence, and PostgreSQL/pgvector hybrid search</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Model Customization:</strong> LoRA fine-tuning & prompt optimization</span>
-            </li>
-          </ul>
-        </article>
-
-        {/* Column 2: Backend Platforms */}
-        <article class="bento-card">
-          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-700 dark:text-sky-300">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.75 5.1a3 3 0 012.4-1.35h7.7a3 3 0 012.4 1.35l2.1 3.15c.6.9.9 1.8.9 2.7" />
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-[var(--text-primary)]">Backend Platforms</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Project access control and asynchronous processing.
-          </p>
-          <ul class="mt-5 space-y-2.5 text-xs text-[var(--text-muted)] border-t border-[var(--border-subtle)] pt-4">
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Python Backend:</strong> FastAPI, Django/DRF, and SSE streaming across different projects</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Async Orchestration:</strong> Decoupled Celery workers and Redis queues</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Data Layer:</strong> PostgreSQL schemas, SQLAlchemy ORM, and MinIO S3 storage</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Platform Orchestration:</strong> Docker Compose, Nginx reverse proxy, and Linux</span>
-            </li>
-          </ul>
-        </article>
-
-        {/* Column 3: Reliability & Evaluation */}
-        <article class="bento-card">
-          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-700 dark:text-sky-300">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-[var(--text-primary)]">Reliability & Evaluation</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Software testing discipline applied to probabilistic AI systems, observability, and deterministic quality gates.
-          </p>
-          <ul class="mt-5 space-y-2.5 text-xs text-[var(--text-muted)] border-t border-[var(--border-subtle)] pt-4">
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Trace Reconstruction:</strong> OpenTelemetry & LiteLLM trajectory normalization</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Evidence-Based Evaluation:</strong> Record-level behavioral assessment and trace-linked judgments</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Quality Gates:</strong> Agent Goals, decisive failures, and explicit inconclusive outcomes</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
-              <span><strong class="text-[var(--text-primary)]">Runtime Guardrails:</strong> Input/context/output checks and sensitive-data protections</span>
-            </li>
-          </ul>
-        </article>
+      <div id="more-projects" class="border-t border-border-subtle pt-3">
+        <a class="inline-flex min-h-11 items-center font-semibold text-brand-deep underline-offset-4 hover:underline" href={withBase("projects/")}>Browse all projects <span class="ml-2" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-20 md:py-24" id="experience">
-    <div class="site-shell grid gap-6 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-4">
-        <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">Work Experience</h2>
-        <a class="mt-4 inline-block font-semibold text-brand-deep underline underline-offset-4" href={resumesPath}>
-          Browse resumes by role
-        </a>
-      </div>
-      <div class="divide-y divide-[var(--border-subtle)] lg:col-span-8">
-        {timeline.map((item) => <TimelineItem item={item} />)}
-      </div>
-    </div>
-  </section>
+  <HonorsSection />
 
-  {/* 5. Technical Skills: Capability-Based Organization */}
-  <section class="border-t border-[var(--border-subtle)] py-20 md:py-24" id="skills">
-    <div class="site-shell">
-      <div class="mb-10 max-w-2xl">
-        <span class="inline-flex items-center rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">
-          Engineering Capabilities
-        </span>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">
-          Technical Skills
-        </h2>
-        <p class="mt-2 text-base text-[var(--text-secondary)]">
-          Technical capabilities used to turn solution designs into reliable, testable systems.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-        {skillGroups.map((group) => (
-          <article class="bento-card flex flex-col justify-between">
-            <div>
-              <h3 class="text-base font-bold text-[var(--text-primary)]">{group.title}</h3>
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span class="tag font-mono text-xs">{item}</span>
-                ))}
-              </div>
-            </div>
+  <section id="experience" class="border-y border-border-subtle bg-bg-surface py-10 sm:py-14">
+    <div class="site-shell grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12">
+      <h2 class="text-3xl font-bold sm:text-4xl">Experience</h2>
+      <div>
+        {timeline.map((item) => (
+          <article class="border-b border-border-subtle py-5 first:pt-0">
+            <p class="text-sm text-text-muted">{item.period}</p>
+            <h3 class="mt-1 text-xl font-semibold">{item.title}</h3>
+            <p class="mt-1 text-sm text-text-muted">{item.employer}</p>
+            <p class="measure mt-3 text-text-secondary">{item.bullets[0]}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  {/* 6. Honors & Awards: External Validation */}
-  <HonorsSection />
-
-  {/* 7. Education Section */}
-  <section class="border-t border-[var(--border-subtle)] py-20 md:py-24" id="education">
-    <div class="site-shell grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <span class="inline-flex items-center rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">
-          Academic Foundations
-        </span>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] md:text-4xl">
-          Education
-        </h2>
-        <p class="mt-3 text-base text-[var(--text-secondary)]">
-          Formal software engineering and artificial intelligence training.
-        </p>
-      </div>
-
-      <div class="lg:col-span-8">
-        <div class="space-y-5">
-          {education.map((item) => (
-            <article class="bento-card">
-              <div class="grid gap-2 md:grid-cols-[minmax(0,1fr)_12rem] md:items-baseline">
-                <div>
-                  <h3 class="text-lg font-bold text-[var(--text-primary)]">{item.degree}</h3>
-                  <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">{item.org}</p>
-                </div>
-                <div class="font-mono text-xs text-[var(--text-muted)] md:text-right">{item.period}</div>
-              </div>
-              <p class="mt-3 border-t border-[var(--border-subtle)] pt-3 text-sm text-[var(--text-secondary)]">
-                {item.note}
-              </p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* 8. More Projects: Archive Teaser */}
-  <section class="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/30 py-16 md:py-20" id="more-projects">
-    <div class="site-shell">
-      <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <span class="inline-flex items-center rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">
-            Project Archive
-          </span>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] md:text-3xl">
-            More Engineering Projects
-          </h2>
-          <p class="mt-1 text-sm text-[var(--text-secondary)]">
-            Earlier systems, capstones, and industry deliveries.
-          </p>
-        </div>
-        <div>
-          <a
-            class="inline-flex items-center gap-1 text-sm font-semibold text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-200"
-            href={withBase("projects/")}
-          >
-            <span>Browse all projects →</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {supportingCases.map((item) => (
-          <a href={projectHref(item.slug)} class="group block h-full">
-            <article class="bento-card flex h-full flex-col justify-between p-5 transition group-hover:border-sky-500/40">
-              <div>
-                <div class="mb-2 flex items-center justify-between text-xs">
-                  <span class="font-mono text-sky-700 dark:text-sky-400">{item.period}</span>
-                </div>
-                <h3 class="text-base font-bold text-[var(--text-primary)] group-hover:text-sky-700 dark:group-hover:text-sky-400 line-clamp-1">
-                  {item.title}
-                </h3>
-                <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)] line-clamp-3">
-                  {item.summary}
-                </p>
-              </div>
-              <div class="mt-4 border-t border-[var(--border-subtle)] pt-3 text-xs font-semibold text-sky-700 dark:text-sky-400">
-                <span>Read case study →</span>
-              </div>
-            </article>
-          </a>
+  <section id="what-i-build" class="site-shell py-10 sm:py-14">
+    <details id="skills" class="border-b border-border-subtle pb-4">
+      <summary class="w-fit cursor-pointer py-2 text-xl font-semibold">Technical skills</summary>
+      <dl class="mt-3 grid gap-4 sm:grid-cols-2">
+        {skillGroups.map((group) => (
+          <div>
+            <dt class="font-semibold">{group.title}</dt>
+            <dd class="measure mt-1 text-sm text-text-secondary">{group.items.join(", ")}</dd>
+          </div>
         ))}
-      </div>
-    </div>
-  </section>
-
-  {/* 9. Contact Callout */}
-  <section class="border-t border-[var(--border-subtle)] py-16 md:py-24" id="contact">
-    <div class="site-shell">
-      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--card-bg)] p-8 shadow-sm md:p-12">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div class="lg:col-span-8">
-            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300">
-              <span class="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
-              Open to Opportunities
-            </div>
-            <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl md:text-4xl">
-              Let's turn a real problem into a reliable AI system.
-            </h2>
-            <p class="mt-3 max-w-2xl text-base text-[var(--text-secondary)]">
-              Open to Applied AI, product engineering, and backend platform roles where solution design, hands-on delivery, and measurable reliability matter.
-            </p>
-          </div>
-
-          <div class="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
-            <a href={`mailto:${site.email}`} class="btn-primary w-full text-center sm:w-auto">
-              Send Email
-            </a>
-            <a href={site.linkedin} target="_blank" rel="noreferrer" class="btn-secondary w-full text-center sm:w-auto">
-              Connect on LinkedIn ↗
-            </a>
-            <a href={resumesPath} class="btn-secondary w-full text-center sm:w-auto">
-              View Resumes
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+      </dl>
+    </details>
+    <details id="education" class="border-b border-border-subtle py-4">
+      <summary class="w-fit cursor-pointer py-2 text-xl font-semibold">Education</summary>
+      <ul class="mt-3 space-y-3">
+        {education.map((item) => (
+          <li>
+            <strong>{item.degree}</strong>
+            <p class="text-sm text-text-secondary">{item.org} · {item.period}</p>
+          </li>
+        ))}
+      </ul>
+    </details>
   </section>
 </BaseLayout>

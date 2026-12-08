@@ -1,119 +1,69 @@
 ---
-import { withBase } from "../lib/paths";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { cases, type ProjectGroup } from "../data/profile";
+import { cases } from "../data/profile";
+import { withBase } from "../lib/paths";
 
+const featured = ["omni-agent", "apit", "ata", "iqp"].map(
+  (slug) => cases.find((item) => item.slug === slug)!
+);
+const [flagship, ...selected] = featured;
+const more = cases.filter((item) => !featured.includes(item));
 const projectHref = (slug: string) => withBase(`projects/${slug}/`);
-
-const groups: Array<{ id: ProjectGroup; title: string; summary: string }> = [
-  {
-    id: "featured-systems",
-    title: "Featured systems",
-    summary:
-      "The strongest evidence of translating real operational problems into end-to-end Applied AI and backend solutions."
-  },
-  {
-    id: "applied-ai-systems",
-    title: "Applied AI systems",
-    summary:
-      "Applied AI solutions where model, retrieval, agent, and backend choices are driven by concrete use cases and measurable outcomes."
-  },
-  {
-    id: "quality-delivery",
-    title: "Quality Engineering delivery",
-    summary:
-      "Enterprise delivery focused on reliability, transaction integrity, and reducing manual operational effort."
-  },
-  {
-    id: "engineering-foundations",
-    title: "Engineering foundations",
-    summary:
-      "Earlier full-stack and machine-learning work that established the engineering foundation for current solution ownership."
-  }
-];
-
-const projectImages: Record<string, string> = {
-  iqp: "images/project-iqp-panel.jpg",
-  "omni-agent": "images/project-omni-panel.png",
-  ata: "images/project-ata-panel.png",
-  apit: "images/project-apit-panel.png",
-  lms: "images/project-lms-panel.jpg",
-  "self-driving-car": "images/project-vision-panel.png",
-  "plant-disease-detection": "images/project-plant-panel.jpg"
-};
-
-const tierClass = {
-  flagship: "xl:col-span-2",
-  featured: "",
-  supporting: "",
-  compact: ""
-};
 ---
 
-<BaseLayout title="Projects" description="Applied AI, backend, evaluation, and computer-vision projects by Tran Quoc Truong.">
-  <section class="relative overflow-hidden border-b border-[var(--border-subtle)] pb-16 pt-28 md:pb-24 md:pt-36">
-    <div class="site-shell relative z-10">
-      <h1 class="display-title max-w-5xl">
-        Projects
-      </h1>
-    </div>
-  </section>
+<BaseLayout title="Projects" description="Selected Applied AI and quality engineering projects by Tran Quoc Truong.">
+  <div class="site-shell pb-16 pt-29 md:pb-24 md:pt-36">
+    <h1 class="display-title">Projects</h1>
+    <p class="measure mt-4 text-lg text-[var(--text-secondary)]">Applied AI systems for knowledge access, API testing, and agent reliability.</p>
 
-  <section class="py-16 md:py-24">
-    <div class="site-shell space-y-20">
-      {groups.map((group) => {
-        const groupCases = cases.filter((item) => item.group === group.id);
-        if (groupCases.length === 0) return null;
-        return (
-          <section class="grid gap-8 lg:grid-cols-12">
-            <div class="lg:col-span-3">
-              <div class="lg:sticky lg:top-24">
-                <h2 class="text-2xl font-semibold text-[var(--text-base)]">{group.title}</h2>
-                <p class="mt-4 leading-relaxed text-[var(--text-muted)]">{group.summary}</p>
-                <div class="mt-4 font-mono text-xs font-semibold text-sky-700 dark:text-sky-400">{groupCases.length} entries</div>
-              </div>
-            </div>
+    <section class="mt-12" aria-labelledby="selected-work">
+      <h2 id="selected-work" class="text-lg font-semibold">Selected work</h2>
+      <article class="flagship mt-4 grid gap-6 border-y border-[var(--border-subtle)] px-5 py-8 sm:px-8 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-12">
+        <div>
+          <h3 class="text-3xl font-semibold tracking-tight md:text-5xl">
+            <a class="work-link" href={projectHref(flagship.slug)}>Omni-Agent</a>
+          </h3>
+          <p class="measure mt-4 leading-relaxed text-[var(--text-secondary)]">{flagship.summary}</p>
+        </div>
+        <ul class="space-y-4 border-l border-[var(--border-subtle)] pl-5 text-sm text-[var(--text-secondary)]">
+          <li><strong class="block text-[var(--text-primary)]">Knowledge Builder</strong> Search versioned documents and verify citations.</li>
+          <li><strong class="block text-[var(--text-primary)]">Agent Assurance</strong> Run Git-owned tests and inspect execution evidence.</li>
+        </ul>
+      </article>
 
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-2 lg:col-span-9">
-              {groupCases.map((item) => (
-                <a class={`group block ${tierClass[item.visualTier]}`} href={projectHref(item.slug)}>
-                  <article class="project-card">
-                    {projectImages[item.slug] && (
-                      <div class="project-art mb-5">
-                        <img
-                          src={withBase(projectImages[item.slug])}
-                          alt={`${item.title} abstract technical panel`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                    )}
-                    <div class="mb-4 flex flex-wrap items-center gap-2">
-                      <span class="rounded-md border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">{item.label}</span>
-                      {item.period && <span class="tag">{item.period}</span>}
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p class="mt-2 text-xs font-medium text-sky-700 dark:text-sky-400">{item.subtitle}</p>
-                    <div class="mt-4 flex-grow space-y-4">
-                      <p>{item.summary}</p>
-                      {item.outcome && (
-                        <p class="block-note text-xs">
-                          <strong class="text-[var(--text-base)]">Outcome:</strong> {item.outcome}
-                        </p>
-                      )}
-                    </div>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                      {item.tags.slice(0, item.visualTier === "flagship" ? 9 : 6).map((tag) => (
-                        <span class="tag">{tag}</span>
-                      ))}
-                    </div>
-                  </article>
-                </a>
-              ))}
-            </div>
-          </section>
-        );
-      })}
-    </div>
-  </section>
+      {selected.map((item) => (
+        <article class="grid gap-3 border-b border-[var(--border-subtle)] py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:gap-8">
+          <h3 class="text-xl font-semibold tracking-tight">
+            <a class="work-link" href={projectHref(item.slug)}>{item.slug === "ata" ? "ATA / Flezi Polaris" : item.title}</a>
+          </h3>
+          <p class="measure leading-relaxed text-[var(--text-secondary)]">{item.summary}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="mt-12" aria-labelledby="more-work">
+      <h2 id="more-work" class="text-lg font-semibold">More work</h2>
+      <ul class="mt-4 border-t border-[var(--border-subtle)]">
+        {more.map((item) => (
+          <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-[var(--border-subtle)] py-3">
+            <a class="work-link font-medium" href={projectHref(item.slug)}>{item.title}</a>
+            <span class="text-sm text-[var(--text-muted)]">{item.period}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .flagship { background: var(--bg-subtle); }
+
+  .work-link {
+    text-decoration: underline;
+    text-decoration-color: var(--brand-deep);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+
+  .work-link:hover { color: var(--brand-deep); }
+</style>

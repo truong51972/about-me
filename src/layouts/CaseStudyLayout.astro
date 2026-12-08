@@ -1,0 +1,70 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { withBase } from "../lib/paths";
+import type { ProjectCase } from "../data/profile";
+
+interface Props {
+  item: ProjectCase;
+  title?: string;
+  maturity?: string;
+  documentLabel?: string;
+}
+
+const { item, title = item.title, maturity, documentLabel = "Read the paper (PDF)" } = Astro.props;
+const hasEvidence = item.docsUrl || item.repoUrl || Astro.slots.has("evidence");
+---
+
+<BaseLayout title={title} description={item.summary}>
+  <header class="border-b border-[var(--border-subtle)] pb-10 pt-26 md:pb-14 md:pt-32">
+    <div class="site-shell">
+      <nav aria-label="Project navigation" class="mb-6 flex">
+        <a class="project-back inline-flex min-h-11 items-center" href={withBase("projects/")}>← All projects</a>
+      </nav>
+      <h1 class="display-title max-w-5xl">{title}</h1>
+      <p class="measure mt-5 text-lg leading-relaxed text-[var(--text-secondary)] md:text-xl">{item.summary}</p>
+      <dl class="mt-7 flex flex-wrap gap-x-10 gap-y-4 text-sm">
+        {item.role && <div><dt class="font-semibold">Role</dt><dd class="mt-1 text-[var(--text-secondary)]">{item.role}</dd></div>}
+        {maturity && <div><dt class="font-semibold">Stage</dt><dd class="mt-1 text-[var(--text-secondary)]">{maturity}</dd></div>}
+        {item.period && <div><dt class="font-semibold">Period</dt><dd class="mt-1 text-[var(--text-secondary)]">{item.period}</dd></div>}
+      </dl>
+    </div>
+  </header>
+
+  <div class="case-study-shell">
+    <article class="case-article">
+      <slot />
+    </article>
+    {hasEvidence && (
+      <aside class="case-evidence" aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading">Evidence</h2>
+        {item.docsUrl && <a href={withBase(item.docsUrl)}>{documentLabel}</a>}
+        {item.repoUrl && <a href={item.repoUrl}>Browse the source on GitHub</a>}
+        <slot name="evidence" />
+      </aside>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .project-back,
+  .case-evidence :global(a) {
+    color: var(--brand-deep);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .case-evidence {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+    align-self: start;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1rem;
+  }
+
+  .case-evidence h2 {
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+</style>

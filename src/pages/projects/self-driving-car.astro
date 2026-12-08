@@ -1,70 +1,25 @@
 ---
-import { withBase } from "../../lib/paths";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { cases } from "../../data/profile";
-const item = cases.find((caseItem) => caseItem.slug === "self-driving-car")!;
+import { withBase } from "../../lib/paths";
+const item = cases.find((entry) => entry.slug === "self-driving-car")!;
 ---
-<BaseLayout title="Self-driving Car Problem" description="Award-winning self-driving car research paper case study." >
-  <section class="border-b border-[var(--border-subtle)] pb-16 pt-28 md:pb-24 md:pt-36">
-    <div class="site-shell">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="rounded-md border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">{item.label}</span>
-        {item.period && <span class="tag">{item.period}</span>}
-      </div>
-      <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-base)] mb-6 leading-tight max-w-4xl">{item.title}: {item.subtitle}</h1>
-      <p class="text-lg text-[var(--text-muted)] max-w-3xl leading-relaxed mb-8">{item.summary}</p>
-      <div class="flex flex-wrap gap-4">
-        {item.docsUrl && <a class="btn-primary" href={withBase(item.docsUrl)} target="_blank" rel="noreferrer">Open paper PDF</a>}
-        {item.repoUrl && <a class="btn-secondary" href={item.repoUrl} target="_blank" rel="noreferrer">View repository</a>}
-        <a class="btn-secondary" href={withBase("projects/")}>Back to projects</a>
-      </div>
-    </div>
+
+<CaseStudyLayout item={item} maturity="Simulation study">
+  <section>
+    <h2>Problem</h2>
+    <p>I wanted to test whether a camera-based controller could recognize road signs and follow marked lanes in a Unity driving simulation.</p>
+  </section>
+  <section>
+    <h2>What I built</h2>
+    <p>I combined YOLOv8 sign classification and lane segmentation with OpenCV bird’s-eye processing. A PID controller used lane offset to steer through the simulated track.</p>
+  </section>
+  <section>
+    <h2>Simulation result</h2>
+    <p>{item.outcome} The evaluation used Unity, with simplified steering and sensitivity to color filtering. The project earned Second Prize at the FPT University Scientific Research Festival 2024.</p>
   </section>
 
-  <section class="py-24">
-    <div class="case-study-shell">
-      <article class="case-article">
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">System</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Unity simulation, YOLOv8 perception, and PID control.</h3>
-          <div class="diagram">
-            <div class="diagram-step"><b>Simulation</b><span>Unity environment with lane markings, stop lines, signs, shadows, snow, and obstacles.</span></div>
-            <div class="diagram-step"><b>Traffic signs</b><span>Color filtering crops signs, then YOLOv8 Classifier predicts seven sign classes.</span></div>
-            <div class="diagram-step"><b>Lane segmentation</b><span>YOLOv8 Segmentation detects lane masks from VIA and self-labeled data.</span></div>
-            <div class="diagram-step"><b>Controller</b><span>Lane midpoint and PID-style control steer the vehicle through the course.</span></div>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Data and result</h2>
-          <h3 class="text-2xl font-bold text-[var(--text-base)] mb-6">Unity benchmark and limitations</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The traffic sign task used 18k+ images across seven classes. The lane segmentation task used roughly 8k provided images and 1.5k self-labeled images from the simulation environment, with augmentation.</p>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">The system completed the simulation benchmark in 125.8 seconds with a score of 5/5. Evaluation was limited to Unity simulation, with sensitivity to color filtering and a simplified steering controller.</p>
-        </section>
-
-      </article>
-
-      <aside class="case-aside">
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Proof</h3>
-          <p class="text-[var(--text-muted)] leading-relaxed mb-6">{item.outcome}</p>
-        </div>
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Stack</h3>
-          <div class="flex flex-wrap gap-2 mt-4">
-            {item.tags.map((tag) => <span class="tag">{tag}</span>)}
-          </div>
-        </div>
-        <div class="evidence-card">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-4">Spec</h3>
-          <dl class="spec-list">
-            <div><dt>Paper</dt><dd>Self-driving Car Problem</dd></div>
-            <div><dt>Award</dt><dd>Second Prize (Giải Nhì)</dd></div>
-            <div><dt>Result</dt><dd>125.8s, 5/5 marks</dd></div>
-            <div><dt>Models</dt><dd>YOLOv8 Classifier & Segmentation</dd></div>
-          </dl>
-        </div>
-      </aside>
-    </div>
-  </section>
-</BaseLayout>
+  <figure slot="evidence">
+    <img class="media-panel w-full" src={withBase("images/second-prize-award-wide.webp")} width="477" height="550" loading="lazy" decoding="async" alt="Second Prize certificate for the self-driving car research project" />
+  </figure>
+</CaseStudyLayout>
