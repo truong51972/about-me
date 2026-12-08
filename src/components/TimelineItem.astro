@@ -11,7 +11,7 @@ const { item } = Astro.props;
     <p class="font-mono text-sm text-[var(--text-muted)]">{item.period}</p>
   </div>
   <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)]">{item.title}</h3>
-  <ul class="measure mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+  <ul class="measure-tight mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
     {item.bullets.map((bullet) => <li>{bullet}</li>)}
   </ul>
 </article>

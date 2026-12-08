@@ -34,7 +34,7 @@ const projectHref = (slug: string) => withBase(`projects/${slug}/`);
           <h3 class="text-xl font-semibold tracking-tight">
             <a class="work-link" href={projectHref(item.slug)}>{item.slug === "ata" ? "ATA / Flezi Polaris" : item.title}</a>
           </h3>
-          <div><p class="measure leading-relaxed text-[var(--text-secondary)]">{item.summary}</p>
+          <div><p class="measure-tight leading-relaxed text-[var(--text-secondary)]">{item.summary}</p>
           {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}</div>
         </article>
       ))}

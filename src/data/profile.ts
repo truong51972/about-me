@@ -45,7 +45,7 @@ export interface ProjectCase {
   period?: string;
   repoUrl?: string;
   docsUrl?: string;
-  screenshot?: { src: string; alt: string; width: number; height: number; caption: string };
+  screenshot?: { name: string; src: string; alt: string; width: number; height: number; caption: string };
   tags: string[];
   highlights: string[];
   role?: string;
@@ -55,7 +55,7 @@ export interface ProjectCase {
 export const site = {
   name: catalog.cv.name,
   shortName: "TQT",
-  role: "AI Engineer",
+  role: "Applied AI Engineer",
   tagline: "Turning real operational problems into reliable AI systems.",
   location: catalog.cv.location,
   email: catalog.cv.email,
@@ -71,6 +71,7 @@ export const cases: ProjectCase[] = [
   {
     slug: "omni-agent",
     screenshot: {
+      name: "Knowledge Builder",
       src: "images/knowledge-builder.webp",
       alt: "Knowledge Builder shows document content and source file Ready while document map generation has failed.",
       width: 1440, height: 850,
@@ -114,6 +115,7 @@ export const cases: ProjectCase[] = [
   {
     slug: "ata",
     screenshot: {
+      name: "Agent Assurance",
       src: "images/agent-assurance-run.webp",
       alt: "Agent Assurance Run Inspector shows a passing pytest-bdd run with four samples and redacted frozen scenario fields.",
       width: 1440, height: 963,
