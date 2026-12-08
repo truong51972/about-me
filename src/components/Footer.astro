@@ -1,21 +1,17 @@
 ---
 import { site } from "../data/profile";
-const year = new Date().getFullYear();
 ---
-<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-12 transition-colors">
-  <div class="site-shell grid gap-8 md:grid-cols-[minmax(0,1.2fr)_auto] md:items-end">
-    <div class="max-w-2xl">
-      <strong class="mb-2 block text-lg font-bold text-[var(--text-primary)]">{site.name}</strong>
-      <div class="text-sm leading-relaxed text-[var(--text-secondary)]">{site.role}</div>
-      <div class="mt-2 text-xs text-[var(--text-muted)]">{site.location}</div>
+
+<footer id="contact" class="border-t border-border-subtle bg-bg-surface py-8">
+  <div class="site-shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+    <div>
+      <p class="font-semibold text-text-primary">{site.name}</p>
+      <p class="mt-1 text-sm text-text-muted">{site.location}</p>
     </div>
-    <div class="flex flex-col gap-4 md:items-end">
-      <div class="flex flex-wrap gap-2.5">
-        <a class="btn-secondary px-3.5 py-1.5 text-xs font-semibold" href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn-secondary px-3.5 py-1.5 text-xs font-semibold" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a class="btn-secondary px-3.5 py-1.5 text-xs font-semibold" href={`mailto:${site.email}`}>Email</a>
-      </div>
-      <div class="text-xs text-[var(--text-muted)]">© {year} {site.name}. All rights reserved.</div>
-    </div>
+    <ul class="flex flex-wrap gap-x-5 text-sm font-medium text-brand-deep">
+      <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={site.github}>GitHub</a></li>
+      <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={site.linkedin}>LinkedIn</a></li>
+      <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={`mailto:${site.email}`}>Email</a></li>
+    </ul>
   </div>
 </footer>
