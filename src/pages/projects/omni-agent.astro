@@ -35,11 +35,11 @@ const item = cases.find((entry) => entry.slug === "omni-agent")!;
   <section>
     <h2>Key decisions</h2>
     <p>I kept usable document versions available when a downstream index fails. Search combines PostgreSQL full-text matching and pgvector similarity through reciprocal rank fusion. Answers retain snapshots of the sources they cite.</p>
+    {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
     <p>Test suites own their feature files, step definitions, and policies in Git. HTTP-only checks can run without a trace collector. LiteLLM and OpenTelemetry add correlated evidence for deeper behavioral checks, building on the approach I developed for <a href={withBase("projects/ata/")}>standalone ATA</a>.</p>
   </section>
   <section>
     <h2 id="validation">Validation and deployment</h2>
-    {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
     <p>The local Compose setup separates the platform, knowledge, and assurance services. LiteLLM, Ollama, and Docling are optional services. Nginx handles ingress and Cloudflare Tunnel is opt-in.</p>
     <p>Validation is scoped to controlled tests in pre-production. Runs can record an immutable candidate build identity. Full release approval remains outside the platform’s current scope.</p>
   </section>

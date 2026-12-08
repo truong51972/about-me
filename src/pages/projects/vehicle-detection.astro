@@ -1,0 +1,22 @@
+---
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import { cases } from "../../data/profile";
+const item = cases.find((entry) => entry.slug === "vehicle-detection")!;
+---
+
+<CaseStudyLayout item={item} title="Vehicle Detection" maturity="Active research">
+  <section>
+    <h2>Research question</h2>
+    <p>{item.summary}</p>
+  </section>
+  <section>
+    <h2>Experimental protocol</h2>
+    <ul class="list-disc space-y-3 pl-5">
+      {item.highlights.map((highlight) => <li>{highlight}</li>)}
+    </ul>
+  </section>
+  <section>
+    <h2>Evidence boundary</h2>
+    <p>The final holdout remains sealed. This page describes the protocol and development workflow, not a final benchmark result.</p>
+  </section>
+</CaseStudyLayout>

@@ -4,6 +4,10 @@ import catalogYaml from "../../Tran_Quoc_Truong_CV.yaml?raw";
 const catalog = parse(catalogYaml) as {
   cv: { name: string; location: string; email: string };
   facts: {
+    technical_skills: Record<string, { label: string; details: string }>;
+    education: Record<string, { institution: string; area: string; start_date: string | number; end_date: string | number }>;
+    languages: Record<string, { label: string; details: string }>;
+    featured_projects: Record<string, { name: string; summary: string; highlights: Record<string, string> }>;
     experience: Record<string, {
       company: string;
       position: string;
@@ -21,8 +25,11 @@ const monthYear = new Intl.DateTimeFormat("en", {
   timeZone: "UTC"
 });
 
-function formatMonth(value: string) {
-  return value === "present" ? "Present" : monthYear.format(new Date(`${value}-01T00:00:00Z`));
+function formatMonth(value: string | number) {
+  const date = String(value);
+  if (date === "present") return "Present";
+  if (/^\d{4}$/.test(date)) return date;
+  return monthYear.format(new Date(`${date}-01T00:00:00Z`));
 }
 
 export type ProjectGroup =
@@ -66,6 +73,8 @@ export const site = {
   about:
     "Combines solution architecture and hands-on engineering with ownership from problem framing and architectural decisions to delivery and quality validation."
 };
+
+const vehicle = catalog.facts.featured_projects["vehicle-detection"];
 
 export const cases: ProjectCase[] = [
   {
@@ -287,6 +296,19 @@ export const cases: ProjectCase[] = [
     ]
   },
   {
+    slug: "vehicle-detection",
+    title: vehicle.name,
+    label: "Active computer vision research",
+    subtitle: "Controlled preprocessing and fine-tuning experiments",
+    summary: vehicle.summary,
+    group: "engineering-foundations",
+    visualTier: "supporting",
+    homepageFeatured: false,
+    period: "Ongoing",
+    tags: ["BDD100K", "YOLO26n", "Computer Vision", "Image Preprocessing", "Model Evaluation"],
+    highlights: Object.values(vehicle.highlights)
+  },
+  {
     slug: "self-driving-car",
     label: "Earlier AI research",
     title: "Self-driving Car Problem",
@@ -443,88 +465,15 @@ export const achievements: Achievement[] = [
   }
 ];
 
-export const education = [
-  {
-    degree: "Master of Software Engineering in AI",
-    org: "FPT School of Business & Technology",
-    period: "May 2026 — Present",
-    note: "Software engineering focus for applied AI systems."
-  },
-  {
-    degree: "Bachelor of Artificial Intelligence",
-    org: "FPT University",
-    period: "2021 — 2025",
-    note: "Computer vision, machine learning, AI evaluation, and LLM systems."
-  }
-];
+export const education = Object.values(catalog.facts.education).map((entry) => ({
+  degree: entry.area,
+  org: entry.institution,
+  period: `${formatMonth(entry.start_date)} — ${formatMonth(entry.end_date)}`
+}));
 
-export const skillGroups = [
-  {
-    title: "AI & Agent Systems",
-    items: [
-      "LangGraph",
-      "Model Context Protocol (MCP)",
-      "Tool Calling",
-      "Citation-Grounded RAG",
-      "Hybrid Retrieval",
-      "Qdrant",
-      "Docling",
-      "Context Engineering"
-    ]
-  },
-  {
-    title: "Model & Retrieval Engineering",
-    items: [
-      "PyTorch",
-      "Hugging Face Transformers",
-      "PEFT",
-      "Unsloth",
-      "LoRA/QLoRA",
-      "vLLM",
-      "Synthetic Data",
-      "Vector Search"
-    ]
-  },
-  {
-    title: "Backend & Platform Engineering",
-    items: [
-      "Python",
-      "FastAPI",
-      "Django / DRF",
-      "SQLAlchemy",
-      "PostgreSQL",
-      "Redis",
-      "Celery",
-      "SSE / Streaming APIs",
-      "Docker"
-    ]
-  },
-  {
-    title: "Solution Reliability & Evaluation",
-    items: [
-      "Solution Architecture",
-      "OpenTelemetry (OTel)",
-      "LiteLLM",
-      "LLM-as-a-Judge",
-      "Runtime Trace Reconstruction",
-      "Regression Testing",
-      "Deterministic Quality Gates",
-      "Guardrails",
-      "Data Integrity & Auditability"
-    ]
-  },
-  {
-    title: "Test Automation & Quality Engineering",
-    items: [
-      "Playwright",
-      "Cypress",
-      "Katalon Studio",
-      "Postman",
-      "API Testing",
-      "Regression Testing",
-      "SQL Validation"
-    ]
-  }
-];
+export const skillGroups = Object.values(catalog.facts.technical_skills).map((entry) => ({
+  title: entry.label,
+  items: [...new Set(entry.details.split(",").map((item) => item.trim()))]
+}));
 
-export const supportingTools = ["Astro", "Streamlit", "React", "TypeScript"];
+export const languages = Object.values(catalog.facts.languages);

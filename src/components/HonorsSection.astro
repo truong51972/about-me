@@ -23,7 +23,11 @@ const [photo] = award.images;
       {otherAwards.map((item) => (
         <li class="py-4">
           <h3 class="text-lg font-semibold">{item.title}</h3>
-          <a class="mt-1 inline-block text-sm font-medium text-brand-deep underline underline-offset-4" href={withBase(item.images[0].src)} aria-label={`View photo: ${item.images[0].alt}`}>View award photo</a>
+          <div class="mt-2 flex flex-wrap gap-4">
+            {item.images.map((image, index) => (
+              <a class="inline-flex min-h-11 items-center text-sm font-medium text-brand-deep underline underline-offset-4" href={withBase(image.src)} aria-label={`View photo: ${image.alt}`}>{index === 0 ? "View award photo" : "View presentation photo"}</a>
+            ))}
+          </div>
         </li>
       ))}
     </ul>

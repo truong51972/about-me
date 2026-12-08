@@ -26,4 +26,4 @@ The original desktop hero pushed Featured Work below the first screen. The 390 p
 
 Impeccable's foundation scans found light-theme contrast failures on primary buttons and CV links. Both use the shared accent tokens.
 
-The homepage leads with Omni-Agent's design decisions, followed by APIT, ATA / Flezi Polaris, and IQP in a list separated by rules. Recognition pairs the existing Flezi Polaris team photo with a short list of awards. The homepage portrait is a square WebP crop of `public/images/portrait-photo.png`. Award photos link to the original files.
+The homepage leads with Omni-Agent's design decisions, followed by APIT, ATA / Flezi Polaris, and IQP in a list separated by rules. Recognition pairs the existing Flezi Polaris team photo with a short list of awards. The homepage portrait is the square WebP at `public/images/portrait-home.webp`. Award photos link to the original files.

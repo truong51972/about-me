@@ -25,7 +25,7 @@ Desktop and mobile web browsing by technical recruiters and engineering director
 ## Capabilities and Constraints
 
 - Framework: Astro, TypeScript, Tailwind CSS v4.
-- Hosting: GitHub Pages with base path support (`https://truong51972.github.io/about-me/`).
+- Hosting: GitHub Pages with base path support (`https://portfolio.truong51972.id.vn/`).
 - Theme: light by default with a persistent dark option.
 - Navigation: Single-page anchor navigation on homepage with dedicated case study routes (`/projects/*`) and CV page (`/cv`).
 - Assets: Real photography and evidence assets must be preserved and highlighted; no fabricated achievements or claims.
@@ -42,7 +42,7 @@ Desktop and mobile web browsing by technical recruiters and engineering director
 
 - Solution Recognition: Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026 for Flezi Polaris / Agent Assurance.
 - Hackathon Recognition: 2nd Runner-up at IVS Hackathon 2026 (Nova4Test team) for AI Agent Verification engine (`public/images/ivs-hackthon-2nd.jpg` and `public/images/presenting.jpg`).
-- Research Award: Second Prize at FPT University Scientific Research Festival 2024 (`public/images/second-prize-award.webp` and `public/images/second-prize-award-wide.webp`).
+- Research Award: Second Prize at FPT University Scientific Research Festival 2024 (`public/images/second-prize-award-wide.webp`).
 - Flagship Platform: Omni-Agent (pre-production platform, PostgreSQL/pgvector, LangGraph and MCP, Git-owned BDD and pytest-bdd SDK).
 - Enterprise Platform: IQP (Intelligent Quality Platform at FPT Software, MCP tool servers, hybrid retrieval).
 - Capstone AI Evaluation: APIT (1,258-sample bilingual dataset, Qwen-2.5-3B LoRA/QLoRA fine-tuning, 0.655 macro-F1, OpenAI-compatible vLLM serving on RunPod).
