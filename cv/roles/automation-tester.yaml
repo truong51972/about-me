@@ -3,10 +3,8 @@ name: Automation Tester
 description: Test Automation · API Testing · Quality Engineering
 headline: Automation Tester — API, Regression & Quality Engineering
 summary:
-- Automation Tester focused on transaction integrity and repeatable regression checks across banking APIs,
-  databases, and cross-platform workflows.
-- Combines reusable automation and SQL-based validation with backend engineering and evidence-backed AI-agent
-  evaluation to investigate failures and make quality results traceable.
+- Automation Tester focused on reliable regression coverage, transaction integrity, and repeatable automation across APIs, databases, and web and mobile workflows.
+- Combines test framework migration, CI/CD, SQL validation, and evidence-backed AI-agent evaluation to make quality outcomes traceable.
 skills:
 - testing
 - backend
@@ -16,6 +14,8 @@ experience:
 - id: ivs
   highlights:
   - bullet-3
+  - dwp
+  - banking-poc
   - bullet-2
   - bullet-1
 - id: fsa
@@ -24,20 +24,15 @@ experience:
   - bullet-3
   - bullet-2
 projects:
-- id: banking
+- id: omni-agent
   highlights:
-  - channels
-  - validation
-  - regression
-- id: assurance
+  - bullet-4
+  - bullet-2
+  - bullet-5
+- id: apit
   highlights:
-  - evidence
-  - verdicts
-  - boundaries
-- id: iqp
-  highlights:
-  - retrieval
-  - delivery
+  - bullet-2
+  - bullet-4
 achievements:
 - solution-day
 - hackathon

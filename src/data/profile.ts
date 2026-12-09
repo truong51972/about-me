@@ -5,7 +5,7 @@ const catalog = parse(catalogYaml) as {
   cv: { name: string; location: string; email: string };
   facts: {
     technical_skills: Record<string, { label: string; details: string }>;
-    education: Record<string, { institution: string; area: string; start_date: string | number; end_date: string | number }>;
+    education: Record<string, { institution: string; degree: string; area: string; start_date: string | number; end_date: string | number }>;
     languages: Record<string, { label: string; details: string }>;
     featured_projects: Record<string, { name: string; summary: string; highlights: Record<string, string> }>;
     experience: Record<string, {
@@ -173,7 +173,7 @@ export const cases: ProjectCase[] = [
     period: "2025",
     docsUrl: "docs/apit-capstone.pdf",
     role: "System Architecture Designer on a three-person capstone team",
-    outcome: "On 129 held-out samples, the capstone reported token-level macro-F1 of 0.655 for LoRA-tuned Qwen2.5-3B versus 0.463 for fine-tuned Llama-3.2-3B (+41.5% relative).",
+    outcome: "For structured API test generation on 129 held-out samples, the capstone reported token-level macro-F1 of 0.655 for LoRA-tuned Qwen2.5-3B versus 0.463 for fine-tuned Llama-3.2-3B (+41.5% relative).",
     tags: ["LLM Fine-Tuning", "LoRA/QLoRA", "Qwen", "vLLM", "RunPod", "API Testing", "Evaluation"],
     highlights: [
       "The team used 1,258 bilingual samples: 1,000 training, 129 validation, and 129 test.",
@@ -401,7 +401,7 @@ export const achievements: Achievement[] = [
 ];
 
 export const education = Object.values(catalog.facts.education).map((entry) => ({
-  degree: entry.area,
+  degree: `${entry.degree} of ${entry.area}`,
   org: entry.institution,
   period: `${formatMonth(entry.start_date)} — ${formatMonth(entry.end_date)}`
 }));

@@ -19,7 +19,9 @@ experience:
 - id: ivs
   highlights:
   - bullet-1
+  - iqp-delivery
   - bullet-2
+  - dwp
   - bullet-3
 - id: fsa
   highlights:
@@ -34,10 +36,6 @@ projects:
   - bullet-3
   - bullet-4
   - bullet-5
-- id: iqp
-  highlights:
-  - retrieval
-  - delivery
 - id: apit
   highlights:
   - bullet-2
