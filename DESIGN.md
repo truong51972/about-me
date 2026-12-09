@@ -11,6 +11,7 @@ Use the visual language of an engineering portfolio. Give the candidate's role, 
 - Use `--bg-base`, `--bg-surface`, and `--bg-subtle` for the canvas, panels, and inset content. Use `--text-primary`, `--text-secondary`, and `--text-muted` for reading hierarchy.
 - Use `--brand-deep` for links and focus, `--brand-primary` with `--on-accent` for filled controls, and `--border-subtle` for section rules. Light pairs slate ink with a cool paper canvas and deep blue. Dark pairs a near-black canvas with pale text and a lighter blue.
 - Use simple stroke icons with visible or accessible labels for actions. Keep status colors tied to a meaningful state.
+- The Signature mark (a T with a square accent) is a quiet editorial identifier shared by the header and favicon. Keep it flat, on a transparent background, using the primary text and brand colors. The header follows the site theme; the favicon follows the browser color scheme. The name remains the primary identity.
 
 ## Layout and interaction
 
