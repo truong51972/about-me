@@ -1,6 +1,7 @@
 ---
 import { withBase } from "../lib/paths";
 import { site } from "../data/profile";
+import { signature } from "../lib/signature";
 
 const pathname = Astro.url.pathname.replace(/\/$/, "");
 const projects = withBase("projects");
@@ -9,7 +10,11 @@ const cv = withBase("cv");
 
 <header class="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-bg-surface">
   <div class="site-shell flex h-[var(--header-height)] items-center justify-between gap-2">
-    <a class="inline-flex min-h-11 min-w-11 items-center font-semibold hover:text-brand-deep" href={withBase("#top")} aria-label={`${site.name}, home`}>
+    <a class="inline-flex min-h-11 min-w-11 items-center gap-1 sm:gap-2 font-semibold hover:text-brand-deep" href={withBase("#top")} aria-label={`${site.name}, home`}>
+      <svg aria-hidden="true" focusable="false" class="size-4 shrink-0 sm:size-6" viewBox={signature.viewBox} fill="none">
+        <path d={signature.letter} stroke="var(--text-primary)" stroke-width={signature.strokeWidth} />
+        <rect {...signature.dot} fill="var(--brand-primary)" />
+      </svg>
       <span class="sm:hidden">{site.shortName}</span>
       <span class="hidden sm:inline">{site.name}</span>
     </a>
