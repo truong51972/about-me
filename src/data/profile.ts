@@ -367,7 +367,7 @@ export const achievements: Achievement[] = [
       {
         src: "images/presenting.webp",
         alt: "Tran Quoc Truong pitching the Agent Assurance engine on stage",
-        caption: "Technical Defense: Truong presenting the agent evaluation architecture before judges"
+        caption: "Presenting the agent evaluation architecture before judges"
       }
     ],
     projectSlug: "ata",
@@ -406,9 +406,22 @@ export const education = Object.values(catalog.facts.education).map((entry) => (
   period: `${formatMonth(entry.start_date)} — ${formatMonth(entry.end_date)}`
 }));
 
+const skillItems = (details: string) => [...new Set(details.split(",").map((item) => item.trim()))];
+
 export const skillGroups = Object.values(catalog.facts.technical_skills).map((entry) => ({
   title: entry.label,
-  items: [...new Set(entry.details.split(",").map((item) => item.trim()))]
+  items: skillItems(entry.details)
 }));
+
+// The homepage combines model and vision capabilities; role-specific CV selections
+// remain independent in the canonical catalog.
+export const homepageSkillGroups = Object.entries(catalog.facts.technical_skills)
+  .filter(([id]) => id !== "vision")
+  .map(([id, entry]) => ({
+    title: id === "models" ? "ML, Vision & Model Serving" : entry.label,
+    items: id === "models"
+      ? [...new Set([...skillItems(entry.details), ...skillItems(catalog.facts.technical_skills.vision.details).filter((item) => item !== "Python")])]
+      : skillItems(entry.details)
+  }));
 
 export const languages = Object.values(catalog.facts.languages);

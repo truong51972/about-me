@@ -23,6 +23,21 @@ class Links(HTMLParser):
             self.links.append(dict(attrs))
 
 
+class VisibleText(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.parts = []
+        self.feed(html)
+        self.close()
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+    @property
+    def text(self):
+        return " ".join("".join(self.parts).split())
+
+
 class CompositionTests(unittest.TestCase):
     def setUp(self):
         self.source = read_yaml(ROOT / "Tran_Quoc_Truong_CV.yaml")
@@ -136,22 +151,56 @@ class BuiltSiteTests(unittest.TestCase):
         email = source["cv"]["email"]
         for page in ("index.html", "cv/index.html"):
             with self.subTest(page=page):
-                html = unescape((ROOT / "dist" / page).read_text())
+                raw_html = (ROOT / "dist" / page).read_text()
+                text = VisibleText(raw_html).text
                 for entry in facts["experience"].values():
-                    self.assertIn(entry["position"], html)
-                    highlights = list(entry["highlights"].values())
-                    for highlight in highlights:
-                        self.assertIn(highlight, html)
+                    self.assertIn(entry["position"], text)
+                    for highlight in entry["highlights"].values():
+                        self.assertIn(highlight, text)
                 for entry in facts["education"].values():
-                    self.assertIn(entry["area"], html)
-                for skill in facts["technical_skills"].values():
-                    self.assertIn(skill["label"], html)
+                    self.assertIn(entry["area"], text)
+                skills = facts["technical_skills"]
+                if page == "index.html":
+                    expected_labels = [
+                        "ML, Vision & Model Serving" if key == "models" else skill["label"]
+                        for key, skill in skills.items() if key != "vision"
+                    ]
+                else:
+                    expected_labels = [skill["label"] for skill in skills.values()]
+                for label in expected_labels:
+                    self.assertIn(label, text)
+                for skill in skills.values():
+                    for item in skill["details"].split(","):
+                        self.assertIn(item.strip(), text)
                 for award in facts["achievements"].values():
-                    self.assertIn(award["name"], html)
-                footer = html.split("<footer", 1)[1]
+                    self.assertIn(award["name"], text)
+                footer = unescape(raw_html).split("<footer", 1)[1]
                 direct_email = footer.split("<!--email_off-->", 1)[1].split("<!--/email_off-->", 1)[0]
                 self.assertIn(f'href="mailto:{email}"', direct_email)
                 self.assertIn(email, direct_email.split(">", 1)[1])
+
+    def test_homepage_polish_preserves_evidence_and_balanced_skills(self):
+        home = (ROOT / "dist" / "index.html").read_text()
+        skills_html = home.split('<section id="skills"', 1)[1].split("</section>", 1)[0]
+        skills_text = VisibleText(skills_html).text
+        self.assertEqual(skills_html.count("<dt "), 6)
+        self.assertEqual(skills_text.count("Python"), 1)
+        self.assertEqual(skills_text.count("PyTorch"), 1)
+        self.assertNotIn("Computer Vision & Experiments", skills_text)
+        self.assertIn("ML, Vision & Model Serving", skills_text)
+
+        experience = home.split('<section id="experience"', 1)[1].split("</section>", 1)[0]
+        links = Links(experience).links
+        for slug in ("iqp", "ata", "banking-automation"):
+            self.assertTrue(any(link.get("href") == f"/projects/{slug}/" for link in links))
+            self.assertTrue((ROOT / "dist" / "projects" / slug / "index.html").is_file())
+
+        recognition = home.split('<section id="honors"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(recognition.count("<img "), 1)
+        self.assertEqual(recognition.count("<h3 "), 3)
+        photo_links = Links(recognition).links
+        for photo in ("ivs-solution-day-2026-gold", "ivs-hackathon-2nd", "presenting", "second-prize-award-wide"):
+            self.assertTrue(any(photo in link.get("href", "") for link in photo_links))
 
     def test_pdfs_legacy_aliases_and_static_links(self):
         roles, documents = load_variants()
