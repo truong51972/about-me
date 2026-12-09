@@ -66,7 +66,7 @@ const selectedWork = [
           </a>
         </div>
         <figure class="min-w-0 border border-border-subtle bg-bg-base p-4 sm:p-5">
-          <svg class="block h-auto w-full" viewBox="0 0 400 236" role="img" aria-labelledby="oa-diagram-title oa-diagram-description" xmlns="http://www.w3.org/2000/svg">
+          <svg class="hidden h-auto w-full sm:block" viewBox="0 0 400 236" role="img" aria-labelledby="oa-diagram-title oa-diagram-description" xmlns="http://www.w3.org/2000/svg">
             <title id="oa-diagram-title">Omni-Agent platform architecture</title>
             <desc id="oa-diagram-description">A shared platform control plane provides project identity and access to two services: Knowledge Builder, with versioned documents, hybrid retrieval and cited answers; and Agent Assurance, with Git-owned BDD scenarios, execution evidence and immutable reports.</desc>
             <g font-family="inherit" text-anchor="middle">
@@ -89,6 +89,22 @@ const selectedWork = [
               </g>
             </g>
           </svg>
+          <div class="sm:hidden">
+            <div class="border-b border-border-subtle pb-3">
+              <p class="font-semibold">Platform control plane</p>
+              <p class="mt-1 text-sm text-text-secondary">Project identity &amp; access</p>
+            </div>
+            <dl class="mt-3 space-y-3 border-l-2 border-brand-deep pl-3">
+              <div>
+                <dt class="font-semibold text-brand-deep">Knowledge Builder</dt>
+                <dd class="mt-1 text-sm text-text-secondary">Versioned documents · Hybrid retrieval · Cited answers</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-brand-deep">Agent Assurance</dt>
+                <dd class="mt-1 text-sm text-text-secondary">Git-owned BDD · Execution evidence · Immutable reports</dd>
+              </div>
+            </dl>
+          </div>
           <figcaption class="mt-3 text-sm text-text-muted">Capability overview · pre-production platform</figcaption>
         </figure>
       </article>
