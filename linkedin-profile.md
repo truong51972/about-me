@@ -10,11 +10,11 @@ Recruiter discoverability is a first-class goal. LinkedIn should not be treated 
 
 Primary identity:
 
-**Applied AI Engineer · AI Agents & RAG · Backend Systems**
+**AI Engineer & AI Quality Engineer | Agentic AI, RAG & AI Assurance**
 
 Career story:
 
-- Applied AI Engineer translating business and operational challenges into practical, reliable AI solutions through solution architecture, hands-on delivery, and quality validation.
+- AI Engineer and AI Quality Engineer translating business and operational challenges into practical, reliable AI solutions through solution architecture, hands-on delivery, and quality validation.
 - Strongest differentiators: AI agents, RAG/hybrid retrieval, MCP/tool calling, LLM evaluation and observability, backend systems, model fine-tuning/serving, and AI-augmented software development.
 - Quality engineering and hands-on automation experience (Playwright, Cypress, Katalon Studio, Postman) reinforce evaluation, reliability, regression, and delivery discipline.
 - Do not describe pre-production AI work as production-scale unless there is explicit evidence.
@@ -24,11 +24,11 @@ Career story:
 
 ## Headline
 
-**Applied AI Engineer · AI Agents & RAG · Backend Systems**
+**AI Engineer & AI Quality Engineer | Agentic AI, RAG & AI Assurance**
 
 Optional longer variant if LinkedIn search coverage is preferred:
 
-**Applied AI Engineer | AI Agents & RAG | LLM Evaluation | Python Backend Systems**
+**AI Engineer & AI Quality Engineer | AI Agents & RAG | LLM Evaluation | Python Backend Systems**
 
 Use the first version by default.
 
@@ -36,7 +36,7 @@ Use the first version by default.
 
 ## About
 
-Applied AI Engineer focused on translating business and operational challenges into practical, reliable AI solutions.
+AI Engineer and AI Quality Engineer focused on translating business and operational challenges into practical, reliable AI solutions.
 
 I combine solution architecture and hands-on engineering to address enterprise knowledge access, intelligent automation, and AI agent reliability, from problem framing and architectural decisions through delivery and quality validation.
 
@@ -60,12 +60,12 @@ Use **FPT Software** as the employer for all roles (continuous tenure since Sep 
 
 ### Dates
 
-Company tenure began with the FSA internship in **Sep 2024**. AI Engineer and AI Quality Engineer also describe the project roles on IQP and on ATA and Flezi Polaris, respectively.
+Company tenure began with the FSA internship in **Sep 2024**. Project roles include AI Engineer on IQP, AI Quality Engineer on ATA, and both AI Engineer and AI Quality Engineer on Flezi Polaris.
 
 ### Description
 
 - **IQP — Code Intelligence & Retrieval:** Designed multi-repository semantic, lexical, and code-graph retrieval to provide traceable implementation and testing context through MCP-enabled AI workflows.
-- **Agent Assurance / Flezi Polaris — AI Evaluation Infrastructure:** Built ATA from scratch. Designed trace reconstruction and evidence-backed quality gates for Flezi Polaris, the team solution that won the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
+- **Agent Assurance / Flezi Polaris — AI Evaluation Infrastructure:** Built ATA from scratch. Worked as an AI Engineer and AI Quality Engineer on Flezi Polaris, designing trace reconstruction and evidence-backed quality gates for the team solution that won the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
 - **Automation & Delivery Engineering:** Developed and maintained automated validation workflows across API, database, web, and mobile layers; integrated automated execution into GitLab and Azure DevOps CI pipelines for repeatable regression and delivery workflows.
 - **Banking Systems Verification:** Started manual banking migration testing in Jan 2025. Later designed API tests and reusable SQL checks and led a Web, iOS, and Android automation proof of concept for pre-sales.
 
@@ -102,7 +102,7 @@ Prioritize LinkedIn-standardized equivalents of:
 - Postman
 - SQL
 
-Keep the FPT job title consistent with the CV unless an officially verified title change warrants updating both sources. Treat automation/quality engineering as supporting experience, not the sole professional identity.
+Keep the FPT job title consistent with the CV unless an officially verified title change warrants updating both sources. Treat AI assurance as a core professional capability and conventional test automation as supporting evidence. Do not infer a separate employment appointment from a project role.
 
 ---
 
@@ -145,7 +145,7 @@ Prioritize LinkedIn-standardized equivalents of:
 
 # Projects
 
-Project entries should reinforce the current Applied AI identity. Prefer fewer, stronger projects over a flat list of every historical project.
+Project entries should reinforce the AI Engineer and AI Quality Engineer identity. Prefer fewer, stronger projects over a flat list of every historical project.
 
 ## Priority 1 — Omni-Agent
 
@@ -192,7 +192,7 @@ I built ATA (Agent Test Agent) from scratch as an assurance layer for agentic sy
 - Evaluates records across semantic behavior groups while retaining evidence and rationale for reproducible review.
 - Uses worst-record aggregation so decisive failures cannot be hidden by averages; missing evidence remains explicitly inconclusive rather than guessed.
 - Uses versioned requirements and scenarios so assurance runs can preserve historical reproducibility.
-- Team Nova4Test earned 2nd Runner-up (3rd Place) with ATA. I later designed trace-based evaluation for Flezi Polaris, the team solution that won the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
+- Team Nova4Test earned 2nd Runner-up (3rd Place) with ATA. I later worked as an AI Engineer and AI Quality Engineer on Flezi Polaris, designing trace-based evaluation for the team solution that won the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
 
 ### Skills
 
@@ -344,8 +344,9 @@ When manually updating LinkedIn or using a browser agent:
 
 Optimize primarily for these role families:
 
-- Applied AI Engineer
 - AI Engineer
+- AI Quality Engineer
+- Applied AI Engineer
 - AI Agent / Agentic AI Engineer
 - Python Backend Engineer
 - Applied AI / Backend Engineer
@@ -434,7 +435,7 @@ Add standardized equivalents where available:
 
 Supporting technologies such as Docker Compose, MinIO/S3-compatible storage, Cloudflare, RunPod, DigitalOcean, and Heroku may remain on the profile when LinkedIn exposes useful standardized skills, but they are lower priority than the core engineering stack.
 
-## Tier 5 — Quality engineering support
+## Tier 5 — Conventional test automation support
 
 These skills are relevant evidence and should remain searchable, but they should not dominate the profile identity:
 
@@ -581,7 +582,7 @@ Coursework and projects across machine learning, computer vision, AI systems, an
 
 When applying this document to LinkedIn:
 
-- [ ] Use the Applied AI Engineer headline above.
+- [ ] Use the AI Engineer & AI Quality Engineer headline above.
 - [ ] Replace generic `Software Engineer` positioning in About.
 - [ ] Use the verified FPT Software titles and dates above.
 - [ ] Keep automation/testing as quality-engineering and delivery evidence rather than primary identity.
