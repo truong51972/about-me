@@ -1,7 +1,7 @@
 [project]
 name = "about-me"
 version = "0.1.0"
-description = "Applied AI Engineer portfolio and CV"
+description = "AI Engineer and AI Quality Engineer portfolio and CV"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
