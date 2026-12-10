@@ -8,7 +8,7 @@ from unittest.mock import patch
 import yaml
 
 from scripts.build_cvs import (
-    DEFAULT, LEGACY, ROOT, compose, load_variants, publish_artifacts, read_yaml, validate_artifacts,
+    ALIASES, DEFAULT, LEGACY, ROOT, compose, load_variants, publish_artifacts, read_yaml, validate_artifacts,
 )
 
 
@@ -60,7 +60,7 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(self.documents["ai-engineer"]["cv"]["sections"]["featured_projects"][0]["name"],
                          facts["featured_projects"]["vehicle-detection"]["name"])
         self.assertEqual(self.documents["automation-tester"]["cv"]["sections"]["experience"][0]["highlights"][0],
-                         facts["experience"]["ivs"]["highlights"]["bullet-3"])
+                         facts["experience"]["ivs"]["highlights"]["bullet-2"])
         self.assertIn("pre-production", self.documents[DEFAULT]["cv"]["sections"]["featured_projects"][0]["summary"])
         self.assertEqual(self.source["facts"]["achievements"]["hackathon"]["name"],
                          "2nd Runner-up (3rd Place) — IVS Hackathon 2026")
@@ -78,6 +78,9 @@ class CompositionTests(unittest.TestCase):
                 self.assertNotIn("Previously", position)
                 self.assertIn("Dec 2026", position)
         facts = self.source["facts"]
+        self.assertEqual(self.roles[DEFAULT]["name"], "AI Engineer")
+        self.assertEqual(self.roles["automation-tester"]["name"], "AI Quality Engineer")
+        self.assertIn("AI Engineer & AI Quality Engineer", facts["experience"]["ivs"]["highlights"]["bullet-2"])
         self.assertIn("Agent Test Agent", facts["achievements"]["hackathon"]["summary"])
         self.assertIn("pgvector", facts["technical_skills"]["agents"]["details"])
         self.assertIn("Qdrant", facts["experience"]["ivs"]["highlights"]["bullet-1"])
@@ -200,6 +203,7 @@ class BuiltSiteTests(unittest.TestCase):
 
     def test_homepage_polish_preserves_evidence_and_balanced_skills(self):
         home = (ROOT / "dist" / "index.html").read_text()
+        self.assertIn("AI Engineer & AI Quality Engineer", VisibleText(home).text)
         skills_html = home.split('<section id="skills"', 1)[1].split("</section>", 1)[0]
         skills_text = VisibleText(skills_html).text
         self.assertEqual(skills_html.count("<dt "), 6)
@@ -245,6 +249,11 @@ class BuiltSiteTests(unittest.TestCase):
         for suffix in (".pdf", ".html", ".md", ".typ", ".yaml", "_1.png", "_2.png"):
             self.assertEqual((output / f'{roles[DEFAULT]["filename"]}{suffix}').read_bytes(),
                              (output / f"{LEGACY}{suffix}").read_bytes())
+        for key, aliases in ALIASES.items():
+            for alias in aliases:
+                for suffix in (".pdf", ".html", ".md", ".typ", ".yaml", "_1.png", "_2.png"):
+                    self.assertEqual((output / f'{roles[key]["filename"]}{suffix}').read_bytes(),
+                                     (output / f"{alias}{suffix}").read_bytes())
         self.assertEqual((ROOT / "dist" / f"{LEGACY}.yaml").read_bytes(),
                          (output / f"{LEGACY}.yaml").read_bytes())
         home_links = Links((ROOT / "dist" / "index.html").read_text()).links
