@@ -16,3 +16,12 @@ Unused e-commerce and language facts remain in the catalog for future selection.
 [PR #20](https://github.com/truong51972/about-me/pull/20) records the owner-approved dates at month precision. The FSA internship ran Sep–Dec 2024, IVS employment started in Dec 2024, banking migration testing began in Jan 2025, and the AI Engineer title began in Dec 2026. Confirm the exact transition day and whether the AI Quality Engineer project role had a separate formal appointment before adding either to the employment chronology.
 
 The banking estimates of ~70% and 120 person-months require owner confirmation of the figures, measurement scope, and publication permission. The website and resumes omit both estimates and make no claim that the pre-sales proof of concept secured a contract.
+
+## CV content and evidence refresh — 2026-12-09
+
+- IQP's existing portfolio case study documents Qdrant, hybrid retrieval, workspace-scoped services, asynchronous indexing and MCP. Move the technical evidence into IVS experience rather than duplicating the featured case. Keep pgvector for the independently developed Omni-Agent implementation.
+- ATA means Agent Test Agent; the existing ATA case study confirms its trace-based testing and evaluation purpose. Keep individual engine ownership distinct from the Nova4Test award and later Flezi Polaris team work.
+- Banking automation: the existing portfolio case lists Katalon Studio and Appium, the cross-platform pre-sales proof of concept, and API/SQL regression scope. Do not attach unverified Postman or JMeter claims to a particular engagement.
+- DWP: owner-provided career/project history confirms Jun–Dec 2026 QA automation, Cypress-to-Playwright migration, Page Objects, readiness checks, test-owned cleanup and CI/CD. Keep client identity and internal details out of the public bullet; no additional outcome or metric is claimed.
+- APIT: preserve team attribution, the 129 held-out samples and token-level macro-F1 comparison; explicitly identify structured API test generation. The case study confirms individual architecture and performance optimization work.
+- Retain the previously audited employment dates and degree wording; the CV uses neutral month-level title history and splits existing education labels into degree and area for rendering. The official degree expansion should be confirmed before changing it.

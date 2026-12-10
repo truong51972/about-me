@@ -3,10 +3,8 @@ name: AI Engineer
 description: Machine Learning · Computer Vision · Model Engineering
 headline: AI Engineer — Machine Learning & Computer Vision
 summary:
-- AI Engineer developing and evaluating models for visual perception and structured API test generation,
-  with an emphasis on reproducible experiments and interpretable results.
-- Owns data preparation, model adaptation, and inference integration, combining controlled evaluation
-  with hands-on backend delivery.
+- AI Engineer focused on reliable visual perception and structured model outputs, with reproducible experiments and interpretable evaluation.
+- Combines data preparation, model adaptation, inference integration, and controlled evaluation with hands-on backend delivery.
 skills:
 - vision
 - models
@@ -18,7 +16,8 @@ experience:
   highlights:
   - bullet-2
   - bullet-1
-  - bullet-3
+  - iqp-delivery
+  - dwp
 - id: fsa
   highlights:
   - bullet-2
@@ -39,6 +38,10 @@ projects:
   highlights:
   - perception
   - control
+- id: omni-agent
+  highlights:
+  - bullet-2
+  - bullet-4
 achievements:
 - research
 - solution-day

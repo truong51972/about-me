@@ -14,7 +14,7 @@ facts:
     agents:
       label: AI & Agentic Systems
       details: RAG, Hybrid Retrieval, LangGraph, MCP (Model Context Protocol), Tool Calling, LiteLLM,
-        Qdrant, Docling
+        pgvector, Qdrant, Docling
     models:
       label: ML, Fine-Tuning & Model Serving
       details: PyTorch, Hugging Face Transformers, PEFT, Unsloth, LoRA/QLoRA, vLLM, Synthetic Data Generation
@@ -40,16 +40,17 @@ facts:
   experience:
     ivs:
       company: FPT Software
-      position: AI Engineer since Dec 2026 · Previously Automation Tester (IVS)
+      position: AI Engineer (since Dec 2026) · Automation Tester (Dec 2024–Dec 2026), IVS
       start_date: 2024-12
       end_date: present
       location: Ho Chi Minh City, Vietnam
       highlights:
-        bullet-1: 'IQP (Code Intelligence): Designed multi-repository code intelligence combining semantic,
-          lexical, and code-graph retrieval to provide traceable implementation and test context through
-          MCP-enabled AI workflows.'
-        bullet-2: 'Flezi Polaris (AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for the team’s agent assurance solution.'
-        bullet-3: 'Banking QA: Began migration testing in Jan 2025 and built reusable API, SQL, and cross-platform regression checks.'
+        bullet-1: 'IQP: Designed multi-repository code intelligence with Qdrant-backed hybrid retrieval across semantic, lexical, and code-graph signals to link implementation and test context.'
+        bullet-2: 'Flezi Polaris (AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for behavioral evaluation of multi-turn agents.'
+        bullet-3: 'Banking QA: Designed migration test cases from Jan 2025 and reusable API and SQL regression checks to validate transaction data.'
+        iqp-delivery: 'IQP: Integrated workspace-scoped backend services, asynchronous indexing, and MCP-compatible AI clients for traceable engineering context.'
+        banking-poc: 'Banking QA: Led a Web, iOS, and Android automation proof of concept for pre-sales; demonstrated cross-platform feasibility with Katalon Studio and Appium.'
+        dwp: 'DWP (Jun–Dec 2026): Migrated Cypress tests to Playwright and applied Page Objects, environment readiness checks, test-owned cleanup, and CI/CD integration.'
     fsa:
       company: FPT Software
       position: Full-Stack Developer Intern (FSA)
@@ -71,7 +72,7 @@ facts:
     hackathon:
       name: 2nd Runner-up (3rd Place) — IVS Hackathon 2026
       date: 2026-08
-      summary: Independently designed and built ATA from scratch. Team Nova4Test received the award.
+      summary: Independently built ATA (Agent Test Agent), a trace-based AI agent testing and evaluation engine, from scratch. Team Nova4Test received the award.
     research:
       name: Second Prize — FPT University Scientific Research Festival 2024
       date: 2024-04
@@ -89,20 +90,16 @@ facts:
           hybrid retrieval, preserving usable documents through recoverable indexing failures.'
         bullet-3: 'Agentic RAG & Trust: Orchestrated LangGraph research agents through MCP, with run-scoped
           citations, immutable answer evidence, and input/context/output guardrails.'
-        bullet-4: 'Agent Assurance: Runs Git-owned BDD tests via a pytest-bdd SDK, with server-side evidence capture, semantic evaluation, and immutable reports.'
+        bullet-4: 'Agent Assurance: Implemented Git-owned BDD test execution via a pytest-bdd SDK, with server-side evidence capture, semantic evaluation, and immutable reports.'
         bullet-5: 'Deployment: Split the control plane, knowledge, and assurance into separate Compose stacks with private persistence and optional inference services.'
     apit:
       name: APIT — Agent Programmatic Integration Testing
-      summary: Designed the system architecture for a three-person capstone on generating API test scenarios
-        from documentation.
+      summary: Designed the system architecture and contributed performance optimization for a three-person capstone generating API test scenarios from documentation.
       highlights:
         bullet-1: The team used 1,258 bilingual samples, including 129 held-out test samples.
-        bullet-2: On 129 test samples, LoRA-tuned Qwen2.5-3B reached token-level macro-F1 of 0.655
-          versus 0.463 for fine-tuned Llama-3.2-3B (+41.5% relative).
-        bullet-3: The team served the fine-tuned model on RunPod through an OpenAI-compatible vLLM service with
-          quantized inference and runtime LoRA adapters.
-        bullet-4: The team evaluated outputs combining LLM-as-a-Judge, fuzzy matching, and
-          deterministic JSON-schema validation.
+        bullet-2: For structured API test generation on 129 held-out samples, LoRA-tuned Qwen2.5-3B reached token-level macro-F1 of 0.655 versus 0.463 for fine-tuned Llama-3.2-3B (+41.5% relative).
+        bullet-3: 'Team delivery: Served the fine-tuned model on RunPod via an OpenAI-compatible vLLM service with quantized inference and runtime LoRA adapters.'
+        bullet-4: 'Team evaluation: Combined LLM-as-a-Judge, fuzzy matching, and deterministic JSON-schema validation for generated test cases.'
     e-commerce:
       name: E-Commerce AI Assistant — Conversational RAG & Search
       summary: End-to-end shopping assistant combining filtered vector search and multi-agent conversational
@@ -161,13 +158,15 @@ facts:
   education:
     masters:
       institution: FPT School of Business & Technology
-      area: Master of Software Engineering in AI
+      degree: Master
+      area: Software Engineering in AI
       start_date: 2026-05
       end_date: present
       location: Ho Chi Minh City, Vietnam
     bachelors:
       institution: FPT University
-      area: Bachelor of Artificial Intelligence
+      degree: Bachelor
+      area: Artificial Intelligence
       start_date: 2021
       end_date: 2025
       location: Ho Chi Minh City, Vietnam

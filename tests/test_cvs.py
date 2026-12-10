@@ -65,6 +65,25 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(self.source["facts"]["achievements"]["hackathon"]["name"],
                          "2nd Runner-up (3rd Place) — IVS Hackathon 2026")
 
+    def test_role_evidence_is_not_repeated_and_history_is_neutral(self):
+        for key, role in self.roles.items():
+            with self.subTest(role=key):
+                self.assertTrue({"iqp", "banking"}.isdisjoint(
+                    {project["id"] for project in role["projects"]}))
+                ivs = next(entry for entry in role["experience"] if entry["id"] == "ivs")
+                self.assertIn("dwp", ivs["highlights"])
+                self.assertIn("iqp-delivery" if key != "automation-tester" else "banking-poc",
+                              ivs["highlights"])
+                position = self.documents[key]["cv"]["sections"]["experience"][0]["position"]
+                self.assertNotIn("Previously", position)
+                self.assertIn("Dec 2026", position)
+        facts = self.source["facts"]
+        self.assertIn("Agent Test Agent", facts["achievements"]["hackathon"]["summary"])
+        self.assertIn("pgvector", facts["technical_skills"]["agents"]["details"])
+        self.assertIn("Qdrant", facts["experience"]["ivs"]["highlights"]["bullet-1"])
+        self.assertIn("structured API test generation", facts["featured_projects"]["apit"]["highlights"]["bullet-2"])
+        self.assertTrue(all(entry.get("degree") for entry in facts["education"].values()))
+
     def test_unknown_and_duplicate_references_fail(self):
         for field in ("skills", "achievements"):
             for ids in (["removed-fact"], [self.role[field][0]] * 2, []):
