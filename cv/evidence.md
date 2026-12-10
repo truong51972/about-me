@@ -13,7 +13,7 @@ Unused e-commerce and language facts remain in the catalog for future selection.
 
 ## FSoft baseline for issue #16
 
-[PR #20](https://github.com/truong51972/about-me/pull/20) records the owner-approved dates at month precision. The FSA internship ran Sep–Dec 2024, IVS employment started in Dec 2024, banking migration testing began in Jan 2025, and the AI Engineer title began in Dec 2026. Confirm the exact transition day and whether the AI Quality Engineer project role had a separate formal appointment before adding either to the employment chronology.
+[PR #20](https://github.com/truong51972/about-me/pull/20) records the owner-approved dates at month precision. The FSA internship ran Sep–Dec 2024, IVS employment started in Dec 2024, banking migration testing began in Jan 2025, and the AI Engineer title began in Dec 2026. Confirm the exact transition day and any separate formal appointment before changing the employment chronology. The owner confirms both AI Engineer and AI Quality Engineer as recognized roles; Flezi Polaris involved both roles. This is project-role evidence, not a new employment date.
 
 The banking estimates of ~70% and 120 person-months require owner confirmation of the figures, measurement scope, and publication permission. The website and resumes omit both estimates and make no claim that the pre-sales proof of concept secured a contract.
 

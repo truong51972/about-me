@@ -49,14 +49,14 @@ export interface ProjectCase {
 export const site = {
   name: catalog.cv.name,
   shortName: "TQT",
-  role: "Applied AI Engineer",
+  role: "AI Engineer & AI Quality Engineer",
   tagline: "Turning real operational problems into reliable AI systems.",
   location: catalog.cv.location,
   email: catalog.cv.email,
   github: "https://github.com/truong51972",
   linkedin: "https://www.linkedin.com/in/truong51972/",
   summary:
-    "Focused on translating business and operational challenges into practical, reliable AI solutions for enterprise knowledge access, intelligent automation, and AI agent reliability.",
+    "AI Engineer and AI Quality Engineer focused on reliable AI systems, enterprise knowledge access, intelligent automation, and AI agent assurance.",
   about:
     "Combines solution architecture and hands-on engineering with ownership from problem framing and architectural decisions to delivery and quality validation."
 };
@@ -326,7 +326,7 @@ export const achievements: Achievement[] = [
     category: "Competition",
     period: formatMonth(catalog.facts.achievements["solution-day"].date),
     org: "IVS Solution Day 2.0 · FPT Software",
-    role: "AI Quality Engineer · Trace-based evaluation for Flezi Polaris",
+    role: "AI Engineer & AI Quality Engineer · Flezi Polaris",
     description: catalog.facts.achievements["solution-day"].summary,
     keyContributions: [
       "Framed AI-agent reliability as a measurable assurance problem with explicit requirements and quality gates",
@@ -408,14 +408,17 @@ export const education = Object.values(catalog.facts.education).map((entry) => (
 
 const skillItems = (details: string) => [...new Set(details.split(",").map((item) => item.trim()))];
 
-export const skillGroups = Object.values(catalog.facts.technical_skills).map((entry) => ({
+const skillOrder = ["agents", "evaluation", "backend", "models", "testing", "delivery", "vision"];
+const orderedSkills = skillOrder.map((id) => [id, catalog.facts.technical_skills[id]] as const);
+
+export const skillGroups = orderedSkills.map(([, entry]) => ({
   title: entry.label,
   items: skillItems(entry.details)
 }));
 
 // The homepage combines model and vision capabilities; role-specific CV selections
 // remain independent in the canonical catalog.
-export const homepageSkillGroups = Object.entries(catalog.facts.technical_skills)
+export const homepageSkillGroups = orderedSkills
   .filter(([id]) => id !== "vision")
   .map(([id, entry]) => ({
     title: id === "models" ? "ML, Vision & Model Serving" : entry.label,

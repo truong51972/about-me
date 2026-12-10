@@ -1,22 +1,22 @@
-filename: Tran_Quoc_Truong_Automation_Tester
-name: Automation Tester
-description: Test Automation · API Testing · Quality Engineering
-headline: Automation Tester — API, Regression & Quality Engineering
+filename: Tran_Quoc_Truong_AI_Quality_Engineer
+name: AI Quality Engineer
+description: Agent Assurance · LLM Evaluation · Test Automation
+headline: AI Quality Engineer — Agent Assurance & Test Automation
 summary:
-- Automation Tester focused on reliable regression coverage, transaction integrity, and repeatable automation across APIs, databases, and web and mobile workflows.
-- Combines test framework migration, CI/CD, SQL validation, and evidence-backed AI-agent evaluation to make quality outcomes traceable.
+- AI Quality Engineer focused on evidence-backed evaluation of agent behavior and reliable regression testing.
+- Combines runtime trace reconstruction, quality gates, test automation, and CI/CD to make quality outcomes traceable.
 skills:
+- evaluation
 - testing
 - backend
-- evaluation
 - delivery
 experience:
 - id: ivs
   highlights:
-  - bullet-3
+  - bullet-2
   - dwp
   - banking-poc
-  - bullet-2
+  - bullet-3
   - bullet-1
 - id: fsa
   highlights:

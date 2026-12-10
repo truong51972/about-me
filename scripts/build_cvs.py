@@ -16,6 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 ROLES = ("ai-engineer", "applied-ai-engineer", "automation-tester")
 DEFAULT = "applied-ai-engineer"
 LEGACY = "Tran_Quoc_Truong_CV"
+# Stable role IDs and published legacy stems preserve existing links.
+FILENAMES = {
+    "ai-engineer": "Tran_Quoc_Truong_AI_Engineer",
+    "applied-ai-engineer": "Tran_Quoc_Truong_AI_Engineer_General",
+    "automation-tester": "Tran_Quoc_Truong_AI_Quality_Engineer",
+}
+ALIASES = {
+    "applied-ai-engineer": (LEGACY, "Tran_Quoc_Truong_Applied_AI_Engineer"),
+    "automation-tester": ("Tran_Quoc_Truong_Automation_Tester",),
+}
 
 
 class UniqueKeyLoader(yaml.SafeLoader):
@@ -93,8 +103,8 @@ def load_variants(root=ROOT):
         values = [role[field] for role in roles.values()]
         if len(set(values)) != len(ROLES):
             raise ValueError(f"Role {field} collision")
-    for role in roles.values():
-        if role["filename"] != "Tran_Quoc_Truong_" + role["name"].replace(" ", "_"):
+    for key, role in roles.items():
+        if role["filename"] != FILENAMES[key]:
             raise ValueError("Unexpected output filename")
     return roles, {key: compose(source, role) for key, role in roles.items()}
 
@@ -177,14 +187,17 @@ def main():
             subprocess.run(["rendercv", "render", str(input_path)], check=True, cwd=staging)
             format_html_resume(staging / f'{role["filename"]}.html', document["settings"]["pdf_title"])
             validate_artifacts(staging, role, document)
-        for path in list(staging.glob(f'{roles[DEFAULT]["filename"]}*')):
-            shutil.copyfile(path, staging / path.name.replace(roles[DEFAULT]["filename"], LEGACY, 1))
+        for key, aliases in ALIASES.items():
+            stem = roles[key]["filename"]
+            for path in list(staging.glob(f"{stem}.*")) + list(staging.glob(f"{stem}_*.png")):
+                for alias in aliases:
+                    shutil.copyfile(path, staging / path.name.replace(stem, alias, 1))
         manifest = [{"id": key, "name": role["name"], "description": role["description"],
                      "filename": role["filename"], "recommended": key == DEFAULT}
                     for key, role in roles.items()]
         (staging / "resumes.json").write_text(json.dumps(manifest, indent=2) + "\n")
         publish_artifacts(staging, output)
-    print("Validated three 2-page resumes and the Applied AI Engineer legacy aliases.")
+    print("Validated three 2-page resumes and compatibility aliases.")
 
 
 if __name__ == "__main__":

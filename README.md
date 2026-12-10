@@ -1,6 +1,6 @@
 # Tran Quoc Truong — Portfolio & Resumes
 
-Static Astro portfolio for an Applied AI Engineer, with three recruiter-ready resumes generated from shared facts.
+Static Astro portfolio for an AI Engineer and AI Quality Engineer, with three recruiter-ready resumes generated from shared facts.
 
 Live site: https://portfolio.truong51972.id.vn/
 
@@ -42,11 +42,11 @@ npm run render:cv
 
 The three variants have materially different evidence priorities:
 
-- **AI Engineer:** model experiments and computer vision; Vehicle Detection, APIT, and self-driving research; research recognition first.
-- **Applied AI Engineer:** operational problems, architecture, retrieval, backend delivery, and reliability; Omni-Agent, IQP, and APIT. General-purpose default.
-- **Automation Tester:** banking transaction integrity, API/database regression, and evidence-backed evaluation; Banking Automation, Agent Assurance, and IQP.
+- **AI Engineer — ML & Computer Vision:** model experiments and computer vision; Vehicle Detection, APIT, and self-driving research; research recognition first.
+- **AI Engineer (general-purpose):** operational problems, architecture, retrieval, backend delivery, and reliability; Omni-Agent, IQP, and APIT. General-purpose default.
+- **AI Quality Engineer:** agent assurance, LLM evaluation, evidence-backed quality gates, and test automation; Omni-Agent, Flezi Polaris, APIT, and IVS QA evidence.
 
-All preserve the same identity, employer names, historical position strings and dates, schools, and award ranks. The website retains its Applied AI Engineer positioning. Evidence decisions and limits are recorded in [cv/evidence.md](cv/evidence.md).
+All preserve the same identity, employer names, historical position strings and dates, schools, and award ranks. The website presents AI Engineer & AI Quality Engineer as the shared professional identity. Evidence decisions and limits are recorded in [cv/evidence.md](cv/evidence.md).
 
 The builder validates non-empty artifacts, two pages per PDF, role-specific PDF titles, and searchable identity/headings. Tests additionally cover factual invariants, invalid inputs, static preview/download links, and legacy alias equivalence. Visually inspect all six pages after substantive content edits.
 
@@ -55,12 +55,12 @@ The builder validates non-empty artifacts, two pages per PDF, role-specific PDF 
 `/cv/` provides direct, script-free Preview PDF and Download PDF links for:
 
 - `/cv/Tran_Quoc_Truong_AI_Engineer.pdf`
-- `/cv/Tran_Quoc_Truong_Applied_AI_Engineer.pdf`
-- `/cv/Tran_Quoc_Truong_Automation_Tester.pdf`
+- `/cv/Tran_Quoc_Truong_AI_Engineer_General.pdf`
+- `/cv/Tran_Quoc_Truong_AI_Quality_Engineer.pdf`
 
 Each role also has sibling `.yaml`, `.html`, `.md`, `.typ`, `_1.png`, and `_2.png` files. Generated YAML is portable RenderCV input with relative output paths.
 
-Existing `/cv/Tran_Quoc_Truong_CV.*` URLs (including both page PNGs) remain byte-identical aliases of the Applied AI Engineer version. `/Tran_Quoc_Truong_CV.yaml` also serves that generated RenderCV YAML. The public export deliberately does **not** expose the master catalog schema.
+Existing `/cv/Tran_Quoc_Truong_CV.*` and `Tran_Quoc_Truong_Applied_AI_Engineer.*` URLs (including both page PNGs) remain byte-identical aliases of the general-purpose AI Engineer version. The former `Tran_Quoc_Truong_Automation_Tester.*` URLs alias the AI Quality Engineer version; the original AI Engineer filename retains the ML/CV specialization. `/Tran_Quoc_Truong_CV.yaml` also serves that generated RenderCV YAML. The public export deliberately does **not** expose the master catalog schema.
 
 ## Project structure
 
