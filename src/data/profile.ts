@@ -408,14 +408,17 @@ export const education = Object.values(catalog.facts.education).map((entry) => (
 
 const skillItems = (details: string) => [...new Set(details.split(",").map((item) => item.trim()))];
 
-export const skillGroups = Object.values(catalog.facts.technical_skills).map((entry) => ({
+const skillOrder = ["agents", "evaluation", "backend", "models", "testing", "delivery", "vision"];
+const orderedSkills = skillOrder.map((id) => [id, catalog.facts.technical_skills[id]] as const);
+
+export const skillGroups = orderedSkills.map(([, entry]) => ({
   title: entry.label,
   items: skillItems(entry.details)
 }));
 
 // The homepage combines model and vision capabilities; role-specific CV selections
 // remain independent in the canonical catalog.
-export const homepageSkillGroups = Object.entries(catalog.facts.technical_skills)
+export const homepageSkillGroups = orderedSkills
   .filter(([id]) => id !== "vision")
   .map(([id, entry]) => ({
     title: id === "models" ? "ML, Vision & Model Serving" : entry.label,
