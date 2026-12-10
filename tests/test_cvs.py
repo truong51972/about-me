@@ -1,5 +1,5 @@
 from copy import deepcopy
-from html import unescape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
@@ -233,9 +233,9 @@ class BuiltSiteTests(unittest.TestCase):
             validate_artifacts(output, role, documents[key])
             html = (output / f'{role["filename"]}.html').read_text()
             title = documents[key]["settings"]["pdf_title"]
-            self.assertIn(f"<title>{title}</title>", html)
+            self.assertIn(f"<title>{escape(title)}</title>", html)
             self.assertEqual(html.count("<h1>"), 1)
-            self.assertIn(f"<h1>{title}</h1>", html)
+            self.assertIn(f"<h1>{escape(title)}</h1>", html)
             self.assertIn("<h2>Experience</h2>", html)
             self.assertIn("<h3><strong>FPT Software</strong>", html)
             path = f'/cv/{role["filename"]}.pdf'
