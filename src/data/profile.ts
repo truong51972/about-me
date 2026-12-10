@@ -49,14 +49,14 @@ export interface ProjectCase {
 export const site = {
   name: catalog.cv.name,
   shortName: "TQT",
-  role: "Applied AI Engineer",
+  role: "AI Engineer & AI Quality Engineer",
   tagline: "Turning real operational problems into reliable AI systems.",
   location: catalog.cv.location,
   email: catalog.cv.email,
   github: "https://github.com/truong51972",
   linkedin: "https://www.linkedin.com/in/truong51972/",
   summary:
-    "Focused on translating business and operational challenges into practical, reliable AI solutions for enterprise knowledge access, intelligent automation, and AI agent reliability.",
+    "AI Engineer and AI Quality Engineer focused on reliable AI systems, enterprise knowledge access, intelligent automation, and AI agent assurance.",
   about:
     "Combines solution architecture and hands-on engineering with ownership from problem framing and architectural decisions to delivery and quality validation."
 };
@@ -326,7 +326,7 @@ export const achievements: Achievement[] = [
     category: "Competition",
     period: formatMonth(catalog.facts.achievements["solution-day"].date),
     org: "IVS Solution Day 2.0 · FPT Software",
-    role: "AI Quality Engineer · Trace-based evaluation for Flezi Polaris",
+    role: "AI Engineer & AI Quality Engineer · Flezi Polaris",
     description: catalog.facts.achievements["solution-day"].summary,
     keyContributions: [
       "Framed AI-agent reliability as a measurable assurance problem with explicit requirements and quality gates",
