@@ -19,7 +19,7 @@ facts:
       label: ML, Fine-Tuning & Model Serving
       details: PyTorch, Hugging Face Transformers, PEFT, Unsloth, LoRA/QLoRA, vLLM, Synthetic Data Generation
     evaluation:
-      label: LLM Evaluation & Reliability
+      label: AI Assurance & LLM Evaluation
       details: OpenTelemetry, Runtime Trace Reconstruction, LLM-as-a-Judge, Quality Gates, Guardrails,
         Langfuse
     backend:
@@ -46,7 +46,7 @@ facts:
       location: Ho Chi Minh City, Vietnam
       highlights:
         bullet-1: 'IQP: Designed multi-repository code intelligence with Qdrant-backed hybrid retrieval across semantic, lexical, and code-graph signals to link implementation and test context.'
-        bullet-2: 'Flezi Polaris (AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for behavioral evaluation of multi-turn agents.'
+        bullet-2: 'Flezi Polaris (AI Engineer & AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for behavioral evaluation of multi-turn agents.'
         bullet-3: 'Banking QA: Designed migration test cases from Jan 2025 and reusable API and SQL regression checks to validate transaction data.'
         iqp-delivery: 'IQP: Integrated workspace-scoped backend services, asynchronous indexing, and MCP-compatible AI clients for traceable engineering context.'
         banking-poc: 'Banking QA: Led a Web, iOS, and Android automation proof of concept for pre-sales; demonstrated cross-platform feasibility with Katalon Studio and Appium.'
