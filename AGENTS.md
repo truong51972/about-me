@@ -8,17 +8,17 @@ These rules apply to the portfolio and especially to CV-related changes in this 
 
 - `Tran_Quoc_Truong_CV.yaml` is the shared factual catalog and design source of truth. It is composed with the three small selections in `cv/roles/` by `scripts/build_cvs.py`; it is not a standalone RenderCV input.
 - Edit facts once in the catalog, reference stable entry/highlight IDs in role overlays, and never override identity, historical job titles, dates, employers, education, or award ranks per role.
-- The public `/Tran_Quoc_Truong_CV.yaml` export is generated RenderCV input for the Applied AI Engineer default, not the master catalog.
-- Generated files in `public/cv/` are ignored and built locally and in CI; never hand-edit or commit them. The old PDF/HTML/Markdown/YAML/Typst/PNG filenames alias the Applied AI Engineer version.
+- The public `/Tran_Quoc_Truong_CV.yaml` export is generated RenderCV input for the general-purpose AI Engineer default, not the master catalog.
+- Generated files in `public/cv/` are ignored and built locally and in CI; never hand-edit or commit them. The legacy generic and Applied AI Engineer filenames alias the general-purpose AI Engineer version; Automation Tester filenames alias AI Quality Engineer. Preserve existing ML/CV filenames.
 - After changing the CV source, regenerate with `uv run poe update-cv` or validate with `npm run build`.
 
 ## CV strategy
 
 Treat the CV as an index of the strongest evidence, not a database of every tool or project.
 
-Position the profile primarily as an Applied AI engineer with solution architecture, Python backend, and quality engineering strengths. Start from real business or operational problems, show system/solution design, then use implementation details as evidence rather than as the primary identity.
+Position the profile as an AI Engineer and AI Quality Engineer with solution architecture, Python backend, and AI assurance strengths. Start from real business or operational problems, show system/solution design, then use implementation details as evidence rather than as the primary identity.
 
-- Keep one stable portfolio-wide professional identity ("Applied AI Engineer"). Three predefined CV marketing headlines (AI Engineer, Applied AI Engineer, Automation Tester) are allowed; these never rewrite historical job titles. Applied AI Engineer is the general-purpose default.
+- Keep one stable portfolio-wide professional identity ("AI Engineer & AI Quality Engineer"). The three CV variants are general-purpose AI Engineer (default), AI Engineer — ML & Computer Vision, and AI Quality Engineer. They never rewrite historical job titles.
 - Tailor primarily through ordering, selection, and emphasis of evidence.
 - Prefer concrete accomplishments over technology inventories.
 - A technology mentioned in a real project or experience bullet is stronger evidence than a long skills list.
@@ -51,7 +51,7 @@ Guidelines:
 
 ## Summary writing rules — solution-first
 
-The Summary must position the candidate as an **Applied AI Engineer who solves problems through solution architecture and hands-on delivery**, not as a framework implementer or someone claiming the formal title of Solution Architect.
+The Summary must position the candidate as an **AI Engineer or AI Quality Engineer who solves problems through solution architecture, hands-on delivery, and evidence-backed validation**, not as a framework implementer or someone claiming the formal title of Solution Architect.
 
 - Use roughly **two concise sentences**, with the first about the **business/operational problems and intended value**, and the second about **solution architecture, engineering ownership, and delivery/quality validation**.
 - Prefer the narrative **problem / desired outcome → architectural decisions and trade-offs → implementation ownership → evaluation and reliability**. Specific supported problem areas include enterprise knowledge access, intelligent automation, and AI agent reliability.
@@ -77,9 +77,9 @@ Do not hyperlink project names in the CV when the underlying work is private, pr
 Keep skills grouped by capability rather than by arbitrary tool category. Current preferred groups are:
 
 1. AI & Agentic Systems
-2. ML, Fine-Tuning & Model Serving
-3. LLM Evaluation & Reliability
-4. Backend Engineering
+2. AI Assurance & LLM Evaluation
+3. Backend Engineering
+4. ML, Fine-Tuning & Model Serving
 5. Test Automation & Quality Engineering
 6. Infrastructure & Delivery
 
@@ -104,7 +104,7 @@ When adapting the CV for a role:
 4. Add a missing keyword only when the underlying experience is real.
 5. Do not transform the base CV into a job-specific technology checklist.
 
-The generic CV should remain reusable across Applied AI Engineer, AI Platform Engineer, Product Engineer, and Python/backend-oriented AI roles.
+The generic CV should remain reusable across AI Engineer, Applied AI Engineer, AI Platform Engineer, Product Engineer, and Python/backend-oriented AI roles. The AI Quality Engineer variant prioritizes agent assurance, LLM evaluation, and testing.
 
 ## Length and density
 
