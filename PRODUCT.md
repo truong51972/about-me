@@ -8,15 +8,15 @@ web
 
 ## Users
 
-Engineering leaders, hiring managers, AI tech leads, recruiters, and prospective collaborators seeking an AI Engineer with demonstrated expertise in agentic systems, AI evaluation/observability, and robust backend engineering. Visitors typically spend 30–90 seconds scanning credentials, proof of delivery, and technical depth before deciding to explore detailed case studies or initiate contact.
+Engineering leaders, hiring managers, AI tech leads, recruiters, and prospective collaborators seeking an AI Engineer or AI Quality Engineer with demonstrated expertise in agentic systems, AI evaluation/observability, and robust backend engineering. Visitors typically spend 30–90 seconds scanning credentials, proof of delivery, and technical depth before deciding to explore detailed case studies or initiate contact.
 
 ## Product Purpose
 
-A high-credibility engineering portfolio and personal technical brand for Tran Quoc Truong (TQT), showing how he translates real business and operational problems into reliable Applied AI systems through solution architecture, hands-on engineering, evaluation, and production delivery.
+A high-credibility engineering portfolio and personal technical brand for Tran Quoc Truong (TQT), showing how he translates real business and operational problems into reliable Applied AI systems through solution architecture, hands-on engineering, evaluation, and delivery.
 
 ## Positioning
 
-A solution-oriented AI Engineer who starts from business and operational problems, designs the system boundaries and AI approach, and carries solutions through implementation, integration, evaluation, and reliability. Technical depth in agentic systems, retrieval, model adaptation, backend platforms, and AI assurance serves as evidence of end-to-end solution ownership rather than the brand itself.
+An AI Engineer and AI Quality Engineer who starts from business and operational problems, designs the system boundaries and AI approach, and carries solutions through implementation, integration, evaluation, and reliability. Technical depth in agentic systems, retrieval, model adaptation, backend platforms, and AI assurance serves as evidence of end-to-end solution ownership rather than the brand itself.
 
 ## Operating Context
 
@@ -33,7 +33,7 @@ Desktop and mobile web browsing by technical recruiters and engineering director
 ## Brand Commitments
 
 - Name: Tran Quoc Truong (TQT).
-- Professional identity: AI Engineer.
+- Professional identity: AI Engineer & AI Quality Engineer.
 - Positioning thesis: Real problem → solution architecture → hands-on delivery → measurable reliability.
 - Tone of Voice: Precise, disciplined, substantive, engineering-grounded, zero hype or vanity buzzwords.
 - Visual Language: Engineering editorial, with strong typography, restrained color, and real technical evidence.
