@@ -125,6 +125,8 @@ The generic CV should remain reusable across AI Engineer, Applied AI Engineer, A
 
 Before merging a CV change:
 
+- Run the lightweight Vietnamese-diacritic guard against all built HTML pages and generated CV Markdown, YAML and searchable PDF text. Normalize Unicode before matching. Do not scan original evidence images or documents; this is a character-level regression check, not a language detector. If a verified proper name requires accented spelling, use a narrowly scoped exception rather than weakening the guard.
+
 - Check that claims are internally consistent across CV and portfolio.
 - Check for duplicated narratives across Experience, Featured Projects and Achievements. Preserve exact chronology, individual/team attribution, project identity and confidentiality in supporting evidence.
 - Synchronize Experience copy and scope notes across the canonical CV, portfolio homepage, CV page and LinkedIn guide. Version generated CV links with the build artifact revision while retaining canonical paths; verify the deployed version, not just a successful build.
