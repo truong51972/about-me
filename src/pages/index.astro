@@ -43,7 +43,7 @@ const selectedWork = [
       <h1 class="display-title">{site.name}</h1>
       <p class="mt-3 text-base font-semibold text-text-primary sm:text-lg">AI Systems, Agentic AI &amp; AI Assurance</p>
       <p class="measure mt-3 text-base leading-relaxed text-text-secondary sm:text-lg">
-        I design, build, and evaluate reliable AI systems that solve real business and operational problems.
+        I design, build, and evaluate reliable AI systems that solve real business and operational problems. I use Agentic SDLC to integrate coding agents, context engineering, automated verification and human review.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a class="btn-primary" href="#featured-work">View work</a>
@@ -125,6 +125,13 @@ const selectedWork = [
           </article>
         ))}
       </div>
+      <article class="grid gap-1 border-t border-border-subtle py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline sm:gap-6">
+        <div>
+          <h3 class="text-xl font-semibold"><a class="text-brand-deep underline-offset-4 hover:underline" href={site.codingKit}>Coding Kit <span aria-hidden="true">↗</span></a></h3>
+          <p class="text-sm text-text-muted">Agentic SDLC &amp; developer tooling</p>
+        </div>
+        <p class="measure text-text-secondary">Reusable cross-agent skills, context management and work-item delivery workflows with automated verification and human review.</p>
+      </article>
       <div id="more-projects" class="border-t border-border-subtle pt-3">
         <a class="inline-flex min-h-11 items-center font-semibold text-brand-deep underline-offset-4 hover:underline" href={withBase("projects/")}>Browse all projects <span class="ml-2" aria-hidden="true">→</span></a>
       </div>

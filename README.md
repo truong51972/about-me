@@ -4,6 +4,8 @@ Static Astro portfolio for an AI Engineer and AI Quality Engineer, with one unif
 
 Live site: https://portfolio.truong51972.id.vn/
 
+Repository: https://github.com/truong51972/truong51972.github.io (GitHub Pages User Site).
+
 ## Development and validation
 
 ```bash
@@ -42,7 +44,7 @@ npm run render:cv
 
 The unified CV combines AI engineering, agent evaluation, Agentic SDLC, backend delivery, QA automation and model engineering. Historical employment titles, dates, education and award ranks remain unchanged. See [cv/evidence.md](cv/evidence.md) for claim boundaries.
 
-The builder validates non-empty artifacts, exactly two PDF pages, title and searchable headings. Tests cover factual invariants, selection references, static links and compatibility aliases. Visually inspect both pages after content edits.
+The builder validates non-empty artifacts, exactly two PDF pages, title and searchable headings. Tests cover factual invariants, selection references, static links and compatibility aliases. Visually inspect both pages after content edits. The social card is generated as a 1200 × 630 PNG at build time from `src/pages/images/social-card.png.ts`. The existing test command decodes built raster assets and validates the card dimensions and size.
 
 ## Public files and compatibility
 

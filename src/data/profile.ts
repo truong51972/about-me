@@ -54,6 +54,7 @@ export const site = {
   location: catalog.cv.location,
   email: catalog.cv.email,
   github: "https://github.com/truong51972",
+  codingKit: "https://github.com/truong51972/coding-kit",
   linkedin: "https://www.linkedin.com/in/truong51972/",
   summary:
     "AI Engineer and AI Quality Engineer with two years of professional software and quality engineering experience, focused on reliable AI solutions for enterprise knowledge access, intelligent automation and AI agent assurance.",

@@ -222,6 +222,8 @@ class BuiltSiteTests(unittest.TestCase):
     def test_homepage_polish_preserves_evidence_and_balanced_skills(self):
         home = (ROOT / "dist" / "index.html").read_text()
         self.assertIn("AI Engineer & AI Quality Engineer", VisibleText(home).text)
+        self.assertIn("Agentic SDLC", VisibleText(home).text)
+        self.assertIn("https://github.com/truong51972/coding-kit", [link.get("href") for link in Links(home).links])
         skills_html = home.split('<section id="skills"', 1)[1].split("</section>", 1)[0]
         skills_text = VisibleText(skills_html).text
         self.assertEqual(skills_html.count("<dt "), 7)
@@ -287,10 +289,13 @@ class BuiltSiteTests(unittest.TestCase):
             self.assertIn(f'/projects/{slug}/', listing)
             self.assertTrue((dist / "projects" / slug / "index.html").is_file())
         self.assertIn("Professional working proficiency", cv)
+        self.assertIn("https://github.com/truong51972/coding-kit", [link.get("href") for link in Links(cv).links])
         home = (dist / "index.html").read_text()
         self.assertIn('summary_large_image', home)
         self.assertIn('application/ld+json', home)
         self.assertIn('images/social-card.png', home)
+        self.assertIn('property="og:image:type" content="image/png"', home)
+        self.assertIn('https://portfolio.truong51972.id.vn/images/social-card.png', home)
         self.assertLess((dist / "images/social-card.png").stat().st_size, 200_000)
         self.assertIn('Sitemap:', (dist / "robots.txt").read_text())
         sitemap = (dist / "sitemap.xml").read_text()
