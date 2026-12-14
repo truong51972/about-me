@@ -2,7 +2,7 @@
 import { withBase } from "../lib/paths";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HonorsSection from "../components/HonorsSection.astro";
-import { site, education, homepageSkillGroups, timeline } from "../data/profile";
+import { site, education, homepageSkillGroups, timeline, careerProgression } from "../data/profile";
 
 const resumesPath = withBase("cv/");
 const selectedWork = [
@@ -138,11 +138,14 @@ const selectedWork = [
     <div class="site-shell grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12">
       <h2 class="text-3xl font-bold sm:text-4xl">Experience</h2>
       <div>
+        <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-3">
+          <p class="text-lg font-semibold">{careerProgression.employer}</p>
+          <p class="text-sm text-text-muted">{careerProgression.period}</p>
+        </div>
         {timeline.map((item) => (
           <article class="border-b border-border-subtle py-5 first:pt-0">
             <p class="text-sm text-text-muted">{item.period}</p>
             <h3 class="mt-1 text-xl font-semibold">{item.title}</h3>
-            <p class="mt-1 text-sm text-text-muted">{item.employer}</p>
             {item.summary && <p class="mt-2 text-sm text-text-muted">{item.summary}</p>}
             <ul class="measure mt-3 list-disc space-y-2 pl-5 text-text-secondary">
               {item.bullets.map((bullet) => <li>{bullet}</li>)}

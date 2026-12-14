@@ -96,13 +96,15 @@ export const cases: ProjectCase[] = [
       "Celery",
       "React",
       "Playwright",
-      "Docker"
+      "Docker",
+      "Coolify"
     ],
     highlights: [
       "Solution Architecture: Designed project-scoped FastAPI services with independent persistence, authorization boundaries, and durable asynchronous processing across knowledge and assurance workloads.",
       "Knowledge Engineering: Built versioned Docling/OCR processing with PostgreSQL full-text search and pgvector retrieval; recoverable index operations preserve usable document versions.",
       "Agentic RAG & Trust: Orchestrated LangGraph research agents through MCP tools, run-scoped citations, immutable answer evidence, and input/context/output guardrails.",
-      "Agent Assurance: Built Git-owned BDD execution via a pytest-bdd SDK, with hosted evidence, semantic evaluation, and immutable reports."
+      "Agent Assurance: Built Git-owned BDD execution via a pytest-bdd SDK, with hosted evidence, semantic evaluation, and immutable reports.",
+      "Delivery: Designed CI-gated Coolify deployments with revision-aware post-deployment verification."
     ]
   },
   {
@@ -299,6 +301,11 @@ export const timeline = Object.values(catalog.facts.experience).map((entry) => (
   bullets: Object.values(entry.highlights)
 }));
 
+export const careerProgression = {
+  employer: catalog.facts.experience["ai-engineer"].company,
+  period: `${formatMonth(catalog.facts.experience.fsa.start_date)} — ${formatMonth(catalog.facts.experience["ai-engineer"].end_date)}`
+};
+
 export interface AchievementImage {
   src: string;
   alt: string;
@@ -410,7 +417,7 @@ export const education = Object.values(catalog.facts.education).map((entry) => (
 
 const skillItems = (details: string) => [...new Set(details.split(",").map((item) => item.trim()))];
 
-const skillOrder = ["agents", "evaluation", "harness", "backend", "models", "testing", "delivery", "vision"];
+const skillOrder = ["agents", "evaluation", "harness", "backend", "models", "testing", "delivery"];
 const orderedSkills = skillOrder.map((id) => [id, catalog.facts.technical_skills[id]] as const);
 
 export const skillGroups = orderedSkills.map(([, entry]) => ({
@@ -418,14 +425,7 @@ export const skillGroups = orderedSkills.map(([, entry]) => ({
   items: skillItems(entry.details)
 }));
 
-// The homepage combines model and vision capabilities.
-export const homepageSkillGroups = orderedSkills
-  .filter(([id]) => id !== "vision")
-  .map(([id, entry]) => ({
-    title: id === "models" ? "ML, Vision & Model Serving" : entry.label,
-    items: id === "models"
-      ? [...new Set([...skillItems(entry.details), ...skillItems(catalog.facts.technical_skills.vision.details).filter((item) => item !== "Python")])]
-      : skillItems(entry.details)
-  }));
+// Both public pages use the same deduplicated capability groups.
+export const homepageSkillGroups = skillGroups;
 
 export const languages = Object.values(catalog.facts.languages);
