@@ -20,7 +20,7 @@ Position the profile as an AI Engineer and AI Quality Engineer with solution arc
 
 - Keep one stable portfolio-wide professional identity ("AI Engineer & AI Quality Engineer"). Maintain one unified AI Engineer CV, covering agentic AI, evaluation, quality engineering, model engineering and Agentic SDLC. Never rewrite historical job titles.
 - Tailor applications through the cover letter; keep one evidence-backed CV.
-- Prefer concrete accomplishments over technology inventories.
+- Prefer concrete accomplishments and delivered capabilities over technology inventories. Apply value-first, solution-oriented, judgment-driven, ownership-driven, evidence-backed positioning; use metrics when meaningful, not by quota.
 - A technology mentioned in a real project or experience bullet is stronger evidence than a long skills list.
 - Do not add a skill, metric, award, responsibility, or production claim unless it is backed by real work.
 - Never fabricate metrics to make a bullet look stronger.
@@ -34,7 +34,7 @@ The portfolio and CV must tell the same story, but they do not need identical de
 - Lead with real business or operational problems and desired outcomes.
 - Show solution/system architecture and key trade-offs before implementation detail.
 - Use technologies, frameworks, and low-level implementation as evidence of delivery capability.
-- Portfolio case studies may go deeper than the CV, but should preserve the same problem → architecture → delivery → evaluation/reliability narrative.
+- Portfolio case studies may go deeper than the CV, but should preserve the same problem → architecture → delivery → evaluation/reliability narrative. Make the important decision, alternative and trade-off explicit where supported. Do not retroactively invent decision history. Use concise evidence and scope notes within case studies; avoid a separate self-verification marketing page.
 - Keep headline, summary, achievements, project outcomes, and major skill claims consistent across `Tran_Quoc_Truong_CV.yaml` and `src/data/profile.ts`.
 - When the CV is intentionally more selective (for example, fewer awards or projects), the portfolio may retain broader evidence without contradicting the CV.
 
@@ -42,12 +42,15 @@ The portfolio and CV must tell the same story, but they do not need identical de
 
 Prefer bullets that follow:
 
-`Action -> technical/business context -> result or scale`
+`Action / ownership -> problem and solution value -> delivered capability or evidenced outcome`
+
+Value-first is a content priority, not a mandatory sentence order. Keep CV bullets action-oriented and scannable; use case studies for deeper problem framing and alternatives. Distinguish intended value, delivered capability, observed outcome and validated impact. Never promote a capability or controlled fixture into production adoption or business impact.
 
 Guidelines:
 
 - Keep bullets concise, ideally one to two rendered lines.
-- Quantify only when a real number is available.
+- Include quantitative evidence only when it meets all five criteria: relevance to the claim, validity of the method, significance to the reader, verifiability of the source and attribution (individual/team and environment). Counts may describe scope without being achievements. Do not invent proxy metrics, impose metric quotas or create artificial benchmarks for resume presentation.
+- Match evidence to the claim rather than ranking metrics above artifacts. Architecture and decisions support design claims; working software supports capability; controlled tests support the specific behaviors tested; adoption or impact requires corresponding observed evidence. Label evidence accessibility and limitations. A passing fixture does not validate failure handling, and an evaluator design does not establish calibration.
 - Use implementation detail when it proves capability; omit low-signal internals.
 - Avoid repeating the same capability across Experience, Projects, and Achievements.
 
@@ -86,9 +89,9 @@ Keep skills grouped by capability rather than by arbitrary tool category. Curren
 2. AI Assurance & LLM Evaluation
 3. Agentic SDLC & Developer Tooling
 4. Backend Engineering
-5. ML, Fine-Tuning & Model Serving
+5. ML, Vision & Model Serving
 6. Test Automation & Quality Engineering
-7. Infrastructure & Delivery
+7. Cloud, Infrastructure & Delivery
 
 Keep hands-on automation frameworks (Playwright, Cypress, Katalon Studio, Postman) visible; AI positioning does not require obscuring real quality engineering experience.
 
@@ -98,7 +101,7 @@ Do not keyword-stuff these groups. Generic tools such as Git or REST should only
 
 - List **FPT Software** as the employer for both full-time work (Dec 2024–present) and the internship (Sep–Dec 2024). Omit internal business-unit names from public job titles and employment descriptions; retain actual role names and dates.
 - Preserve verified product and official award names, including IVS event names. Omit hackathon team names from primary public copy while retaining team attribution and original evidence.
-- Represent each verified employment appointment as a separate experience entry; keep dates in date fields, not in job-title text. For a newly appointed AI Engineer, prioritize verified AI engineering and AI quality contributions across the employer tenure, including earlier project roles, with a prominent scope note and original project dates in supporting evidence. Do not imply that earlier contributions occurred after the formal appointment. Keep QA automation and AI-assisted QA under the actual testing responsibilities; building AI systems and using AI for testing are different capabilities.
+- Present FPT Software as a company-level career progression on the website; retain distinct official appointments in the generated CV and LinkedIn guide. Represent each verified employment appointment as a separate experience entry; keep dates in date fields, not in job-title text. For a newly appointed AI Engineer, prioritize verified AI engineering and AI quality contributions across the employer tenure, including earlier project roles, with a prominent scope note and original project dates in supporting evidence. Do not imply that earlier contributions occurred after the formal appointment. Keep QA automation and AI-assisted QA under the actual testing responsibilities; building AI systems and using AI for testing are different capabilities.
 - Use a full-width institution heading and degree/area text below it in the PDF education template; do not place full degree names in a narrow degree column.
 - Tenure at FPT Software starts in Sep 2024 and includes the internship; never claim that the whole period was full-time employment.
 - The IVS Hackathon 2026 result is **2nd Runner-up (3rd Place)**, not 2nd Place. Flezi Polaris later earned the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.

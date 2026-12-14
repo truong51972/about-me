@@ -13,33 +13,25 @@ facts:
   technical_skills:
     agents:
       label: AI & Agentic Systems
-      details: RAG, Hybrid Retrieval, LangGraph, MCP (Model Context Protocol), Tool Calling, LiteLLM,
-        pgvector, Qdrant, Docling
+      details: RAG, Hybrid Retrieval, LangGraph, MCP (Model Context Protocol), Tool Calling, LiteLLM, pgvector, Qdrant, Docling
     harness:
       label: Agentic SDLC & Developer Tooling
       details: Context Engineering, Agent Skills, Lifecycle Hooks, Agent Orchestration, Git Worktrees
     models:
-      label: ML, Fine-Tuning & Model Serving
-      details: PyTorch, Hugging Face Transformers, PEFT, Unsloth, LoRA/QLoRA, vLLM, YOLO, OpenCV, Synthetic Data Generation
+      label: ML, Vision & Model Serving
+      details: PyTorch, Hugging Face Transformers, LoRA/QLoRA, vLLM, YOLO, OpenCV
     evaluation:
       label: AI Assurance & LLM Evaluation
-      details: OpenTelemetry, Runtime Trace Reconstruction, LLM-as-a-Judge, Quality Gates, Guardrails,
-        Langfuse
+      details: OpenTelemetry, Runtime Trace Reconstruction, LLM-as-a-Judge, Quality Gates, Guardrails
     backend:
       label: Backend Engineering
-      details: Python, TypeScript, FastAPI, Django/DRF, Pydantic, SQLAlchemy, PostgreSQL, Redis, Celery, SSE / Streaming
-        APIs
+      details: Python, TypeScript, FastAPI, Django/DRF, PostgreSQL, Redis, Celery, SQLAlchemy
     testing:
       label: Test Automation & Quality Engineering
-      details: Pytest, BDD, Playwright, Cypress, Katalon Studio, Postman, API Testing, Regression Testing, SQL Validation,
-        JMeter
+      details: Pytest, BDD, Playwright, Cypress, Katalon Studio, Postman, API Testing, Regression Testing, SQL Validation
     delivery:
-      label: Infrastructure & Delivery
-      details: Docker, Docker Compose, RunPod, Nginx, MinIO, CI/CD, Linux
-    vision:
-      label: Computer Vision & Experiments
-      details: Python, PyTorch, YOLO, OpenCV, Lane Segmentation, Image Preprocessing, Model Training &
-        Evaluation
+      label: Cloud, Infrastructure & Delivery
+      details: Docker, Docker Compose, Coolify, CI/CD, RunPod, Nginx, Cloudflare Tunnel, Linux
   experience:
     ai-engineer:
       company: FPT Software
@@ -47,11 +39,11 @@ facts:
       start_date: 2026-12
       end_date: present
       location: Ho Chi Minh City, Vietnam
-      summary: Selected AI engineering contributions across FPT Software tenure (Feb–Sep 2026).
+      summary: AI engineering work completed Feb–Sep 2026, before the formal Dec 2026 appointment.
       highlights:
-        enterprise-context: Designed enterprise AI solutions connecting product knowledge, source code and quality artifacts, enabling traceable context for developers and AI agents.
-        agent-assurance: Established AI agent assurance capabilities through runtime evidence capture, behavioral evaluation and reproducible quality gates.
-        solution-ownership: Independently built an AI agent verification engine from scratch and contributed to the technical foundation of an enterprise AI solution, translating reliability requirements into verification workflows.
+        enterprise-context: Designed enterprise knowledge and code-intelligence solutions to give developers and AI agents traceable context across specifications, source code and quality artifacts.
+        agent-assurance: Designed trace-based behavioral evaluation and quality gates to assess agent execution beyond final-answer correctness.
+        solution-ownership: Independently built an AI agent verification engine from scratch and contributed trace reconstruction and quality gates to a team AI solution.
     ivs:
       company: FPT Software
       position: Automation Tester
@@ -94,7 +86,7 @@ facts:
         bullet-2: 'Built versioned Docling/OCR processing and PostgreSQL/pgvector hybrid retrieval with recoverable indexing.'
         bullet-3: 'Orchestrated LangGraph research agents through MCP with run-scoped citations, immutable evidence and guardrails.'
         bullet-4: 'Implemented Git-owned pytest-bdd evaluation with runtime evidence capture, semantic checks and immutable reports.'
-        bullet-5: 'Deployment: Split the control plane, knowledge, and assurance into separate Compose stacks with private persistence and optional inference services.'
+        bullet-5: 'Designed CI-gated Coolify delivery for independent Compose stacks, with revision-aware post-deployment verification.'
     coding-kit:
       name: Coding Kit — Agentic SDLC & Developer Tooling
       summary: Reusable skills and workflow integrations for structured AI-assisted software delivery.

@@ -85,9 +85,13 @@ class CompositionTests(unittest.TestCase):
                 self.assertEqual(position, "AI Engineer")
         facts = self.source["facts"]
         self.assertEqual(self.roles[DEFAULT]["name"], "AI Engineer")
-        self.assertIn("technical foundation", facts["experience"]["ai-engineer"]["highlights"]["solution-ownership"])
+        self.assertIn("from scratch", facts["experience"]["ai-engineer"]["highlights"]["solution-ownership"])
         self.assertIn("Agent Test Agent", facts["achievements"]["hackathon"]["summary"])
         self.assertIn("pgvector", facts["technical_skills"]["agents"]["details"])
+        self.assertNotIn("vision", facts["technical_skills"])
+        self.assertIn("Coolify", facts["technical_skills"]["delivery"]["details"])
+        self.assertIn("Cloudflare Tunnel", facts["technical_skills"]["delivery"]["details"])
+        self.assertIn("revision-aware", facts["featured_projects"]["omni-agent"]["highlights"]["bullet-5"])
         self.assertIn("traceable context", facts["experience"]["ai-engineer"]["highlights"]["enterprise-context"])
         self.assertIn("structured API test generation", facts["featured_projects"]["apit"]["highlights"]["bullet-2"])
         self.assertTrue(all(entry.get("degree") for entry in facts["education"].values()))
@@ -111,7 +115,7 @@ class CompositionTests(unittest.TestCase):
             ("Automation Tester", "2024-12", "2026-12"),
             ("Full-Stack Developer Intern", "2024-09", "2024-12"),
         ])
-        self.assertEqual(entries[0]["summary"], "Selected AI engineering contributions across FPT Software tenure (Feb–Sep 2026).")
+        self.assertEqual(entries[0]["summary"], "AI engineering work completed Feb–Sep 2026, before the formal Dec 2026 appointment.")
         self.assertEqual([len(entry["highlights"]) for entry in entries], [3, 3, 1])
         bullets = [bullet for entry in entries for bullet in entry["highlights"]]
         self.assertEqual(len(bullets), len(set(bullets)))
@@ -235,13 +239,7 @@ class BuiltSiteTests(unittest.TestCase):
                     self.assertIn(entry["institution"], text)
                     self.assertIn(f'{entry["degree"]} in {entry["area"]}', text)
                 skills = facts["technical_skills"]
-                if page == "index.html":
-                    expected_labels = [
-                        "ML, Vision & Model Serving" if key == "models" else skill["label"]
-                        for key, skill in skills.items() if key != "vision"
-                    ]
-                else:
-                    expected_labels = [skill["label"] for skill in skills.values()]
+                expected_labels = [skill["label"] for skill in skills.values()]
                 for label in expected_labels:
                     self.assertIn(label, text)
                 for skill in skills.values():
@@ -299,13 +297,18 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertEqual(skills_text.count("PyTorch"), 1)
         self.assertNotIn("Computer Vision & Experiments", skills_text)
         self.assertIn("ML, Vision & Model Serving", skills_text)
+        self.assertIn("Cloud, Infrastructure & Delivery", skills_text)
+        self.assertIn("Coolify", skills_text)
+        self.assertIn("Cloudflare Tunnel", skills_text)
 
         experience = home.split('<section id="experience"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(experience.count("<h3 "), 3)
+        self.assertEqual(VisibleText(experience).text.count("FPT Software"), 1)
+        self.assertIn("Sep 2024 — Present", VisibleText(experience).text)
         self.assertNotIn("IVS", VisibleText(experience).text)
         self.assertNotIn("FSA", VisibleText(experience).text)
         self.assertNotIn("Nova4Test", VisibleText(experience).text)
-        self.assertIn("Selected AI engineering contributions across FPT Software tenure (Feb–Sep 2026).", VisibleText(experience).text)
+        self.assertIn("AI engineering work completed Feb–Sep 2026, before the formal Dec 2026 appointment.", VisibleText(experience).text)
         self.assertFalse(any("/projects/" in link.get("href", "") for link in Links(experience).links))
         home_links = Links(home).links
         for slug in ("iqp", "ata", "banking-automation"):

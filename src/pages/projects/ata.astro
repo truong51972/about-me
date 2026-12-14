@@ -19,8 +19,12 @@ const hackathon = await awardImage("images/ivs-hackathon-2nd.webp");
     <p>I designed and built the standalone ATA engine from scratch. It captures model and tool activity through LiteLLM and OpenTelemetry, normalizes it into execution records, and evaluates those records against behavioral requirements. FastAPI manages runs, Celery and Redis handle background work, and PostgreSQL stores versioned scenarios and results.</p>
   </section>
   <section>
-    <h2>Key decisions</h2>
-    <p>I separated capture from evaluation so the same records can be scored again. A failed behavior check keeps its decisive record and rationale, and retries target the affected behavior group. Insufficient evidence yields an inconclusive verdict.</p>
+    <h2>Key decisions and trade-offs</h2>
+    <ul>
+      <li><strong>Record-first evaluation:</strong> separating capture from evaluation allows the same execution evidence to be assessed again without treating a new run as equivalent.</li>
+      <li><strong>Worst-record aggregation:</strong> retaining a decisive failure and its rationale avoids masking a critical violation in an average score. Retries target the affected behavior group.</li>
+      <li><strong>Explicit uncertainty:</strong> an inconclusive verdict distinguishes insufficient evidence from a demonstrated failure or pass.</li>
+    </ul>
   </section>
   <section id="run-evidence">
     <h2>Run evidence in Omni-Agent</h2>
@@ -30,9 +34,10 @@ const hackathon = await awardImage("images/ivs-hackathon-2nd.webp");
       <div class="diagram-step"><dt>Inspect the run</dt><dd>The console shows results and frozen scenario source.</dd></div>
     </dl>
     {item.screenshot && <ProductScreenshot screenshot={item.screenshot} />}
+    <p>This screenshot is a separate Omni-Agent pre-production integration fixture with passing samples; it does not demonstrate ATA failure-path behavior or judge calibration. Those claims are not presented as independently validated by this artifact.</p>
   </section>
   <section>
-    <h2>Team recognition</h2>
+    <h2>Evidence and team recognition</h2>
     <p>The team earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026 with ATA. I later worked as an AI Engineer and AI Quality Engineer, designing trace reconstruction and evidence-backed quality gates for Flezi Polaris, the team solution that won the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.</p>
     <p>The evidence-first design also informed <a href={withBase("projects/omni-agent/")}>Agent Assurance in Omni-Agent</a>, where the test suite owns scenarios in Git.</p>
   </section>
