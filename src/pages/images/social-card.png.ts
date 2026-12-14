@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
       <text x="96" y="565" font-size="25" fill="#075985">portfolio.truong51972.id.vn</text>
     </g>
   </svg>`;
-  const png = await sharp(Buffer.from(svg)).png().toBuffer();
+  const png = await sharp(new TextEncoder().encode(svg)).png().toBuffer();
   return new Response(new Uint8Array(png), {
     headers: { "Content-Type": "image/png" }
   });
