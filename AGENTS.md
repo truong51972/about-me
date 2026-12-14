@@ -6,10 +6,10 @@ These rules apply to the portfolio and especially to CV-related changes in this 
 
 ## CV source of truth
 
-- `Tran_Quoc_Truong_CV.yaml` is the shared factual catalog and design source of truth. It is composed with the three small selections in `cv/roles/` by `scripts/build_cvs.py`; it is not a standalone RenderCV input.
+- `Tran_Quoc_Truong_CV.yaml` is the shared factual catalog and design source of truth. It is composed with the unified selection in `cv/roles/` by `scripts/build_cvs.py`; it is not a standalone RenderCV input.
 - Edit facts once in the catalog, reference stable entry/highlight IDs in role overlays, and never override identity, historical job titles, dates, employers, education, or award ranks per role.
-- The public `/Tran_Quoc_Truong_CV.yaml` export is generated RenderCV input for the general-purpose AI Engineer default, not the master catalog.
-- Generated files in `public/cv/` are ignored and built locally and in CI; never hand-edit or commit them. The legacy generic and Applied AI Engineer filenames alias the general-purpose AI Engineer version; Automation Tester filenames alias AI Quality Engineer. Preserve existing ML/CV filenames.
+- The public `/Tran_Quoc_Truong_CV.yaml` export is generated RenderCV input for the unified AI Engineer CV, not the master catalog.
+- Generated files in `public/cv/` are ignored and built locally and in CI; never hand-edit or commit them. All previously published role filenames alias the unified CV; preserve existing URLs.
 - After changing the CV source, regenerate with `uv run poe update-cv` or validate with `npm run build`.
 
 ## CV strategy
@@ -18,8 +18,8 @@ Treat the CV as an index of the strongest evidence, not a database of every tool
 
 Position the profile as an AI Engineer and AI Quality Engineer with solution architecture, Python backend, and AI assurance strengths. Start from real business or operational problems, show system/solution design, then use implementation details as evidence rather than as the primary identity.
 
-- Keep one stable portfolio-wide professional identity ("AI Engineer & AI Quality Engineer"). The three CV variants are general-purpose AI Engineer (default), AI Engineer — ML & Computer Vision, and AI Quality Engineer. They never rewrite historical job titles.
-- Tailor primarily through ordering, selection, and emphasis of evidence.
+- Keep one stable portfolio-wide professional identity ("AI Engineer & AI Quality Engineer"). Maintain one unified AI Engineer CV, covering agentic AI, evaluation, quality engineering, model engineering and Agentic SDLC. Never rewrite historical job titles.
+- Tailor applications through the cover letter; keep one evidence-backed CV.
 - Prefer concrete accomplishments over technology inventories.
 - A technology mentioned in a real project or experience bullet is stronger evidence than a long skills list.
 - Do not add a skill, metric, award, responsibility, or production claim unless it is backed by real work.
@@ -80,10 +80,11 @@ Keep skills grouped by capability rather than by arbitrary tool category. Curren
 
 1. AI & Agentic Systems
 2. AI Assurance & LLM Evaluation
-3. Backend Engineering
-4. ML, Fine-Tuning & Model Serving
-5. Test Automation & Quality Engineering
-6. Infrastructure & Delivery
+3. Agentic SDLC & Developer Tooling
+4. Backend Engineering
+5. ML, Fine-Tuning & Model Serving
+6. Test Automation & Quality Engineering
+7. Infrastructure & Delivery
 
 Keep hands-on automation frameworks (Playwright, Cypress, Katalon Studio, Postman) visible; AI positioning does not require obscuring real quality engineering experience.
 
@@ -106,7 +107,7 @@ When adapting the CV for a role:
 4. Add a missing keyword only when the underlying experience is real.
 5. Do not transform the base CV into a job-specific technology checklist.
 
-The generic CV should remain reusable across AI Engineer, Applied AI Engineer, AI Platform Engineer, Product Engineer, and Python/backend-oriented AI roles. The AI Quality Engineer variant prioritizes agent assurance, LLM evaluation, and testing.
+The generic CV should remain reusable across AI Engineer, Applied AI Engineer, AI Platform Engineer, Product Engineer, and Python/backend-oriented AI roles. Keep agent assurance, LLM evaluation and testing visible alongside AI engineering. Explain role-specific fit in cover letters.
 
 ## Length and density
 
@@ -124,4 +125,4 @@ Before merging a CV change:
 - Check that generated output remains readable and within the intended page count.
 - Run `npm run build` when the environment supports it; this regenerates PDF/HTML/Markdown/Typst CV outputs from the YAML source.
 - Inspect the generated PDF for a two-page layout, hyphenation, and accurate employer/award text before merging.
-- Inspect all three PDFs and run `npm test` after `npm run build`; the builder fails on invalid references, output collisions, missing artifacts, wrong PDF titles, non-searchable headings, or a page count other than two.
+- Inspect the unified PDF and run `npm test` after `npm run build`; the builder fails on invalid references, output collisions, missing artifacts, wrong PDF titles, non-searchable headings, or a page count other than two.

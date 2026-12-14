@@ -57,10 +57,10 @@ class CompositionTests(unittest.TestCase):
                 self.assertEqual(entry["company"], "FPT Software")
             self.assertEqual(len(sections["summary"]), 2)
             self.assertCountEqual(sections["achievements"], facts["achievements"].values())
-        self.assertEqual(self.documents["ai-engineer"]["cv"]["sections"]["featured_projects"][0]["name"],
-                         facts["featured_projects"]["vehicle-detection"]["name"])
-        self.assertEqual(self.documents["automation-tester"]["cv"]["sections"]["experience"][0]["highlights"][0],
-                         facts["experience"]["ivs"]["highlights"]["bullet-2"])
+        self.assertEqual(set(self.documents), {DEFAULT})
+        self.assertEqual([project["id"] for project in self.role["projects"]],
+                         ["omni-agent", "coding-kit", "apit", "vision-research"])
+        self.assertIn("Agentic SDLC", " ".join(self.role["summary"]))
         self.assertIn("pre-production", self.documents[DEFAULT]["cv"]["sections"]["featured_projects"][0]["summary"])
         self.assertEqual(self.source["facts"]["achievements"]["hackathon"]["name"],
                          "2nd Runner-up (3rd Place) — IVS Hackathon 2026")
@@ -72,14 +72,13 @@ class CompositionTests(unittest.TestCase):
                     {project["id"] for project in role["projects"]}))
                 ivs = next(entry for entry in role["experience"] if entry["id"] == "ivs")
                 self.assertIn("oil-gas-qa", ivs["highlights"])
-                self.assertIn("iqp-delivery" if key != "automation-tester" else "banking-poc",
-                              ivs["highlights"])
+                self.assertTrue({"bullet-1", "bullet-2", "ata", "oil-gas-recovery", "banking-poc"}
+                                .issubset(ivs["highlights"]))
                 position = self.documents[key]["cv"]["sections"]["experience"][0]["position"]
                 self.assertNotIn("Previously", position)
                 self.assertIn("Dec 2026", position)
         facts = self.source["facts"]
         self.assertEqual(self.roles[DEFAULT]["name"], "AI Engineer")
-        self.assertEqual(self.roles["automation-tester"]["name"], "AI Quality Engineer")
         self.assertIn("AI Engineer & AI Quality Engineer", facts["experience"]["ivs"]["highlights"]["bullet-2"])
         self.assertIn("Agent Test Agent", facts["achievements"]["hackathon"]["summary"])
         self.assertIn("pgvector", facts["technical_skills"]["agents"]["details"])
@@ -103,7 +102,7 @@ class CompositionTests(unittest.TestCase):
                 self.assertEqual(
                     [highlight for entry in experience for highlight in entry["highlights"]
                      if "Oil & Gas" in highlight],
-                    [expected],
+                    [expected, self.source["facts"]["experience"]["ivs"]["highlights"]["oil-gas-recovery"]],
                 )
 
     def test_unknown_and_duplicate_references_fail(self):
@@ -137,10 +136,10 @@ class CompositionTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 load_variants(root)
 
-    def test_output_collisions_fail(self):
-        duplicate = self.roles[DEFAULT]
-        with patch("scripts.build_cvs.read_yaml", side_effect=[self.source, duplicate, duplicate, duplicate]):
-            with self.assertRaisesRegex(ValueError, "collision"):
+    def test_unexpected_output_filename_fails(self):
+        invalid = {**self.role, "filename": "unexpected"}
+        with patch("scripts.build_cvs.read_yaml", side_effect=[self.source, invalid]):
+            with self.assertRaisesRegex(ValueError, "Unexpected output filename"):
                 load_variants()
 
 
@@ -225,7 +224,7 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertIn("AI Engineer & AI Quality Engineer", VisibleText(home).text)
         skills_html = home.split('<section id="skills"', 1)[1].split("</section>", 1)[0]
         skills_text = VisibleText(skills_html).text
-        self.assertEqual(skills_html.count("<dt "), 6)
+        self.assertEqual(skills_html.count("<dt "), 7)
         self.assertEqual(skills_text.count("Python"), 1)
         self.assertEqual(skills_text.count("PyTorch"), 1)
         self.assertNotIn("Computer Vision & Experiments", skills_text)

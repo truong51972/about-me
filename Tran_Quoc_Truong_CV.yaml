@@ -15,20 +15,23 @@ facts:
       label: AI & Agentic Systems
       details: RAG, Hybrid Retrieval, LangGraph, MCP (Model Context Protocol), Tool Calling, LiteLLM,
         pgvector, Qdrant, Docling
+    harness:
+      label: Agentic SDLC & Developer Tooling
+      details: Context Engineering, Agent Skills, Lifecycle Hooks, Agent Orchestration, Git Worktrees
     models:
       label: ML, Fine-Tuning & Model Serving
-      details: PyTorch, Hugging Face Transformers, PEFT, Unsloth, LoRA/QLoRA, vLLM, Synthetic Data Generation
+      details: PyTorch, Hugging Face Transformers, PEFT, Unsloth, LoRA/QLoRA, vLLM, YOLO, OpenCV, Synthetic Data Generation
     evaluation:
       label: AI Assurance & LLM Evaluation
       details: OpenTelemetry, Runtime Trace Reconstruction, LLM-as-a-Judge, Quality Gates, Guardrails,
         Langfuse
     backend:
       label: Backend Engineering
-      details: Python, FastAPI, Django/DRF, Pydantic, SQLAlchemy, PostgreSQL, Redis, Celery, SSE / Streaming
+      details: Python, TypeScript, FastAPI, Django/DRF, Pydantic, SQLAlchemy, PostgreSQL, Redis, Celery, SSE / Streaming
         APIs
     testing:
       label: Test Automation & Quality Engineering
-      details: Playwright, Cypress, Katalon Studio, Postman, API Testing, Regression Testing, SQL Validation,
+      details: Pytest, BDD, Playwright, Cypress, Katalon Studio, Postman, API Testing, Regression Testing, SQL Validation,
         JMeter
     delivery:
       label: Infrastructure & Delivery
@@ -45,11 +48,13 @@ facts:
       end_date: present
       location: Ho Chi Minh City, Vietnam
       highlights:
-        bullet-1: 'IQP: Designed multi-repository code intelligence with Qdrant-backed hybrid retrieval across semantic, lexical, and code-graph signals to link implementation and test context.'
-        bullet-2: 'Flezi Polaris (AI Engineer & AI Quality Engineer): Designed trace reconstruction and evidence-backed quality gates for behavioral evaluation of multi-turn agents.'
+        bullet-1: 'IQP (Feb–Jun 2026): Built Qdrant-backed hybrid code retrieval across semantic, lexical and graph signals, with asynchronous indexing and MCP-enabled backend services.'
+        bullet-2: 'Flezi Polaris (Sep 2026; AI Engineer & AI Quality Engineer): Designed multi-turn trace reconstruction and evidence-backed behavioral evaluation and quality gates.'
         bullet-3: 'Banking QA: Designed migration test cases from Jan 2025 and reusable API and SQL regression checks to validate transaction data.'
-        iqp-delivery: 'IQP: Integrated workspace-scoped backend services, asynchronous indexing, and MCP-compatible AI clients for traceable engineering context.'
+        iqp-delivery: 'IQP (Feb–Jun 2026): Integrated workspace-scoped backend services, asynchronous indexing, and MCP-compatible AI clients for traceable engineering context.'
         banking-poc: 'Banking QA: Led a Web, iOS, and Android automation proof of concept for pre-sales; demonstrated cross-platform feasibility with Katalon Studio and Appium.'
+        ata: 'ATA (Jun–Jul 2026): Independently built an AI agent verification engine from scratch to evaluate execution evidence and behavior beyond final outputs.'
+        oil-gas-recovery: 'Oil & Gas QA Automation: Developed Python-based selective regression reruns with evidence preservation and Azure DevOps reporting; built Copilot-based agentic test workflows.'
         oil-gas-qa: 'Oil & Gas QA Automation (Jun–Dec 2026): Migrated Cypress tests to Playwright and applied Page Objects, environment readiness checks, test-owned cleanup, and CI/CD integration.'
     fsa:
       company: FPT Software
@@ -84,19 +89,24 @@ facts:
       summary: Independently architected and built a pre-production Applied AI platform for enterprise
         document intelligence, grounded multi-agent workflows, and reproducible AI-agent assurance.
       highlights:
-        bullet-1: 'Solution Architecture: Designed project-scoped FastAPI services with independent data
-          ownership, authorization boundaries, and durable asynchronous workflows.'
-        bullet-2: 'Knowledge Engineering: Built versioned Docling/OCR processing and PostgreSQL/pgvector
-          hybrid retrieval, preserving usable documents through recoverable indexing failures.'
-        bullet-3: 'Agentic RAG & Trust: Orchestrated LangGraph research agents through MCP, with run-scoped
-          citations, immutable answer evidence, and input/context/output guardrails.'
-        bullet-4: 'Agent Assurance: Implemented Git-owned BDD test execution via a pytest-bdd SDK, with server-side evidence capture, semantic evaluation, and immutable reports.'
+        bullet-1: 'Designed project-scoped FastAPI services with independent data ownership, authorization and durable asynchronous workflows.'
+        bullet-2: 'Built versioned Docling/OCR processing and PostgreSQL/pgvector hybrid retrieval with recoverable indexing.'
+        bullet-3: 'Orchestrated LangGraph research agents through MCP with run-scoped citations, immutable evidence and guardrails.'
+        bullet-4: 'Implemented Git-owned pytest-bdd evaluation with runtime evidence capture, semantic checks and immutable reports.'
         bullet-5: 'Deployment: Split the control plane, knowledge, and assurance into separate Compose stacks with private persistence and optional inference services.'
+    coding-kit:
+      name: Coding Kit — Agentic SDLC & Developer Tooling
+      summary: Reusable skills and workflow integrations for structured AI-assisted software delivery.
+      highlights:
+        context: Designed context lifecycle management, REFLECT hooks and reusable cross-agent skills for repository knowledge and conventions.
+        delivery: Developed work-item delivery workflows linking implementation, pull requests, CI verification and human review, with explicit execution and trust boundaries.
     apit:
       name: APIT — Agent Programmatic Integration Testing
       summary: Designed the system architecture and contributed performance optimization for a three-person capstone generating API test scenarios from documentation.
       highlights:
         bullet-1: The team used 1,258 bilingual samples, including 129 held-out test samples.
+        benchmark: 'Team benchmark: on 129 held-out samples from a 1,258-sample bilingual dataset, LoRA-tuned Qwen2.5-3B achieved token-level macro-F1 0.655 vs. 0.463 for fine-tuned Llama-3.2-3B (+41.5% relative).'
+        serving-eval: 'Team delivery: served the model with vLLM on RunPod and evaluated structured outputs using LLM-as-a-Judge, fuzzy matching and JSON-schema validation.'
         bullet-2: For structured API test generation on 129 held-out samples, LoRA-tuned Qwen2.5-3B reached token-level macro-F1 of 0.655 versus 0.463 for fine-tuned Llama-3.2-3B (+41.5% relative).
         bullet-3: 'Team delivery: Served the fine-tuned model on RunPod via an OpenAI-compatible vLLM service with quantized inference and runtime LoRA adapters.'
         bullet-4: 'Team evaluation: Combined LLM-as-a-Judge, fuzzy matching, and deterministic JSON-schema validation for generated test cases.'
@@ -120,6 +130,12 @@ facts:
           with pinned checkpoints and reusable artifacts.
         analysis: Designed paired Raw-versus-policy comparisons with source-group bootstrap intervals,
           separating preprocessing effects from detector adaptation.
+    vision-research:
+      name: Computer Vision Research — Detection & Autonomous Driving
+      summary: Reproducible model training and controlled evaluation.
+      highlights:
+        experiments: Designed BDD100K/YOLO preprocessing and fine-tuning experiments with group-separated data splits and a sealed final holdout.
+        perception: Sole-authored award-winning autonomous driving research combining YOLOv8, lane segmentation, OpenCV and PID control.
     self-driving:
       name: Self-Driving Car — Perception & Control Research
       summary: Sole-authored autonomous-driving research in Unity simulation, recognized with Second Prize

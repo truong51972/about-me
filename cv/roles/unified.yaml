@@ -1,0 +1,51 @@
+filename: Tran_Quoc_Truong_CV
+name: AI Engineer
+headline: AI Engineer | Agentic AI, Evaluation & Quality Engineering
+description: Agentic AI · AI Assurance · Agentic SDLC · Software Engineering
+summary:
+- AI Engineer and AI Quality Engineer with two years of professional software and quality engineering experience, focused on reliable AI solutions for enterprise knowledge access, intelligent automation and AI agent assurance.
+- Combines solution architecture and hands-on engineering with Agentic SDLC, integrating AI coding agents, context engineering, automated verification and human review from problem framing to delivery.
+skills:
+- agents
+- evaluation
+- harness
+- backend
+- models
+- testing
+- delivery
+experience:
+- id: ivs
+  highlights:
+  - bullet-1
+  - bullet-2
+  - ata
+  - oil-gas-qa
+  - oil-gas-recovery
+  - bullet-3
+  - banking-poc
+- id: fsa
+  highlights:
+  - bullet-1
+  - bullet-2
+projects:
+- id: omni-agent
+  highlights:
+  - bullet-1
+  - bullet-2
+  - bullet-3
+  - bullet-4
+- id: coding-kit
+  highlights:
+  - context
+  - delivery
+- id: apit
+  highlights:
+  - benchmark
+  - serving-eval
+- id: vision-research
+  highlights:
+  - experiments
+achievements:
+- solution-day
+- hackathon
+- research
