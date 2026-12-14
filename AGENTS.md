@@ -94,6 +94,8 @@ Do not keyword-stuff these groups. Generic tools such as Git or REST should only
 
 - List **FPT Software** as the employer for both full-time work (Dec 2024–present) and the internship (Sep–Dec 2024). Omit internal business-unit names from public job titles and employment descriptions; retain actual role names and dates.
 - Preserve verified product and official award names, including IVS event names. Omit hackathon team names from primary public copy while retaining team attribution and original evidence.
+- Represent each verified employment appointment as a separate experience entry; keep dates in date fields, not in job-title text. Do not move earlier project achievements into a later appointment.
+- Use a full-width institution heading and degree/area text below it in the PDF education template; do not place full degree names in a narrow degree column.
 - Tenure at FPT Software starts in Sep 2024 and includes the internship; never claim that the whole period was full-time employment.
 - The IVS Hackathon 2026 result is **2nd Runner-up (3rd Place)**, not 2nd Place. Flezi Polaris later earned the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
 - State the maturity of independently developed Omni-Agent honestly as active development/pre-production. Do not conflate this with enterprise production delivery.
