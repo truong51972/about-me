@@ -29,6 +29,8 @@ Position the profile as an AI Engineer and AI Quality Engineer with solution arc
 
 The portfolio and CV must tell the same story, but they do not need identical detail.
 
+- Use consistent English for public-facing copy, headings, badges, award labels, captions and generated CV text. Avoid redundant bilingual translations such as Vietnamese parentheticals in English award labels. Preserve verified proper names, official event/product identities, award ranks and original evidence; do not alter source photos or documents merely because they contain another language.
+
 - Lead with real business or operational problems and desired outcomes.
 - Show solution/system architecture and key trade-offs before implementation detail.
 - Use technologies, frameworks, and low-level implementation as evidence of delivery capability.
@@ -122,6 +124,8 @@ The generic CV should remain reusable across AI Engineer, Applied AI Engineer, A
 ## Validation
 
 Before merging a CV change:
+
+- Run the lightweight Vietnamese-diacritic guard against all built HTML pages and generated CV Markdown, YAML and searchable PDF text. Normalize Unicode before matching. Do not scan original evidence images or documents; this is a character-level regression check, not a language detector. If a verified proper name requires accented spelling, use a narrowly scoped exception rather than weakening the guard.
 
 - Check that claims are internally consistent across CV and portfolio.
 - Check for duplicated narratives across Experience, Featured Projects and Achievements. Preserve exact chronology, individual/team attribution, project identity and confidentiality in supporting evidence.

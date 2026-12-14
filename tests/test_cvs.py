@@ -1,12 +1,15 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
+import re
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from unicodedata import normalize
+from pypdf import PdfReader
 import yaml
 
 from scripts.build_cvs import (
@@ -250,6 +253,39 @@ class BuiltSiteTests(unittest.TestCase):
                 direct_email = footer.split("<!--email_off-->", 1)[1].split("<!--/email_off-->", 1)[0]
                 self.assertIn(f'href="mailto:{email}"', direct_email)
                 self.assertIn(email, direct_email.split(">", 1)[1])
+
+    def test_public_copy_has_no_vietnamese_diacritics(self):
+        # English public copy must not contain Vietnamese-accented letters.
+        pattern = re.compile(r"[àáâãăđèéêìíĩòóôõơùúũưý\u1ea0-\u1ef9]", re.IGNORECASE)
+        dist = ROOT / "dist"
+        html_pages = sorted(dist.rglob("*.html"))
+        self.assertTrue(html_pages, "No built HTML pages found")
+        for path in html_pages:
+            with self.subTest(path=path.relative_to(dist)):
+                text = normalize("NFC", unescape(path.read_text(encoding="utf-8")))
+                self.assertNotRegex(text, pattern, f"Non-English diacritics in {path.relative_to(dist)}")
+
+        for filename in (f"cv/{CV_FILENAME}.md", f"cv/{CV_FILENAME}.yaml", f"{CV_FILENAME}.yaml"):
+            with self.subTest(path=filename):
+                text = normalize("NFC", (dist / filename).read_text(encoding="utf-8"))
+                self.assertNotRegex(text, pattern, f"Non-English diacritics in {filename}")
+
+        pdf_path = dist / "cv" / f"{CV_FILENAME}.pdf"
+        for number, page in enumerate(PdfReader(pdf_path).pages, start=1):
+            with self.subTest(pdf_page=number):
+                self.assertNotRegex(normalize("NFC", page.extract_text()), pattern,
+                                    f"Non-English diacritics on CV PDF page {number}")
+
+    def test_public_award_labels_preserve_rank_and_event_names(self):
+        for page in ("index.html", "cv/index.html", f"cv/{CV_FILENAME}.html"):
+            with self.subTest(page=page):
+                raw_html = (ROOT / "dist" / page).read_text()
+                text = VisibleText(raw_html).text
+                self.assertIn("Second Prize", text)
+                self.assertIn("IVS Hackathon 2026", text)
+                self.assertIn("IVS Solution Day 2.0 2026", text)
+                if page == "cv/index.html":
+                    self.assertRegex(raw_html, r">\s*Second Prize\s*</span>")
 
     def test_homepage_polish_preserves_evidence_and_balanced_skills(self):
         home = (ROOT / "dist" / "index.html").read_text()
