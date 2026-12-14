@@ -9,7 +9,7 @@ These rules apply to the portfolio and especially to CV-related changes in this 
 - `Tran_Quoc_Truong_CV.yaml` is the shared factual catalog and design source of truth. It is composed with the unified selection in `cv/roles/` by `scripts/build_cvs.py`; it is not a standalone RenderCV input.
 - Edit facts once in the catalog, reference stable entry/highlight IDs in role overlays, and never override identity, historical job titles, dates, employers, education, or award ranks per role.
 - The public `/Tran_Quoc_Truong_CV.yaml` export is generated RenderCV input for the unified AI Engineer CV, not the master catalog.
-- Generated files in `public/cv/` are ignored and built locally and in CI; never hand-edit or commit them. All previously published role filenames alias the unified CV; preserve existing URLs.
+- Generated files in `public/cv/` are ignored and built locally and in CI; never hand-edit or commit them. Publish only the canonical `Tran_Quoc_Truong_CV` artifact set; do not generate role-specific aliases or compatibility redirects. Retain the canonical `/cv/` and root YAML endpoints.
 - After changing the CV source, regenerate with `uv run poe update-cv` or validate with `npm run build`.
 
 ## CV strategy

@@ -23,14 +23,14 @@ npm run build
 npm test
 ```
 
-`npm run build` renders the unified CV, runs Astro's checks, and builds `dist/`. CI and GitHub Pages deployment run the same build and tests. Build CI additionally runs `npm run check` before the build to cover its clean-checkout entrypoint. PR builds also upload the PDFs and page PNG previews as the `recruiter-resumes` Actions artifact.
+`npm run build` renders the unified CV, runs Astro's checks, and builds `dist/`. CI and GitHub Pages deployment run the same build and tests. Build CI additionally runs `npm run check` before the build to cover its clean-checkout entrypoint. Build CI uploads the unified CV outputs as the `recruiter-resumes` Actions artifact with a seven-day retention period.
 
 ## CV authoring
 
 - `Tran_Quoc_Truong_CV.yaml` is the **canonical shared factual catalog**, including identity, employment, education, achievements, skills, project evidence, design, and locale. It is no longer standalone RenderCV input.
 - `cv/roles/*.yaml` contains the unified headline, two-sentence summary, display description, and ordered references to fact/highlight IDs. Edit common facts once in the catalog.
 - `scripts/build_cvs.py` composes valid RenderCV inputs, rejects duplicate YAML keys and duplicate/unknown references, and stages all outputs before publishing them to `public/cv/`.
-- After copying validated outputs, the builder removes obsolete files in its reserved `Tran_Quoc_Truong_*` filename namespace with `.pdf`, `.yaml`, `.html`, `.md`, `.typ`, or `.png` extensions. Current role files and legacy aliases are preserved; unrelated filenames are left alone.
+- After copying validated outputs, the builder removes obsolete files in its reserved `Tran_Quoc_Truong_*` filename namespace with `.pdf`, `.yaml`, `.html`, `.md`, `.typ`, or `.png` extensions. Only the canonical CV files are retained in that namespace; unrelated filenames are left alone.
 - Generated outputs are **gitignored**, built locally and in CI, and copied into `dist/` for deployment. Do not author or commit generated PDFs, YAML, HTML, Markdown, Typst, or PNGs.
 - `docs/reviews/issue-9/` contains frozen review screenshots from this migration, separate from live generated outputs; they are never build inputs.
 
@@ -44,11 +44,11 @@ npm run render:cv
 
 The unified CV combines AI engineering, agent evaluation, Agentic SDLC, backend delivery, QA automation and model engineering. Historical employment titles, dates, education and award ranks remain unchanged. See [cv/evidence.md](cv/evidence.md) for claim boundaries.
 
-The builder validates non-empty artifacts, exactly two PDF pages, title and searchable headings. Tests cover factual invariants, selection references, static links and compatibility aliases. Visually inspect both pages after content edits. The social card is generated as a 1200 × 630 PNG at build time from `src/pages/images/social-card.png.ts`. The existing test command decodes built raster assets and validates the card dimensions and size.
+The builder validates non-empty artifacts, exactly two PDF pages, title and searchable headings. Tests cover factual invariants, selection references, static links and canonical-only artifact publication. Visually inspect both pages after content edits. The social card is generated as a 1200 × 630 PNG at build time from `src/pages/images/social-card.png.ts`. The existing test command decodes built raster assets and validates the card dimensions and size.
 
 ## Public files and compatibility
 
-`/cv/` provides one PDF preview and download: `/cv/Tran_Quoc_Truong_CV.pdf`, with sibling YAML, HTML, Markdown, Typst and page PNG files. Previous AI Engineer, general-purpose, Applied AI Engineer, AI Quality Engineer and Automation Tester filenames remain byte-identical aliases of the unified CV, including page previews. The root `/Tran_Quoc_Truong_CV.yaml` exports generated RenderCV input, not the master catalog.
+`/cv/` provides one PDF preview and download: `/cv/Tran_Quoc_Truong_CV.pdf`, with sibling YAML, HTML, Markdown, Typst and page PNG files. The root `/Tran_Quoc_Truong_CV.yaml` exports generated RenderCV input, not the master catalog.
 
 ## Project structure
 
