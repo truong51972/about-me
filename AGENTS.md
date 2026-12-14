@@ -72,6 +72,8 @@ The Summary must position the candidate as an **AI Engineer or AI Quality Engine
 
 Each featured project should answer a distinct hiring question. If two projects prove essentially the same capability, prefer removing or shortening the weaker one before expanding the CV.
 
+Exclude Agent Exec Gateway (AEG, `agent-exec-gateway`) from public portfolio case studies, project lists, CV variants and LinkedIn profile copy. Treat it as supporting developer infrastructure rather than standalone hiring evidence. Do not reintroduce it through generated or automatically discovered project lists. Retain independently demonstrated skills such as MCP, tool calling, agent orchestration and legitimate gateway references in other projects (for example, LiteLLM). Revisit this exclusion only with explicit owner approval and distinct, verified impact.
+
 For confidential client engagements, use a domain-level label (for example, oil and gas QA automation) in all public materials. Do not publish client names, internal project names or acronyms, including in source keys, documentation, generated resumes, or review snapshots. Preserve verified responsibilities and technologies without exposing proprietary details.
 
 Do not hyperlink project names in the CV when the underlying work is private, proprietary, or primarily represented by a private repository. The top-level portfolio URL is sufficient navigation. Portfolio case-study pages may still link internally when appropriate.
