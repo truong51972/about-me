@@ -70,6 +70,8 @@ The Summary must position the candidate as an **AI Engineer or AI Quality Engine
 
 Each featured project should answer a distinct hiring question. If two projects prove essentially the same capability, prefer removing or shortening the weaker one before expanding the CV.
 
+For confidential client engagements, use a domain-level label (for example, oil and gas QA automation) in all public materials. Do not publish client names, internal project names or acronyms, including in source keys, documentation, generated resumes, or review snapshots. Preserve verified responsibilities and technologies without exposing proprietary details.
+
 Do not hyperlink project names in the CV when the underlying work is private, proprietary, or primarily represented by a private repository. The top-level portfolio URL is sufficient navigation. Portfolio case-study pages may still link internally when appropriate.
 
 ## Skills taxonomy

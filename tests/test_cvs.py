@@ -71,7 +71,7 @@ class CompositionTests(unittest.TestCase):
                 self.assertTrue({"iqp", "banking"}.isdisjoint(
                     {project["id"] for project in role["projects"]}))
                 ivs = next(entry for entry in role["experience"] if entry["id"] == "ivs")
-                self.assertIn("dwp", ivs["highlights"])
+                self.assertIn("oil-gas-qa", ivs["highlights"])
                 self.assertIn("iqp-delivery" if key != "automation-tester" else "banking-poc",
                               ivs["highlights"])
                 position = self.documents[key]["cv"]["sections"]["experience"][0]["position"]
@@ -86,6 +86,25 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("Qdrant", facts["experience"]["ivs"]["highlights"]["bullet-1"])
         self.assertIn("structured API test generation", facts["featured_projects"]["apit"]["highlights"]["bullet-2"])
         self.assertTrue(all(entry.get("degree") for entry in facts["education"].values()))
+
+    def test_oil_and_gas_experience_uses_domain_only(self):
+        expected = (
+            "Oil & Gas QA Automation (Jun–Dec 2026): Migrated Cypress tests to "
+            "Playwright and applied Page Objects, environment readiness checks, "
+            "test-owned cleanup, and CI/CD integration."
+        )
+        self.assertEqual(
+            self.source["facts"]["experience"]["ivs"]["highlights"]["oil-gas-qa"],
+            expected,
+        )
+        for key, document in self.documents.items():
+            with self.subTest(role=key):
+                experience = document["cv"]["sections"]["experience"]
+                self.assertEqual(
+                    [highlight for entry in experience for highlight in entry["highlights"]
+                     if "Oil & Gas" in highlight],
+                    [expected],
+                )
 
     def test_unknown_and_duplicate_references_fail(self):
         for field in ("skills", "achievements"):
