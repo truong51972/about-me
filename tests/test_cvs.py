@@ -86,6 +86,18 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("structured API test generation", facts["featured_projects"]["apit"]["highlights"]["bullet-2"])
         self.assertTrue(all(entry.get("degree") for entry in facts["education"].values()))
 
+    def test_public_employment_and_award_naming(self):
+        facts = self.source["facts"]
+        self.assertEqual(facts["experience"]["ivs"]["position"],
+                         "AI Engineer (since Dec 2026) · Automation Tester (Dec 2024–Dec 2026)")
+        self.assertEqual(facts["experience"]["fsa"]["position"], "Full-Stack Developer Intern")
+        self.assertNotIn("IVS", facts["featured_projects"]["banking"]["summary"])
+        self.assertEqual(facts["achievements"]["solution-day"]["name"],
+                         "Golden Solution Prize (1st Place) — IVS Solution Day 2.0 2026")
+        self.assertIn("Flezi Polaris", facts["achievements"]["solution-day"]["summary"])
+        self.assertNotIn("Nova4Test", facts["achievements"]["hackathon"]["summary"])
+        self.assertIn("The team received the award", facts["achievements"]["hackathon"]["summary"])
+
     def test_oil_and_gas_experience_uses_domain_only(self):
         expected = (
             "Oil & Gas QA Automation (Jun–Dec 2026): Migrated Cypress tests to "
@@ -233,6 +245,9 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertIn("ML, Vision & Model Serving", skills_text)
 
         experience = home.split('<section id="experience"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("IVS", VisibleText(experience).text)
+        self.assertNotIn("FSA", VisibleText(experience).text)
+        self.assertNotIn("Nova4Test", VisibleText(experience).text)
         links = Links(experience).links
         for slug in ("iqp", "ata", "banking-automation"):
             self.assertTrue(any(link.get("href") == f"/projects/{slug}/" for link in links))
@@ -241,6 +256,8 @@ class BuiltSiteTests(unittest.TestCase):
         recognition = home.split('<section id="honors"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(recognition.count("<img "), 1)
         self.assertEqual(recognition.count("<h3 "), 3)
+        self.assertIn("IVS Hackathon 2026", VisibleText(recognition).text)
+        self.assertIn("IVS Solution Day 2.0 2026", VisibleText(recognition).text)
         photo_links = Links(recognition).links
         for photo in ("ivs-solution-day-2026-gold", "ivs-hackathon-2nd", "presenting", "second-prize-award-wide"):
             self.assertTrue(any(photo in link.get("href", "") for link in photo_links))
