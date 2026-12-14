@@ -16,14 +16,14 @@ const item = cases.find((entry) => entry.slug === "apit")!;
     <p>We used LoRA to adapt small models to the output format, then served the selected model on RunPod through an OpenAI-compatible vLLM endpoint.</p>
   </section>
   <section>
-    <h2>Held-out evaluation</h2>
+    <h2>Held-out evaluation and evidence boundaries</h2>
     <p>The bilingual dataset contained 1,258 samples, split into 1,000 training, 129 validation, and 129 held-out test samples.</p>
     <p>The capstone reports token-level macro-F1 on the held-out split:</p>
     <dl class="diagram my-4">
       <div class="diagram-step"><dt>Fine-tuned Llama-3.2-3B</dt><dd class="text-2xl font-semibold">0.463</dd></div>
       <div class="diagram-step"><dt>Fine-tuned Qwen2.5-3B</dt><dd class="text-2xl font-semibold">0.655</dd></div>
     </dl>
-    <p>Relative improvement: 41.5%. This measures structured test generation, not production API-test coverage. The report also describes reference-based field matching.</p>
+    <p>Relative improvement: 41.5%. This team benchmark measures structured test generation, not production API-test coverage or individual model-training ownership. The report also describes reference-based field matching.</p>
     {item.docsUrl && <p><a href={withBase(item.docsUrl) + "#page=38"}>Capstone report, Section 6.2.3 and Table 13</a></p>}
     <p>The public checkout differs from the reported dataset and lacks exact notebook inputs; see <a href="https://github.com/truong51972/API-Testing/issues/34">reproducibility follow-up</a>.</p>
   </section>
