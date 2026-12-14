@@ -5,9 +5,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { site, timeline, achievements, education, skillGroups, languages, cases, type ProjectCase } from "../data/profile";
 import resumes from "../../public/cv/resumes.json";
 
-const htmlPath = withBase("cv/Tran_Quoc_Truong_CV.html");
-const yamlPath = withBase("Tran_Quoc_Truong_CV.yaml");
-const mdPath = withBase("cv/Tran_Quoc_Truong_CV.md");
+const revision = resumes[0].revision;
+const artifactPath = (path: string, version = revision) => `${withBase(path)}?v=${version}`;
+const htmlPath = artifactPath("cv/Tran_Quoc_Truong_CV.html");
+const yamlPath = artifactPath("Tran_Quoc_Truong_CV.yaml");
+const mdPath = artifactPath("cv/Tran_Quoc_Truong_CV.md");
 const cvProjectSlugs = [
   "omni-agent",
   "ata",
@@ -30,7 +32,7 @@ const cvProjects = cvProjectSlugs
       </p>
       <ul class="mt-8 divide-y divide-[var(--border-subtle)] border-y border-border-subtle">
         {resumes.toSorted((a, b) => Number(b.recommended) - Number(a.recommended)).map((resume) => {
-          const pdf = withBase(`cv/${resume.filename}.pdf`);
+          const pdf = artifactPath(`cv/${resume.filename}.pdf`, resume.revision);
           return (
             <li class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5">
               <div>

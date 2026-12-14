@@ -16,20 +16,17 @@ skills:
 experience:
 - id: ai-engineer
   highlights:
-  - focus
+  - enterprise-context
+  - agent-assurance
+  - solution-ownership
 - id: ivs
   highlights:
-  - bullet-1
-  - bullet-2
-  - ata
-  - oil-gas-qa
-  - oil-gas-recovery
-  - bullet-3
-  - banking-poc
+  - regression-reliability
+  - data-integrity
+  - automation-feasibility
 - id: fsa
   highlights:
-  - bullet-1
-  - bullet-2
+  - application-delivery
 projects:
 - id: omni-agent
   highlights:

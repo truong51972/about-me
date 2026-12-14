@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from html import escape
+from hashlib import sha256
 from pathlib import Path
 import json
 import re
@@ -112,6 +113,11 @@ def validate_artifacts(folder, role, document):
                   "Summary", "Technical Skills", "Experience", "Education"):
         if value not in text:
             raise ValueError(f"{stem}: missing searchable PDF text: {value}")
+    for entry in document["cv"]["sections"]["experience"]:
+        if entry["position"] not in text:
+            raise ValueError(f"{stem}: missing searchable experience title: {entry['position']}")
+        if entry.get("summary") and entry["summary"].split(" (", 1)[0] not in text:
+            raise ValueError(f"{stem}: missing experience attribution")
     for entry in document["cv"]["sections"]["education"]:
         for value in (entry["institution"], f'{entry["degree"]} in {entry["area"]}'):
             if value not in text:
@@ -179,7 +185,8 @@ def main():
             format_html_resume(staging / f'{role["filename"]}.html', document["settings"]["pdf_title"])
             validate_artifacts(staging, role, document)
         manifest = [{"id": key, "name": role["name"], "description": role["description"],
-                     "filename": role["filename"], "recommended": key == DEFAULT}
+                     "filename": role["filename"], "recommended": key == DEFAULT,
+                     "revision": sha256((staging / f'{role["filename"]}.pdf').read_bytes()).hexdigest()[:12]}
                     for key, role in roles.items()]
         (staging / "resumes.json").write_text(json.dumps(manifest, indent=2) + "\n")
         publish_artifacts(staging, output)

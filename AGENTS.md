@@ -64,9 +64,9 @@ The Summary must position the candidate as an **AI Engineer or AI Quality Engine
 
 - **Summary:** follow the solution-first rules above, in about two sentences; lead with the problems solved, then architecture/ownership through delivery and validation. Never degrade into implementation-first skill inventory.
 - **Technical Skills:** keep only high-signal, demonstrated keywords useful for ATS and human scanning.
-- **Experience:** prioritize shipped work, scope, business/engineering impact, and enterprise context.
-- **Featured Projects:** prove capabilities not already clear from Experience.
-- **Achievements:** show external recognition; keep strong, relevant recognitions concise. Use additional awards when they add distinct evidence and fit the two-page layout without displacing higher-signal content.
+- **Experience (value-oriented):** synthesize responsibilities and contributions by capability, business problem and evidenced engineering value. Lead with outcomes enabled, scope and ownership; do not enumerate projects or repeat case-study implementation inventories. Prefer a few distinct, concise bullets over one bullet per project. Describe qualitative value where measured impact is unavailable; never invent production outcomes or metrics.
+- **Featured Projects (evidence-oriented):** demonstrate how distinct capabilities were implemented and evaluated, with product names, architecture, trade-offs and verified technical evidence. Retain product identity in case studies even if omitted from Experience. Do not repeat the same narrative or list of technologies across sections.
+- **Achievements:** show recognition, exact official award names, ranks and product/team attribution. Keep relevant recognitions concise; use additional awards only when they add distinct evidence and fit the two-page layout.
 
 Each featured project should answer a distinct hiring question. If two projects prove essentially the same capability, prefer removing or shortening the weaker one before expanding the CV.
 
@@ -94,7 +94,7 @@ Do not keyword-stuff these groups. Generic tools such as Git or REST should only
 
 - List **FPT Software** as the employer for both full-time work (Dec 2024–present) and the internship (Sep–Dec 2024). Omit internal business-unit names from public job titles and employment descriptions; retain actual role names and dates.
 - Preserve verified product and official award names, including IVS event names. Omit hackathon team names from primary public copy while retaining team attribution and original evidence.
-- Represent each verified employment appointment as a separate experience entry; keep dates in date fields, not in job-title text. Do not move earlier project achievements into a later appointment.
+- Represent each verified employment appointment as a separate experience entry; keep dates in date fields, not in job-title text. For a newly appointed AI Engineer, prioritize verified AI engineering and AI quality contributions across the employer tenure, including earlier project roles, with a prominent scope note and original project dates in supporting evidence. Do not imply that earlier contributions occurred after the formal appointment. Keep QA automation and AI-assisted QA under the actual testing responsibilities; building AI systems and using AI for testing are different capabilities.
 - Use a full-width institution heading and degree/area text below it in the PDF education template; do not place full degree names in a narrow degree column.
 - Tenure at FPT Software starts in Sep 2024 and includes the internship; never claim that the whole period was full-time employment.
 - The IVS Hackathon 2026 result is **2nd Runner-up (3rd Place)**, not 2nd Place. Flezi Polaris later earned the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
@@ -124,7 +124,8 @@ The generic CV should remain reusable across AI Engineer, Applied AI Engineer, A
 Before merging a CV change:
 
 - Check that claims are internally consistent across CV and portfolio.
-- Check for duplicated evidence.
+- Check for duplicated narratives across Experience, Featured Projects and Achievements. Preserve exact chronology, individual/team attribution, project identity and confidentiality in supporting evidence.
+- Synchronize Experience copy and scope notes across the canonical CV, portfolio homepage, CV page and LinkedIn guide. Version generated CV links with the build artifact revision while retaining canonical paths; verify the deployed version, not just a successful build.
 - Check that generated output remains readable and within the intended page count.
 - Run `npm run build` when the environment supports it; this regenerates PDF/HTML/Markdown/Typst CV outputs from the YAML source.
 - Inspect the generated PDF for a two-page layout, hyphenation, and accurate employer/award text before merging.

@@ -48,9 +48,13 @@ Use the existing official FPT Software company page for all three positions. Omi
 - Location: Ho Chi Minh City, Vietnam
 - Description:
 
-AI engineering at FPT Software, with a professional focus on reliable AI systems and AI quality engineering.
+Selected AI engineering contributions across FPT Software tenure (Feb–Sep 2026).
 
-Do not attribute pre-Dec 2026 project achievements to this new appointment. No specific new delivery outcomes are verified yet. The headline may include both recognized role names, but AI Quality Engineer is not a separately verified employment appointment.
+- Designed enterprise AI solutions connecting product knowledge, source code and quality artifacts, enabling traceable context for developers and AI agents.
+- Established AI agent assurance capabilities through runtime evidence capture, behavioral evaluation and reproducible quality gates.
+- Independently built an AI agent verification engine from scratch and contributed to the technical foundation of an enterprise AI solution, translating reliability requirements into verification workflows.
+
+These are contributions from earlier project roles during FPT Software tenure, not delivery outcomes after the formal Dec 2026 appointment. Preserve the verified project dates and historical project associations below. AI Quality Engineer is not a separately verified employment appointment.
 
 ### Automation Tester
 
@@ -59,13 +63,9 @@ Do not attribute pre-Dec 2026 project achievements to this new appointment. No s
 - Location: Ho Chi Minh City, Vietnam
 - Description:
 
-Worked on software quality engineering and AI solution initiatives at FPT Software, including project-level AI Engineer and AI Quality Engineer responsibilities.
-
-- IQP: Designed multi-repository code intelligence and hybrid retrieval combining semantic, lexical and code-graph signals. Integrated workspace-scoped backend services, asynchronous indexing and MCP-compatible AI clients.
-- ATA: Independently built an AI agent verification engine from scratch; The team earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026.
-- Flezi Polaris: Worked as an AI Engineer and AI Quality Engineer, designing trace reconstruction and evidence-backed quality gates. The team won the Golden Solution Prize at IVS Solution Day 2.0 2026.
-- Oil & Gas QA automation (Jun–Dec 2026): Migrated Cypress tests to Playwright, applied Page Objects and environment readiness checks, restricted cleanup to test-owned data, and integrated automated testing into CI/CD.
-- Banking QA (from Jan 2025): Designed migration test cases and reusable API and SQL regression checks. Led a cross-platform Web, iOS and Android automation proof of concept for pre-sales using Katalon Studio and Appium.
+- Built maintainable regression workflows for oil and gas software through reusable automation, selective reruns, evidence preservation and CI/CD integration.
+- Developed API and database validation workflows to verify transaction integrity and support banking system migrations.
+- Demonstrated cross-platform automation feasibility for pre-sales and integrated AI-assisted workflows into quality engineering activities.
 
 Do not disclose client names, private repositories, internal endpoints, contract value, or unverified scope and savings. The pre-sales proof of concept is not a signed contract.
 
@@ -77,9 +77,7 @@ Do not disclose client names, private repositories, internal endpoints, contract
 - Location: Ho Chi Minh City, Vietnam
 - Description:
 
-- Built the core backend for an online learning and assessment platform using Django with role-based access control and automated exam workflows.
-- Integrated a separate FastAPI computer-vision service for AI-assisted real-time exam proctoring and face detection.
-- Containerized and deployed the multi-service architecture using Docker Compose, Nginx and Cloudflare Tunnel.
+- Developed and deployed a learning and assessment platform with role-based access control, automated examination workflows and AI-assisted exam proctoring.
 
 Preserve verified employment-type fields where not specified. Group these positions under FPT Software if supported. Do not add a separate employer or employment position for a project.
 

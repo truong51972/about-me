@@ -13,6 +13,7 @@ const catalog = parse(catalogYaml) as {
       position: string;
       start_date: string;
       end_date: string;
+      summary?: string;
       highlights: Record<string, string>;
     }>;
     achievements: Record<string, { name: string; date: string; summary: string }>;
@@ -294,6 +295,7 @@ export const timeline = Object.values(catalog.facts.experience).map((entry) => (
   employer: entry.company,
   title: entry.position,
   period: `${formatMonth(entry.start_date)} — ${formatMonth(entry.end_date)}`,
+  summary: entry.summary,
   bullets: Object.values(entry.highlights)
 }));
 

@@ -1,4 +1,6 @@
 from copy import deepcopy
+from hashlib import sha256
+import json
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -70,19 +72,20 @@ class CompositionTests(unittest.TestCase):
             with self.subTest(role=key):
                 self.assertTrue({"iqp", "banking"}.isdisjoint(
                     {project["id"] for project in role["projects"]}))
-                ivs = next(entry for entry in role["experience"] if entry["id"] == "ivs")
-                self.assertIn("oil-gas-qa", ivs["highlights"])
-                self.assertTrue({"bullet-1", "bullet-2", "ata", "oil-gas-recovery", "banking-poc"}
-                                .issubset(ivs["highlights"]))
+                selections = {entry["id"]: entry["highlights"] for entry in role["experience"]}
+                self.assertEqual(selections["ai-engineer"],
+                                 ["enterprise-context", "agent-assurance", "solution-ownership"])
+                self.assertEqual(selections["ivs"],
+                                 ["regression-reliability", "data-integrity", "automation-feasibility"])
                 position = self.documents[key]["cv"]["sections"]["experience"][0]["position"]
                 self.assertNotIn("Previously", position)
                 self.assertEqual(position, "AI Engineer")
         facts = self.source["facts"]
         self.assertEqual(self.roles[DEFAULT]["name"], "AI Engineer")
-        self.assertIn("AI Engineer & AI Quality Engineer", facts["experience"]["ivs"]["highlights"]["bullet-2"])
+        self.assertIn("technical foundation", facts["experience"]["ai-engineer"]["highlights"]["solution-ownership"])
         self.assertIn("Agent Test Agent", facts["achievements"]["hackathon"]["summary"])
         self.assertIn("pgvector", facts["technical_skills"]["agents"]["details"])
-        self.assertIn("Qdrant", facts["experience"]["ivs"]["highlights"]["bullet-1"])
+        self.assertIn("traceable context", facts["experience"]["ai-engineer"]["highlights"]["enterprise-context"])
         self.assertIn("structured API test generation", facts["featured_projects"]["apit"]["highlights"]["bullet-2"])
         self.assertTrue(all(entry.get("degree") for entry in facts["education"].values()))
 
@@ -105,31 +108,30 @@ class CompositionTests(unittest.TestCase):
             ("Automation Tester", "2024-12", "2026-12"),
             ("Full-Stack Developer Intern", "2024-09", "2024-12"),
         ])
-        self.assertEqual(entries[0]["highlights"],
-                         ["Focused on reliable AI systems and AI quality engineering."])
+        self.assertEqual(entries[0]["summary"], "Selected AI engineering contributions across FPT Software tenure (Feb–Sep 2026).")
+        self.assertEqual([len(entry["highlights"]) for entry in entries], [3, 3, 1])
+        bullets = [bullet for entry in entries for bullet in entry["highlights"]]
+        self.assertEqual(len(bullets), len(set(bullets)))
+        for bullet in bullets:
+            for project in ("IQP", "ATA", "Flezi Polaris", "Omni-Agent"):
+                self.assertNotIn(project, bullet)
+        self.assertTrue(all(bullet not in project["highlights"]
+                            for bullet in bullets
+                            for project in document["cv"]["sections"]["featured_projects"]))
         template = document["design"]["templates"]["education_entry"]
         self.assertIsNone(template["degree_column"])
         self.assertEqual(template["main_column"].splitlines()[:2],
                          ["**INSTITUTION**", "DEGREE_WITH_AREA"])
 
     def test_oil_and_gas_experience_uses_domain_only(self):
-        expected = (
-            "Oil & Gas QA Automation (Jun–Dec 2026): Migrated Cypress tests to "
-            "Playwright and applied Page Objects, environment readiness checks, "
-            "test-owned cleanup, and CI/CD integration."
-        )
-        self.assertEqual(
-            self.source["facts"]["experience"]["ivs"]["highlights"]["oil-gas-qa"],
-            expected,
-        )
-        for key, document in self.documents.items():
-            with self.subTest(role=key):
-                experience = document["cv"]["sections"]["experience"]
-                self.assertEqual(
-                    [highlight for entry in experience for highlight in entry["highlights"]
-                     if "Oil & Gas" in highlight],
-                    [expected, self.source["facts"]["experience"]["ivs"]["highlights"]["oil-gas-recovery"]],
-                )
+        for document in self.documents.values():
+            entries = document["cv"]["sections"]["experience"]
+            qa = next(entry for entry in entries if entry["position"] == "Automation Tester")
+            regression = qa["highlights"][0]
+            for value in ("oil and gas", "selective reruns", "CI/CD"):
+                self.assertIn(value, regression)
+            self.assertIn("banking", qa["highlights"][1])
+            self.assertIn("pre-sales", qa["highlights"][2])
 
     def test_unknown_and_duplicate_references_fail(self):
         for field in ("skills", "achievements"):
@@ -222,6 +224,8 @@ class BuiltSiteTests(unittest.TestCase):
                 text = VisibleText(raw_html).text
                 for entry in facts["experience"].values():
                     self.assertIn(entry["position"], text)
+                    if entry.get("summary"):
+                        self.assertIn(entry["summary"], text)
                     for highlight in entry["highlights"].values():
                         self.assertIn(highlight, text)
                 for entry in facts["education"].values():
@@ -265,10 +269,13 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertNotIn("IVS", VisibleText(experience).text)
         self.assertNotIn("FSA", VisibleText(experience).text)
         self.assertNotIn("Nova4Test", VisibleText(experience).text)
-        links = Links(experience).links
+        self.assertIn("Selected AI engineering contributions across FPT Software tenure (Feb–Sep 2026).", VisibleText(experience).text)
+        self.assertFalse(any("/projects/" in link.get("href", "") for link in Links(experience).links))
+        home_links = Links(home).links
         for slug in ("iqp", "ata", "banking-automation"):
-            self.assertTrue(any(link.get("href") == f"/projects/{slug}/" for link in links))
             self.assertTrue((ROOT / "dist" / "projects" / slug / "index.html").is_file())
+            if slug != "banking-automation":
+                self.assertTrue(any(link.get("href") == f"/projects/{slug}/" for link in home_links))
 
         recognition = home.split('<section id="honors"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(recognition.count("<img "), 1)
@@ -292,8 +299,14 @@ class BuiltSiteTests(unittest.TestCase):
             self.assertIn(f"<h1>{escape(title)}</h1>", html)
             self.assertIn("<h2>Experience</h2>", html)
             self.assertIn("<h3><strong>FPT Software</strong>", html)
-            path = f'/cv/{role["filename"]}.pdf'
+            revision = sha256((output / f'{role["filename"]}.pdf').read_bytes()).hexdigest()[:12]
+            manifest = json.loads((output / "resumes.json").read_text())
+            self.assertEqual(manifest[0]["revision"], revision)
+            path = f'/cv/{role["filename"]}.pdf?v={revision}'
             actions = [link for link in links if link.get("href") == path]
+            for artifact in (f'/cv/{role["filename"]}.html', f'/cv/{role["filename"]}.md',
+                             f'/{role["filename"]}.yaml'):
+                self.assertTrue(any(link.get("href") == f"{artifact}?v={revision}" for link in links))
             self.assertEqual(len(actions), 2)
             self.assertEqual(sum("download" in link for link in actions), 1)
             self.assertTrue(any(link.get("target") == "_blank" for link in actions))
