@@ -76,7 +76,7 @@ class CompositionTests(unittest.TestCase):
                                 .issubset(ivs["highlights"]))
                 position = self.documents[key]["cv"]["sections"]["experience"][0]["position"]
                 self.assertNotIn("Previously", position)
-                self.assertIn("Dec 2026", position)
+                self.assertEqual(position, "AI Engineer")
         facts = self.source["facts"]
         self.assertEqual(self.roles[DEFAULT]["name"], "AI Engineer")
         self.assertIn("AI Engineer & AI Quality Engineer", facts["experience"]["ivs"]["highlights"]["bullet-2"])
@@ -88,8 +88,7 @@ class CompositionTests(unittest.TestCase):
 
     def test_public_employment_and_award_naming(self):
         facts = self.source["facts"]
-        self.assertEqual(facts["experience"]["ivs"]["position"],
-                         "AI Engineer (since Dec 2026) · Automation Tester (Dec 2024–Dec 2026)")
+        self.assertEqual(facts["experience"]["ivs"]["position"], "Automation Tester")
         self.assertEqual(facts["experience"]["fsa"]["position"], "Full-Stack Developer Intern")
         self.assertNotIn("IVS", facts["featured_projects"]["banking"]["summary"])
         self.assertEqual(facts["achievements"]["solution-day"]["name"],
@@ -97,6 +96,21 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("Flezi Polaris", facts["achievements"]["solution-day"]["summary"])
         self.assertNotIn("Nova4Test", facts["achievements"]["hackathon"]["summary"])
         self.assertIn("The team received the award", facts["achievements"]["hackathon"]["summary"])
+
+    def test_separate_employment_entries_and_education_template(self):
+        document = self.documents[DEFAULT]
+        entries = document["cv"]["sections"]["experience"]
+        self.assertEqual([(e["position"], e["start_date"], e["end_date"]) for e in entries], [
+            ("AI Engineer", "2026-12", "present"),
+            ("Automation Tester", "2024-12", "2026-12"),
+            ("Full-Stack Developer Intern", "2024-09", "2024-12"),
+        ])
+        self.assertEqual(entries[0]["highlights"],
+                         ["Focused on reliable AI systems and AI quality engineering."])
+        template = document["design"]["templates"]["education_entry"]
+        self.assertIsNone(template["degree_column"])
+        self.assertEqual(template["main_column"].splitlines()[:2],
+                         ["**INSTITUTION**", "DEGREE_WITH_AREA"])
 
     def test_oil_and_gas_experience_uses_domain_only(self):
         expected = (
@@ -211,7 +225,8 @@ class BuiltSiteTests(unittest.TestCase):
                     for highlight in entry["highlights"].values():
                         self.assertIn(highlight, text)
                 for entry in facts["education"].values():
-                    self.assertIn(entry["area"], text)
+                    self.assertIn(entry["institution"], text)
+                    self.assertIn(f'{entry["degree"]} in {entry["area"]}', text)
                 skills = facts["technical_skills"]
                 if page == "index.html":
                     expected_labels = [
@@ -246,6 +261,7 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertIn("ML, Vision & Model Serving", skills_text)
 
         experience = home.split('<section id="experience"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(experience.count("<h3 "), 3)
         self.assertNotIn("IVS", VisibleText(experience).text)
         self.assertNotIn("FSA", VisibleText(experience).text)
         self.assertNotIn("Nova4Test", VisibleText(experience).text)

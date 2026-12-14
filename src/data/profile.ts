@@ -401,7 +401,7 @@ export const achievements: Achievement[] = [
 ];
 
 export const education = Object.values(catalog.facts.education).map((entry) => ({
-  degree: `${entry.degree} of ${entry.area}`,
+  degree: `${entry.degree} in ${entry.area}`,
   org: entry.institution,
   period: `${formatMonth(entry.start_date)} — ${formatMonth(entry.end_date)}`
 }));

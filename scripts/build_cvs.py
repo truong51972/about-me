@@ -112,6 +112,10 @@ def validate_artifacts(folder, role, document):
                   "Summary", "Technical Skills", "Experience", "Education"):
         if value not in text:
             raise ValueError(f"{stem}: missing searchable PDF text: {value}")
+    for entry in document["cv"]["sections"]["education"]:
+        for value in (entry["institution"], f'{entry["degree"]} in {entry["area"]}'):
+            if value not in text:
+                raise ValueError(f"{stem}: missing searchable education text: {value}")
     for page in (1, 2):
         if not (folder / f"{stem}_{page}.png").is_file():
             raise ValueError(f"{stem}: missing page preview {page}")
