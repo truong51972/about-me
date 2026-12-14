@@ -34,6 +34,7 @@ projects:
   - bullet-2
   - bullet-3
   - bullet-4
+  - bullet-5
 - id: coding-kit
   highlights:
   - context

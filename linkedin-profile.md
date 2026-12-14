@@ -48,13 +48,13 @@ Use the existing official FPT Software company page for all three positions. Omi
 - Location: Ho Chi Minh City, Vietnam
 - Description:
 
-Selected AI engineering contributions across FPT Software tenure (Feb–Sep 2026).
+AI engineering work completed Feb–Sep 2026, before the formal Dec 2026 appointment.
 
-- Designed enterprise AI solutions connecting product knowledge, source code and quality artifacts, enabling traceable context for developers and AI agents.
-- Established AI agent assurance capabilities through runtime evidence capture, behavioral evaluation and reproducible quality gates.
-- Independently built an AI agent verification engine from scratch and contributed to the technical foundation of an enterprise AI solution, translating reliability requirements into verification workflows.
+- Designed enterprise knowledge and code-intelligence solutions to give developers and AI agents traceable context across specifications, source code and quality artifacts.
+- Designed trace-based behavioral evaluation and quality gates to assess agent execution beyond final-answer correctness.
+- Independently built an AI agent verification engine from scratch and contributed trace reconstruction and quality gates to a team AI solution.
 
-These are contributions from earlier project roles during FPT Software tenure, not delivery outcomes after the formal Dec 2026 appointment. Preserve the verified project dates and historical project associations below. AI Quality Engineer is not a separately verified employment appointment.
+This work predates the formal Dec 2026 appointment and is not a claim of delivery outcomes in the new position. Preserve the verified project dates and historical project associations below. AI Quality Engineer is not a separately verified employment appointment.
 
 ### Automation Tester
 
@@ -98,6 +98,7 @@ Independently designed and built a pre-production AI platform for document intel
 - Implemented versioned Docling/OCR processing and PostgreSQL/pgvector hybrid retrieval with MCP knowledge access.
 - Orchestrated LangGraph research agents with run-scoped citations, answer evidence and guardrails.
 - Built a pytest-bdd SDK for Git-owned BDD tests, with server-side evidence capture, semantic evaluation and immutable reports.
+- Designed CI-gated Coolify deployment for independent Compose stacks with documented revision-aware verification; end-to-end runtime acceptance is not claimed.
 
 Replace stale test-case-generation, bug prediction and Knowledge Graph/GNN positioning. Do not claim production maturity, commercial features, pricing, or completed roadmap items.
 
@@ -248,7 +249,7 @@ Recruiter discoverability matters, but evidence takes priority. Use standardized
 | Backend | Backend Development, FastAPI, Django, PostgreSQL, Redis, Celery, REST APIs, SQL, Vector Databases |
 | ML and serving | PyTorch, Hugging Face Transformers, Fine-Tuning, LoRA, vLLM, Computer Vision |
 | Quality engineering | Test Automation, API Testing, Regression Testing, Integration Testing, Playwright, Cypress, Pytest, Katalon Studio, Postman |
-| Delivery | Docker, CI/CD, Linux |
+| Cloud, infrastructure & delivery | Docker, Docker Compose, Coolify (if available), CI/CD, RunPod, Linux, Nginx, Cloudflare Tunnel |
 
 Add core concepts first. Secondary evidence includes pgvector, Qdrant (IQP), LiteLLM, Docling, Appium, Django REST Framework, GitLab CI/CD, Azure DevOps, GitHub Copilot and OpenAI Codex where supported. Do not add every niche tool or force unavailable labels. QA skills remain visible, but should not dominate the top skills. Preserve useful existing AI development tool skills when supported; do not expand them into a tool inventory.
 
@@ -259,7 +260,7 @@ Add core concepts first. Secondary evidence includes pgvector, Qdrant (IQP), Lit
 | AI Engineer (Dec 2026–present) | Artificial Intelligence, AI Engineering if standardized; no unverified new project tool associations |
 | Automation Tester (Dec 2024–Dec 2026) | AI Agents, RAG, MCP, Python, FastAPI, Qdrant/Vector Databases, OpenTelemetry, LLM Evaluation, PostgreSQL, SQL, Test Automation, API Testing, Playwright, Cypress, Katalon Studio, CI/CD |
 | Full-Stack Developer Intern | Python, Django, FastAPI, Backend Development, Computer Vision, Docker |
-| Omni-Agent | RAG, LangGraph, MCP, pgvector, PostgreSQL, Pytest, LLM Evaluation, Docker |
+| Omni-Agent | RAG, LangGraph, MCP, pgvector, PostgreSQL, Pytest, LLM Evaluation, Docker, Coolify (if available), CI/CD |
 | ATA / Flezi Polaris | AI Agents, LLM Evaluation, OpenTelemetry, LiteLLM where supported |
 | APIT / education | Machine Learning, Fine-Tuning, PyTorch, LoRA, vLLM, LLM Evaluation |
 | Vehicle Detection / self-driving | Computer Vision, PyTorch, Machine Learning |
