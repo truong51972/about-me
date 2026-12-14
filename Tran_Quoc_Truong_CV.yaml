@@ -50,7 +50,7 @@ facts:
         bullet-3: 'Banking QA: Designed migration test cases from Jan 2025 and reusable API and SQL regression checks to validate transaction data.'
         iqp-delivery: 'IQP: Integrated workspace-scoped backend services, asynchronous indexing, and MCP-compatible AI clients for traceable engineering context.'
         banking-poc: 'Banking QA: Led a Web, iOS, and Android automation proof of concept for pre-sales; demonstrated cross-platform feasibility with Katalon Studio and Appium.'
-        dwp: 'DWP (Jun–Dec 2026): Migrated Cypress tests to Playwright and applied Page Objects, environment readiness checks, test-owned cleanup, and CI/CD integration.'
+        oil-gas-qa: 'Oil & Gas QA Automation (Jun–Dec 2026): Migrated Cypress tests to Playwright and applied Page Objects, environment readiness checks, test-owned cleanup, and CI/CD integration.'
     fsa:
       company: FPT Software
       position: Full-Stack Developer Intern (FSA)

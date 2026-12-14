@@ -66,7 +66,7 @@ Worked on software quality engineering and AI solution initiatives within IVS, i
 - IQP: Designed multi-repository code intelligence and hybrid retrieval combining semantic, lexical and code-graph signals. Integrated workspace-scoped backend services, asynchronous indexing and MCP-compatible AI clients.
 - ATA: Independently built an AI agent verification engine from scratch; Team Nova4Test earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026.
 - Flezi Polaris: Worked as an AI Engineer and AI Quality Engineer, designing trace reconstruction and evidence-backed quality gates. The team won the Golden Solution Prize at IVS Solution Day 2.0 2026.
-- QA automation (Jun–Dec 2026): Migrated Cypress tests to Playwright, applied Page Objects and environment readiness checks, restricted cleanup to test-owned data, and integrated automated testing into CI/CD.
+- Oil & Gas QA automation (Jun–Dec 2026): Migrated Cypress tests to Playwright, applied Page Objects and environment readiness checks, restricted cleanup to test-owned data, and integrated automated testing into CI/CD.
 - Banking QA (from Jan 2025): Designed migration test cases and reusable API and SQL regression checks. Led a cross-platform Web, iOS and Android automation proof of concept for pre-sales using Katalon Studio and Appium.
 
 Do not disclose client names, private repositories, internal endpoints, contract value, or unverified scope and savings. The pre-sales proof of concept is not a signed contract.
@@ -212,7 +212,7 @@ If an existing project is present, retain it with an evidence-based description:
 
 Implemented a PyTorch plant-disease classification prototype with segmentation-assisted preprocessing, FastAPI inference and Grad-CAM++ explanations.
 
-For supporting projects, refresh existing entries first; add missing ones only after core projects are complete and the UI permits accurate metadata. Preserve other verified historical entries unless explicitly identified as stale. Remove speculative business-impact percentages from prototypes. Do not add duplicate banking or DWP projects; the Experience section already covers their public scope.
+For supporting projects, refresh existing entries first; add missing ones only after core projects are complete and the UI permits accurate metadata. Preserve other verified historical entries unless explicitly identified as stale. Remove speculative business-impact percentages from prototypes. Do not add duplicate banking or oil and gas QA projects; the Experience section already covers their public scope.
 
 ## 5. Education
 
@@ -303,7 +303,7 @@ Profile photo, banner, privacy, visibility, messaging, connection requests, post
 
 - [ ] Headline and About match the approved AI Engineer & AI Quality Engineer positioning.
 - [ ] FPT Software employment history preserves the three verified positions and month-level chronology; project roles are not presented as new employment appointments.
-- [ ] DWP automation scope is included without identifying the client or exposing proprietary details.
+- [ ] Oil and gas QA automation scope is included without identifying the client, internal project name or proprietary details.
 - [ ] Core projects are distinct, with ATA and Flezi Polaris separately attributed; Omni-Agent is explicitly pre-production and APIT metrics retain their test scope and team attribution.
 - [ ] Relevant skills use standardized labels where available, with correct contextual associations and no unnecessary loss of endorsements.
 - [ ] Major awards, education and public Featured links are consistent with the evidence. Missing certificate/degree details are reported rather than guessed.
