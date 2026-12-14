@@ -6,9 +6,10 @@ import { site, education, homepageSkillGroups, timeline } from "../data/profile"
 
 const resumesPath = withBase("cv/");
 const experienceCaseStudies = [
-  { label: "IQP:", slug: "iqp" },
-  { label: "Flezi Polaris (AI Engineer & AI Quality Engineer):", slug: "ata" },
-  { label: "Banking QA:", slug: "banking-automation" }
+  { name: "IQP", slug: "iqp" },
+  { name: "Flezi Polaris", slug: "ata" },
+  { name: "ATA", slug: "ata" },
+  { name: "Banking QA", slug: "banking-automation" }
 ];
 const selectedWork = [
   {
@@ -143,11 +144,16 @@ const selectedWork = [
             <p class="mt-1 text-sm text-text-muted">{item.employer}</p>
             <ul class="measure mt-3 list-disc space-y-2 pl-5 text-text-secondary">
               {item.bullets.map((bullet) => {
-                const project = experienceCaseStudies.find(({ label }) => bullet.startsWith(label));
+                // Match the project name independently of dates and role annotations.
+                const separator = bullet.indexOf(":");
+                const label = separator < 0 ? "" : bullet.slice(0, separator);
+                const project = experienceCaseStudies.find(({ name }) =>
+                  label === name || label.startsWith(`${name} (`)
+                );
                 return (
                   <li>
                     {project ? (
-                      <><strong><a class="text-brand-deep underline underline-offset-4" href={withBase(`projects/${project.slug}/`)}>{project.label.slice(0, -1)}</a>:</strong>{" "}{bullet.slice(project.label.length).trimStart()}</>
+                      <><strong><a class="text-brand-deep underline underline-offset-4" href={withBase(`projects/${project.slug}/`)}>{label}</a>:</strong>{" "}{bullet.slice(separator + 1).trimStart()}</>
                     ) : bullet}
                   </li>
                 );
