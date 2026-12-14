@@ -251,6 +251,18 @@ class BuiltSiteTests(unittest.TestCase):
                 self.assertIn(f'href="mailto:{email}"', direct_email)
                 self.assertIn(email, direct_email.split(">", 1)[1])
 
+    def test_public_award_labels_use_english(self):
+        for page in ("index.html", "cv/index.html", f"cv/{CV_FILENAME}.html"):
+            with self.subTest(page=page):
+                raw_html = (ROOT / "dist" / page).read_text()
+                text = VisibleText(raw_html).text
+                self.assertIn("Second Prize", text)
+                self.assertNotIn("Giải Nhì".casefold(), text.casefold())
+                self.assertIn("IVS Hackathon 2026", text)
+                self.assertIn("IVS Solution Day 2.0 2026", text)
+                if page == "cv/index.html":
+                    self.assertRegex(raw_html, r">\s*Second Prize\s*</span>")
+
     def test_homepage_polish_preserves_evidence_and_balanced_skills(self):
         home = (ROOT / "dist" / "index.html").read_text()
         self.assertIn("AI Engineer & AI Quality Engineer", VisibleText(home).text)

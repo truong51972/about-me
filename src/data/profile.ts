@@ -378,7 +378,7 @@ export const achievements: Achievement[] = [
   {
     id: "research-paper-2024",
     title: catalog.facts.achievements["research"].name,
-    badge: "Second Prize (Giải Nhì)",
+    badge: "Second Prize",
     category: "Research",
     period: formatMonth(catalog.facts.achievements["research"].date),
     org: "FPT University",

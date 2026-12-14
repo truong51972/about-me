@@ -29,6 +29,8 @@ Position the profile as an AI Engineer and AI Quality Engineer with solution arc
 
 The portfolio and CV must tell the same story, but they do not need identical detail.
 
+- Use consistent English for public-facing copy, headings, badges, award labels, captions and generated CV text. Avoid redundant bilingual translations such as Vietnamese parentheticals in English award labels. Preserve verified proper names, official event/product identities, award ranks and original evidence; do not alter source photos or documents merely because they contain another language.
+
 - Lead with real business or operational problems and desired outcomes.
 - Show solution/system architecture and key trade-offs before implementation detail.
 - Use technologies, frameworks, and low-level implementation as evidence of delivery capability.
