@@ -119,7 +119,7 @@ export const cases: ProjectCase[] = [
     period: "2026",
     role: "AI Quality Engineer · Independent ATA design and implementation",
     outcome:
-      "Team Nova4Test earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026 with ATA. I designed trace-based evaluation for Flezi Polaris, the team solution that later won the Golden Solution Prize.",
+      "The team earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026 with ATA. I designed trace-based evaluation for Flezi Polaris, the team solution that later won the Golden Solution Prize.",
     tags: [
       "Agent Evaluation",
       "OpenTelemetry",
@@ -351,7 +351,6 @@ export const achievements: Achievement[] = [
     category: "Hackathon",
     period: formatMonth(catalog.facts.achievements["hackathon"].date),
     org: "IVS Hackathon 2026 (FPT Software)",
-    team: "Nova4Test · IVS HCM",
     role: "AI Quality Engineer · Independent ATA design and implementation",
     description: catalog.facts.achievements.hackathon.summary,
     keyContributions: [

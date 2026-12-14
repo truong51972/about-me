@@ -8,7 +8,7 @@ from unittest.mock import patch
 import yaml
 
 from scripts.build_cvs import (
-    ALIASES, DEFAULT, LEGACY, ROOT, compose, load_variants, publish_artifacts, read_yaml, validate_artifacts,
+    CV_FILENAME, DEFAULT, ROOT, compose, load_variants, publish_artifacts, read_yaml, validate_artifacts,
 )
 
 
@@ -86,6 +86,18 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("structured API test generation", facts["featured_projects"]["apit"]["highlights"]["bullet-2"])
         self.assertTrue(all(entry.get("degree") for entry in facts["education"].values()))
 
+    def test_public_employment_and_award_naming(self):
+        facts = self.source["facts"]
+        self.assertEqual(facts["experience"]["ivs"]["position"],
+                         "AI Engineer (since Dec 2026) · Automation Tester (Dec 2024–Dec 2026)")
+        self.assertEqual(facts["experience"]["fsa"]["position"], "Full-Stack Developer Intern")
+        self.assertNotIn("IVS", facts["featured_projects"]["banking"]["summary"])
+        self.assertEqual(facts["achievements"]["solution-day"]["name"],
+                         "Golden Solution Prize (1st Place) — IVS Solution Day 2.0 2026")
+        self.assertIn("Flezi Polaris", facts["achievements"]["solution-day"]["summary"])
+        self.assertNotIn("Nova4Test", facts["achievements"]["hackathon"]["summary"])
+        self.assertIn("The team received the award", facts["achievements"]["hackathon"]["summary"])
+
     def test_oil_and_gas_experience_uses_domain_only(self):
         expected = (
             "Oil & Gas QA Automation (Jun–Dec 2026): Migrated Cypress tests to "
@@ -144,7 +156,7 @@ class CompositionTests(unittest.TestCase):
 
 
 class PublicationTests(unittest.TestCase):
-    def test_stale_artifacts_removed_and_current_aliases_preserved(self):
+    def test_stale_artifacts_removed_and_canonical_files_preserved(self):
         with tempfile.TemporaryDirectory() as temporary:
             staging, output = Path(temporary) / "staging", Path(temporary) / "output"
             staging.mkdir()
@@ -152,10 +164,11 @@ class PublicationTests(unittest.TestCase):
             current = {"resumes.json": "[]"}
             stale = []
             for suffix in (".pdf", ".yaml", ".html", ".md", ".typ", "_1.png", "_2.png"):
-                current[f"{LEGACY}{suffix}"] = "new alias"
-                current[f"Tran_Quoc_Truong_Applied_AI_Engineer{suffix}"] = "new role"
-                stale.append(f"Tran_Quoc_Truong_Retired_Role{suffix}")
-            stale.append(f"{LEGACY}_3.png")
+                current[f"{CV_FILENAME}{suffix}"] = "new canonical resume"
+                for retired in ("AI_Engineer", "AI_Engineer_General", "AI_Quality_Engineer",
+                                "Applied_AI_Engineer", "Automation_Tester", "Retired_Role"):
+                    stale.append(f"Tran_Quoc_Truong_{retired}{suffix}")
+            stale.append(f"{CV_FILENAME}_3.png")
             for name, content in current.items():
                 (staging / name).write_text(content)
                 (output / name).write_text("old")
@@ -233,6 +246,9 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertIn("ML, Vision & Model Serving", skills_text)
 
         experience = home.split('<section id="experience"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("IVS", VisibleText(experience).text)
+        self.assertNotIn("FSA", VisibleText(experience).text)
+        self.assertNotIn("Nova4Test", VisibleText(experience).text)
         links = Links(experience).links
         for slug in ("iqp", "ata", "banking-automation"):
             self.assertTrue(any(link.get("href") == f"/projects/{slug}/" for link in links))
@@ -241,11 +257,13 @@ class BuiltSiteTests(unittest.TestCase):
         recognition = home.split('<section id="honors"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(recognition.count("<img "), 1)
         self.assertEqual(recognition.count("<h3 "), 3)
+        self.assertIn("IVS Hackathon 2026", VisibleText(recognition).text)
+        self.assertIn("IVS Solution Day 2.0 2026", VisibleText(recognition).text)
         photo_links = Links(recognition).links
         for photo in ("ivs-solution-day-2026-gold", "ivs-hackathon-2nd", "presenting", "second-prize-award-wide"):
             self.assertTrue(any(photo in link.get("href", "") for link in photo_links))
 
-    def test_pdfs_legacy_aliases_and_static_links(self):
+    def test_unified_cv_artifacts_and_static_links(self):
         roles, documents = load_variants()
         output = ROOT / "dist" / "cv"
         links = Links((output / "index.html").read_text()).links
@@ -266,16 +284,13 @@ class BuiltSiteTests(unittest.TestCase):
             self.assertTrue(all(role["name"] in link["aria-label"] for link in actions))
             self.assertTrue(any(link["aria-label"].startswith("Preview PDF") for link in actions))
             self.assertTrue(any(link["aria-label"].startswith("Download PDF") for link in actions))
-        for suffix in (".pdf", ".html", ".md", ".typ", ".yaml", "_1.png", "_2.png"):
-            self.assertEqual((output / f'{roles[DEFAULT]["filename"]}{suffix}').read_bytes(),
-                             (output / f"{LEGACY}{suffix}").read_bytes())
-        for key, aliases in ALIASES.items():
-            for alias in aliases:
-                for suffix in (".pdf", ".html", ".md", ".typ", ".yaml", "_1.png", "_2.png"):
-                    self.assertEqual((output / f'{roles[key]["filename"]}{suffix}').read_bytes(),
-                                     (output / f"{alias}{suffix}").read_bytes())
-        self.assertEqual((ROOT / "dist" / f"{LEGACY}.yaml").read_bytes(),
-                         (output / f"{LEGACY}.yaml").read_bytes())
+        expected = {f"{CV_FILENAME}{suffix}" for suffix in
+                    (".pdf", ".html", ".md", ".typ", ".yaml", "_1.png", "_2.png")}
+        for folder in (ROOT / "public" / "cv", output):
+            self.assertEqual({path.name for path in folder.glob("Tran_Quoc_Truong_*")
+                              if path.is_file()}, expected)
+        self.assertEqual((ROOT / "dist" / f"{CV_FILENAME}.yaml").read_bytes(),
+                         (output / f"{CV_FILENAME}.yaml").read_bytes())
         home_links = Links((ROOT / "dist" / "index.html").read_text()).links
         self.assertFalse(any(link.get("href", "").endswith(".pdf") for link in home_links))
         self.assertGreaterEqual(sum(link.get("href") == "/cv/" for link in home_links), 2)

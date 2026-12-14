@@ -39,32 +39,30 @@ Preserve existing verified contact information and its visibility. Do not publis
 
 ## 3. Experience
 
-Use the existing official FPT Software company page for all three positions. IVS and FSA are business units, not separate employers. Company tenure begins Sep 2024 and includes the internship; do not describe all tenure as full-time. Match entries by employer, role and month-level dates.
+Use the existing official FPT Software company page for all three positions. Omit internal business units from public employment entries; retain official award and product names. Company tenure begins Sep 2024 and includes the internship; do not describe all tenure as full-time. Match entries by employer, role and month-level dates.
 
 ### AI Engineer
 
 - Employer: FPT Software
-- Business unit: IVS
 - Dates: Dec 2026 – Present
 - Location: Ho Chi Minh City, Vietnam
 - Description:
 
-AI engineering at IVS, FPT Software, with a professional focus on reliable AI systems and AI quality engineering.
+AI engineering at FPT Software, with a professional focus on reliable AI systems and AI quality engineering.
 
 Do not attribute pre-Dec 2026 project achievements to this new appointment. No specific new delivery outcomes are verified yet. The headline may include both recognized role names, but AI Quality Engineer is not a separately verified employment appointment.
 
 ### Automation Tester
 
 - Employer: FPT Software
-- Business unit: IVS
 - Dates: Dec 2024 – Dec 2026
 - Location: Ho Chi Minh City, Vietnam
 - Description:
 
-Worked on software quality engineering and AI solution initiatives within IVS, including project-level AI Engineer and AI Quality Engineer responsibilities.
+Worked on software quality engineering and AI solution initiatives at FPT Software, including project-level AI Engineer and AI Quality Engineer responsibilities.
 
 - IQP: Designed multi-repository code intelligence and hybrid retrieval combining semantic, lexical and code-graph signals. Integrated workspace-scoped backend services, asynchronous indexing and MCP-compatible AI clients.
-- ATA: Independently built an AI agent verification engine from scratch; Team Nova4Test earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026.
+- ATA: Independently built an AI agent verification engine from scratch; The team earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026.
 - Flezi Polaris: Worked as an AI Engineer and AI Quality Engineer, designing trace reconstruction and evidence-backed quality gates. The team won the Golden Solution Prize at IVS Solution Day 2.0 2026.
 - Oil & Gas QA automation (Jun–Dec 2026): Migrated Cypress tests to Playwright, applied Page Objects and environment readiness checks, restricted cleanup to test-owned data, and integrated automated testing into CI/CD.
 - Banking QA (from Jan 2025): Designed migration test cases and reusable API and SQL regression checks. Led a cross-platform Web, iOS and Android automation proof of concept for pre-sales using Katalon Studio and Appium.
@@ -74,7 +72,6 @@ Do not disclose client names, private repositories, internal endpoints, contract
 ### Full-Stack Developer Intern
 
 - Employer: FPT Software
-- Business unit: FPT Software Academy (FSA)
 - Employment type: Internship
 - Dates: Sep 2024 – Dec 2024
 - Location: Ho Chi Minh City, Vietnam
@@ -133,7 +130,7 @@ Designed and built ATA from scratch as an AI agent verification engine for repro
 - Designed record-first semantic evaluation with evidence-backed rationales, targeted retries and worst-record aggregation to preserve decisive failures.
 - Used explicit inconclusive outcomes when evidence was insufficient.
 
-Team Nova4Test earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026 with ATA.
+The team earned 2nd Runner-up (3rd Place) at IVS Hackathon 2026 with ATA.
 
 If an existing entry combines ATA and Flezi Polaris, identify which project it represents before editing it; create only the missing distinct project. Preserve related award records and associations.
 
@@ -235,7 +232,7 @@ Use the verified school entry and preserve existing credentials and education de
 | Exact award title | Date | Description |
 | --- | --- | --- |
 | Golden Solution Prize (1st Place) — IVS Solution Day 2.0 2026 | Sep 2026 (event Sep 18) | The Flezi Polaris team won the Golden Solution Prize. I contributed trace reconstruction and evidence-backed quality gates as an AI Engineer and AI Quality Engineer. |
-| 2nd Runner-up (3rd Place) — IVS Hackathon 2026 | Aug 2026 | Team Nova4Test earned 3rd Place with ATA, the AI agent verification engine I independently built from scratch. |
+| 2nd Runner-up (3rd Place) — IVS Hackathon 2026 | Aug 2026 | The team earned 3rd Place with ATA, the AI agent verification engine I independently built from scratch. |
 | Second Prize — FPT University Scientific Research Festival 2024 | Apr 2024 | Independently completed autonomous-driving research from dataset labeling and YOLOv8 training to lane segmentation, PID steering and Unity-based evaluation. |
 
 Associate the first two with their respective FPT Software work/project where supported, and the third with FPT University. Keep other verified older research, C/C++, STEM and electronics awards; do not invent their precise dates or titles. Prefer editing matching awards and preserving attached evidence. Do not label 2nd Runner-up as 2nd Place.
@@ -261,8 +258,8 @@ Add core concepts first. Secondary evidence includes pgvector, Qdrant (IQP), Lit
 
 | Context | Representative skills |
 | --- | --- |
-| AI Engineer, IVS (Dec 2026–present) | Artificial Intelligence, AI Engineering if standardized; no unverified new project tool associations |
-| Automation Tester, IVS (Dec 2024–Dec 2026) | AI Agents, RAG, MCP, Python, FastAPI, Qdrant/Vector Databases, OpenTelemetry, LLM Evaluation, PostgreSQL, SQL, Test Automation, API Testing, Playwright, Cypress, Katalon Studio, CI/CD |
+| AI Engineer (Dec 2026–present) | Artificial Intelligence, AI Engineering if standardized; no unverified new project tool associations |
+| Automation Tester (Dec 2024–Dec 2026) | AI Agents, RAG, MCP, Python, FastAPI, Qdrant/Vector Databases, OpenTelemetry, LLM Evaluation, PostgreSQL, SQL, Test Automation, API Testing, Playwright, Cypress, Katalon Studio, CI/CD |
 | Full-Stack Developer Intern | Python, Django, FastAPI, Backend Development, Computer Vision, Docker |
 | Omni-Agent | RAG, LangGraph, MCP, pgvector, PostgreSQL, Pytest, LLM Evaluation, Docker |
 | ATA / Flezi Polaris | AI Agents, LLM Evaluation, OpenTelemetry, LiteLLM where supported |

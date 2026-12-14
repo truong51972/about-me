@@ -37,3 +37,4 @@ jobs:
         with:
           name: recruiter-resumes
           path: public/cv/
+          retention-days: 7

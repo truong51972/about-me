@@ -43,7 +43,7 @@ facts:
   experience:
     ivs:
       company: FPT Software
-      position: AI Engineer (since Dec 2026) · Automation Tester (Dec 2024–Dec 2026), IVS
+      position: AI Engineer (since Dec 2026) · Automation Tester (Dec 2024–Dec 2026)
       start_date: 2024-12
       end_date: present
       location: Ho Chi Minh City, Vietnam
@@ -58,7 +58,7 @@ facts:
         oil-gas-qa: 'Oil & Gas QA Automation (Jun–Dec 2026): Migrated Cypress tests to Playwright and applied Page Objects, environment readiness checks, test-owned cleanup, and CI/CD integration.'
     fsa:
       company: FPT Software
-      position: Full-Stack Developer Intern (FSA)
+      position: Full-Stack Developer Intern
       start_date: 2024-09
       end_date: 2024-12
       location: Ho Chi Minh City, Vietnam
@@ -77,7 +77,7 @@ facts:
     hackathon:
       name: 2nd Runner-up (3rd Place) — IVS Hackathon 2026
       date: 2026-08
-      summary: Independently built ATA (Agent Test Agent), a trace-based AI agent testing and evaluation engine, from scratch. Team Nova4Test received the award.
+      summary: Independently built ATA (Agent Test Agent), a trace-based AI agent testing and evaluation engine, from scratch. The team received the award.
     research:
       name: Second Prize — FPT University Scientific Research Festival 2024
       date: 2024-04
@@ -156,7 +156,7 @@ facts:
           AI clients; proprietary project details remain confidential.
     banking:
       name: Banking QA & Cross-Platform Automation
-      summary: FPT Software IVS banking validation across API, database, web, and mobile workflows from Jan 2025.
+      summary: FPT Software banking validation across API, database, web, and mobile workflows from Jan 2025.
       highlights:
         channels: Led and demonstrated a Web, iOS, and Android automation proof of concept for pre-sales.
         validation: Designed and ran banking API tests and used reusable SQL checks to verify post-transaction data.

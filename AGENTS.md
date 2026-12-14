@@ -9,7 +9,7 @@ These rules apply to the portfolio and especially to CV-related changes in this 
 - `Tran_Quoc_Truong_CV.yaml` is the shared factual catalog and design source of truth. It is composed with the unified selection in `cv/roles/` by `scripts/build_cvs.py`; it is not a standalone RenderCV input.
 - Edit facts once in the catalog, reference stable entry/highlight IDs in role overlays, and never override identity, historical job titles, dates, employers, education, or award ranks per role.
 - The public `/Tran_Quoc_Truong_CV.yaml` export is generated RenderCV input for the unified AI Engineer CV, not the master catalog.
-- Generated files in `public/cv/` are ignored and built locally and in CI; never hand-edit or commit them. All previously published role filenames alias the unified CV; preserve existing URLs.
+- Generated files in `public/cv/` are ignored and built locally and in CI; never hand-edit or commit them. Publish only the canonical `Tran_Quoc_Truong_CV` artifact set; do not generate role-specific aliases or compatibility redirects. Retain the canonical `/cv/` and root YAML endpoints.
 - After changing the CV source, regenerate with `uv run poe update-cv` or validate with `npm run build`.
 
 ## CV strategy
@@ -92,7 +92,8 @@ Do not keyword-stuff these groups. Generic tools such as Git or REST should only
 
 ## Employer and awards accuracy
 
-- List **FPT Software** as the employer for both IVS work (Dec 2024–present) and FSA internship (Sep–Dec 2024), distinguishing business units without inventing a second legal employer.
+- List **FPT Software** as the employer for both full-time work (Dec 2024–present) and the internship (Sep–Dec 2024). Omit internal business-unit names from public job titles and employment descriptions; retain actual role names and dates.
+- Preserve verified product and official award names, including IVS event names. Omit hackathon team names from primary public copy while retaining team attribution and original evidence.
 - Tenure at FPT Software starts in Sep 2024 and includes the internship; never claim that the whole period was full-time employment.
 - The IVS Hackathon 2026 result is **2nd Runner-up (3rd Place)**, not 2nd Place. Flezi Polaris later earned the Golden Solution Prize (1st Place) at IVS Solution Day 2.0 2026.
 - State the maturity of independently developed Omni-Agent honestly as active development/pre-production. Do not conflate this with enterprise production delivery.

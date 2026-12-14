@@ -15,18 +15,8 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = ("unified",)
 DEFAULT = "unified"
-LEGACY = "Tran_Quoc_Truong_CV"
-FILENAMES = {DEFAULT: LEGACY}
-# Previously published URLs remain byte-identical aliases of the unified CV.
-ALIASES = {
-    DEFAULT: (
-        "Tran_Quoc_Truong_AI_Engineer",
-        "Tran_Quoc_Truong_AI_Engineer_General",
-        "Tran_Quoc_Truong_AI_Quality_Engineer",
-        "Tran_Quoc_Truong_Applied_AI_Engineer",
-        "Tran_Quoc_Truong_Automation_Tester",
-    ),
-}
+CV_FILENAME = "Tran_Quoc_Truong_CV"
+FILENAMES = {DEFAULT: CV_FILENAME}
 
 
 class UniqueKeyLoader(yaml.SafeLoader):
@@ -184,17 +174,12 @@ def main():
             subprocess.run(["rendercv", "render", str(input_path)], check=True, cwd=staging)
             format_html_resume(staging / f'{role["filename"]}.html', document["settings"]["pdf_title"])
             validate_artifacts(staging, role, document)
-        for key, aliases in ALIASES.items():
-            stem = roles[key]["filename"]
-            for path in list(staging.glob(f"{stem}.*")) + list(staging.glob(f"{stem}_*.png")):
-                for alias in aliases:
-                    shutil.copyfile(path, staging / path.name.replace(stem, alias, 1))
         manifest = [{"id": key, "name": role["name"], "description": role["description"],
                      "filename": role["filename"], "recommended": key == DEFAULT}
                     for key, role in roles.items()]
         (staging / "resumes.json").write_text(json.dumps(manifest, indent=2) + "\n")
         publish_artifacts(staging, output)
-    print("Validated the unified 2-page resume and compatibility aliases.")
+    print("Validated the unified 2-page resume.")
 
 
 if __name__ == "__main__":
