@@ -47,8 +47,11 @@ facts:
       start_date: 2026-12
       end_date: present
       location: Ho Chi Minh City, Vietnam
+      summary: Selected AI engineering contributions across FPT Software tenure (Feb–Sep 2026).
       highlights:
-        focus: Focused on reliable AI systems and AI quality engineering.
+        enterprise-context: Designed enterprise AI solutions connecting product knowledge, source code and quality artifacts, enabling traceable context for developers and AI agents.
+        agent-assurance: Established AI agent assurance capabilities through runtime evidence capture, behavioral evaluation and reproducible quality gates.
+        solution-ownership: Independently built an AI agent verification engine from scratch and contributed to the technical foundation of an enterprise AI solution, translating reliability requirements into verification workflows.
     ivs:
       company: FPT Software
       position: Automation Tester
@@ -56,14 +59,9 @@ facts:
       end_date: 2026-12
       location: Ho Chi Minh City, Vietnam
       highlights:
-        bullet-1: 'IQP (Feb–Jun 2026): Built Qdrant-backed hybrid code retrieval across semantic, lexical and graph signals, with asynchronous indexing and MCP-enabled backend services.'
-        bullet-2: 'Flezi Polaris (Sep 2026; AI Engineer & AI Quality Engineer): Designed multi-turn trace reconstruction and evidence-backed behavioral evaluation and quality gates.'
-        bullet-3: 'Banking QA: Designed migration test cases from Jan 2025 and reusable API and SQL regression checks to validate transaction data.'
-        iqp-delivery: 'IQP (Feb–Jun 2026): Integrated workspace-scoped backend services, asynchronous indexing, and MCP-compatible AI clients for traceable engineering context.'
-        banking-poc: 'Banking QA: Led a Web, iOS, and Android automation proof of concept for pre-sales; demonstrated cross-platform feasibility with Katalon Studio and Appium.'
-        ata: 'ATA (Jun–Jul 2026): Independently built an AI agent verification engine from scratch to evaluate execution evidence and behavior beyond final outputs.'
-        oil-gas-recovery: 'Oil & Gas QA Automation: Developed Python-based selective regression reruns with evidence preservation and Azure DevOps reporting; built Copilot-based agentic test workflows.'
-        oil-gas-qa: 'Oil & Gas QA Automation (Jun–Dec 2026): Migrated Cypress tests to Playwright and applied Page Objects, environment readiness checks, test-owned cleanup, and CI/CD integration.'
+        regression-reliability: Built maintainable regression workflows for oil and gas software through reusable automation, selective reruns, evidence preservation and CI/CD integration.
+        data-integrity: Developed API and database validation workflows to verify transaction integrity and support banking system migrations.
+        automation-feasibility: Demonstrated cross-platform automation feasibility for pre-sales and integrated AI-assisted workflows into quality engineering activities.
     fsa:
       company: FPT Software
       position: Full-Stack Developer Intern
@@ -71,12 +69,7 @@ facts:
       end_date: 2024-12
       location: Ho Chi Minh City, Vietnam
       highlights:
-        bullet-1: Built the core backend for an online learning and assessment platform using Django with
-          role-based access control and automated exam workflows.
-        bullet-2: Integrated a separate FastAPI computer-vision service for AI-assisted real-time exam
-          proctoring and face detection.
-        bullet-3: Containerized and deployed the multi-service architecture using Docker Compose, Nginx
-          reverse proxy, and Cloudflare Tunnel.
+        application-delivery: Developed and deployed a learning and assessment platform with role-based access control, automated examination workflows and AI-assisted exam proctoring.
   achievements:
     solution-day:
       name: Golden Solution Prize (1st Place) — IVS Solution Day 2.0 2026

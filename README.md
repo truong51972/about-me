@@ -48,7 +48,7 @@ The builder validates non-empty artifacts, exactly two PDF pages, title and sear
 
 ## Public files and compatibility
 
-`/cv/` provides one PDF preview and download: `/cv/Tran_Quoc_Truong_CV.pdf`, with sibling YAML, HTML, Markdown, Typst and page PNG files. The root `/Tran_Quoc_Truong_CV.yaml` exports generated RenderCV input, not the master catalog.
+`/cv/` provides one PDF preview and download: `/cv/Tran_Quoc_Truong_CV.pdf`, with sibling YAML, HTML, Markdown, Typst and page PNG files. The root `/Tran_Quoc_Truong_CV.yaml` exports generated RenderCV input, not the master catalog. The CV page adds a generated PDF content revision query to artifact links to reduce stale caching without changing canonical filenames.
 
 ## Project structure
 
