@@ -56,9 +56,9 @@ export const site = {
   github: "https://github.com/truong51972",
   linkedin: "https://www.linkedin.com/in/truong51972/",
   summary:
-    "AI Engineer and AI Quality Engineer focused on reliable AI systems, enterprise knowledge access, intelligent automation, and AI agent assurance.",
+    "AI Engineer and AI Quality Engineer with two years of professional software and quality engineering experience, focused on reliable AI solutions for enterprise knowledge access, intelligent automation and AI agent assurance.",
   about:
-    "Combines solution architecture and hands-on engineering with ownership from problem framing and architectural decisions to delivery and quality validation."
+    "Combines solution architecture and hands-on engineering with Agentic SDLC, integrating AI coding agents, context engineering, automated verification and human review from problem framing to delivery."
 };
 
 const vehicle = catalog.facts.featured_projects["vehicle-detection"];
@@ -408,7 +408,7 @@ export const education = Object.values(catalog.facts.education).map((entry) => (
 
 const skillItems = (details: string) => [...new Set(details.split(",").map((item) => item.trim()))];
 
-const skillOrder = ["agents", "evaluation", "backend", "models", "testing", "delivery", "vision"];
+const skillOrder = ["agents", "evaluation", "harness", "backend", "models", "testing", "delivery", "vision"];
 const orderedSkills = skillOrder.map((id) => [id, catalog.facts.technical_skills[id]] as const);
 
 export const skillGroups = orderedSkills.map(([, entry]) => ({
@@ -416,8 +416,7 @@ export const skillGroups = orderedSkills.map(([, entry]) => ({
   items: skillItems(entry.details)
 }));
 
-// The homepage combines model and vision capabilities; role-specific CV selections
-// remain independent in the canonical catalog.
+// The homepage combines model and vision capabilities.
 export const homepageSkillGroups = orderedSkills
   .filter(([id]) => id !== "vision")
   .map(([id, entry]) => ({

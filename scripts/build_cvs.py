@@ -1,4 +1,4 @@
-"""Compose the shared factual catalog and three role selections, then render them."""
+"""Compose the shared factual catalog and unified resume selection, then render it."""
 
 from copy import deepcopy
 from html import escape
@@ -13,18 +13,19 @@ import yaml
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
-ROLES = ("ai-engineer", "applied-ai-engineer", "automation-tester")
-DEFAULT = "applied-ai-engineer"
+ROLES = ("unified",)
+DEFAULT = "unified"
 LEGACY = "Tran_Quoc_Truong_CV"
-# Stable role IDs and published legacy stems preserve existing links.
-FILENAMES = {
-    "ai-engineer": "Tran_Quoc_Truong_AI_Engineer",
-    "applied-ai-engineer": "Tran_Quoc_Truong_AI_Engineer_General",
-    "automation-tester": "Tran_Quoc_Truong_AI_Quality_Engineer",
-}
+FILENAMES = {DEFAULT: LEGACY}
+# Previously published URLs remain byte-identical aliases of the unified CV.
 ALIASES = {
-    "applied-ai-engineer": (LEGACY, "Tran_Quoc_Truong_Applied_AI_Engineer"),
-    "automation-tester": ("Tran_Quoc_Truong_Automation_Tester",),
+    DEFAULT: (
+        "Tran_Quoc_Truong_AI_Engineer",
+        "Tran_Quoc_Truong_AI_Engineer_General",
+        "Tran_Quoc_Truong_AI_Quality_Engineer",
+        "Tran_Quoc_Truong_Applied_AI_Engineer",
+        "Tran_Quoc_Truong_Automation_Tester",
+    ),
 }
 
 
@@ -99,10 +100,6 @@ def compose(source, role):
 def load_variants(root=ROOT):
     source = read_yaml(root / "Tran_Quoc_Truong_CV.yaml")
     roles = {key: read_yaml(root / "cv" / "roles" / f"{key}.yaml") for key in ROLES}
-    for field in ("filename", "headline", "name"):
-        values = [role[field] for role in roles.values()]
-        if len(set(values)) != len(ROLES):
-            raise ValueError(f"Role {field} collision")
     for key, role in roles.items():
         if role["filename"] != FILENAMES[key]:
             raise ValueError("Unexpected output filename")
@@ -197,7 +194,7 @@ def main():
                     for key, role in roles.items()]
         (staging / "resumes.json").write_text(json.dumps(manifest, indent=2) + "\n")
         publish_artifacts(staging, output)
-    print("Validated three 2-page resumes and compatibility aliases.")
+    print("Validated the unified 2-page resume and compatibility aliases.")
 
 
 if __name__ == "__main__":

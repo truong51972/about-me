@@ -25,7 +25,7 @@ AI Engineer & AI Quality Engineer | Agentic AI, RAG & AI Assurance
 
 **About (copy-ready):**
 
-I am an AI Engineer and AI Quality Engineer focused on solving operational problems through reliable AI systems, including enterprise knowledge access, intelligent automation, and AI agent assurance. I combine solution architecture with hands-on engineering, from problem framing and system design to delivery and evidence-backed quality validation.
+I am an AI Engineer and AI Quality Engineer focused on solving operational problems through reliable AI systems, including enterprise knowledge access, intelligent automation, and AI agent assurance. I combine solution architecture and hands-on engineering with Agentic SDLC, integrating AI coding agents, context engineering, automated verification and human review.
 
 At FPT Software, my work has included enterprise code intelligence, hybrid retrieval, MCP-enabled workflows, AI agent evaluation, and software test automation. I independently develop Omni-Agent, a pre-production platform for document intelligence, grounded agent workflows, and reproducible AI evaluation.
 

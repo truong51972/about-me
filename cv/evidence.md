@@ -25,3 +25,10 @@ The banking estimates of ~70% and 120 person-months require owner confirmation o
 - Oil & Gas QA automation: owner-provided career/project history confirms Jun–Dec 2026 QA automation, Cypress-to-Playwright migration, Page Objects, readiness checks, test-owned cleanup and CI/CD. Keep client identity, project identifiers and internal details out of all public materials; no additional outcome or metric is claimed.
 - APIT: preserve team attribution, the 129 held-out samples and token-level macro-F1 comparison; explicitly identify structured API test generation. The case study confirms individual architecture and performance optimization work.
 - Retain the previously audited employment dates and degree wording; the CV uses neutral month-level title history and splits existing education labels into degree and area for rendering. The official degree expansion should be confirmed before changing it.
+
+## Unified CV — 2026-12-14
+
+- Consolidate the former role selections into one CV, with job-specific positioning handled in cover letters. Historical title dates remain unchanged; IQP, ATA and Flezi Polaris dates reflect project work, not employment appointments.
+- Coding Kit: [public repository](https://github.com/truong51972/coding-kit) documents Agentic SDLC, context management, REFLECT hooks, mechanical enforcement and reusable agent skills. Describe workflow integration rather than claiming ownership of a core coding-agent runtime or measured delivery savings.
+- Oil & Gas QA Automation: owner-provided internal CV supports Python-based regression recovery, selective reruns, evidence preservation, Azure DevOps reporting and Copilot-based agentic workflows. Use only domain labels in public materials; no client or internal project identifiers.
+- APIT metrics are team results; Omni-Agent remains independently developed and pre-production. Preserve the audited award ranks and education wording.

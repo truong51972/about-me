@@ -5,7 +5,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { site, timeline, achievements, education, skillGroups, languages, cases, type ProjectCase } from "../data/profile";
 import resumes from "../../public/cv/resumes.json";
 
-const pdfPath = withBase("cv/Tran_Quoc_Truong_CV.pdf");
 const htmlPath = withBase("cv/Tran_Quoc_Truong_CV.html");
 const yamlPath = withBase("Tran_Quoc_Truong_CV.yaml");
 const mdPath = withBase("cv/Tran_Quoc_Truong_CV.md");
@@ -22,12 +21,12 @@ const cvProjects = cvProjectSlugs
   .filter((item): item is ProjectCase => Boolean(item));
 ---
 
-<BaseLayout title="Resumes" description="Preview and download Tran Quoc Truong's AI Engineer (general-purpose and ML/Computer Vision) and AI Quality Engineer resumes.">
+<BaseLayout title="CV" description="Preview and download Tran Quoc Truong’s unified AI Engineer CV.">
   <section class="border-b border-border-subtle pb-16 pt-28 md:pb-24 md:pt-36">
     <div class="site-shell">
-      <h1 class="display-title">Resumes</h1>
+      <h1 class="display-title">CV</h1>
       <p class="measure mt-4 text-lg text-text-secondary">
-        Choose a two-page PDF based on the work you’re hiring for.
+        A unified two-page CV covering AI engineering, evaluation, quality engineering and Agentic SDLC.
       </p>
       <ul class="mt-8 divide-y divide-[var(--border-subtle)] border-y border-border-subtle">
         {resumes.toSorted((a, b) => Number(b.recommended) - Number(a.recommended)).map((resume) => {
@@ -37,7 +36,7 @@ const cvProjects = cvProjectSlugs
               <div>
                 <h2 class="text-xl font-bold text-text-primary">{resume.name}</h2>
                 <p class="mt-1 text-sm text-text-secondary">
-                  {resume.recommended && "General purpose · "}{resume.description}
+                  {resume.description}
                 </p>
               </div>
               <div class="flex flex-wrap gap-2">
@@ -66,10 +65,9 @@ const cvProjects = cvProjectSlugs
         </div>
 
         <div class="evidence-card">
-          <h2>General-purpose formats</h2>
+          <h2>Other formats</h2>
           <p class="mb-3 text-sm text-text-muted">AI Engineer resume</p>
           <div class="grid gap-2">
-            <a class="btn-secondary justify-start px-4 py-2" href={pdfPath} download>Download PDF</a>
             <a class="btn-secondary justify-start px-4 py-2" href={mdPath} target="_blank" rel="noreferrer">Markdown</a>
             <a class="btn-secondary justify-start px-4 py-2" href={htmlPath} target="_blank" rel="noreferrer">HTML</a>
             <a class="btn-secondary justify-start px-4 py-2" href={yamlPath} target="_blank" rel="noreferrer">YAML Source</a>
